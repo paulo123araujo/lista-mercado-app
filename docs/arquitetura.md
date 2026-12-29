@@ -26,7 +26,7 @@ lib/
 |-------------|-------------------------------------------------|------------------|
 | `domain`    | apenas Dart (`dart:*`), `package:meta` e o próprio domain | regras de negócio e invariantes |
 | `data`      | `domain`, drift                                 | persistência; converte linhas ↔ entidades |
-| `viewmodel` | `domain`, `core`, Riverpod                      | orquestra casos de uso, expõe estado, registra logs |
+| `viewmodel` | `domain`, `core`, Riverpod, `app/providers.dart` (dependências) | orquestra casos de uso, expõe estado, registra logs |
 | `view`      | `viewmodel`, `domain` (entidades para exibir), `ui/components`, Flutter | desenhar e repassar eventos |
 | `app`       | tudo                                            | montar dependências (providers) |
 
