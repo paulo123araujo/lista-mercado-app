@@ -29,6 +29,7 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ## Melhorias futuras
 
+- [ ] **Peças específicas das telas novas** (cartão de lista, quadradinho de categoria, cartão de produto, linha do carrinho, rodapé com total, campo de data) **e ilustrações de produtos/categorias**: criar junto com cada tela (design em `docs/superpowers/specs/2026-12-29-tema-componentes-base-design.md`).
 - [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
 - [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
 - [ ] **Estratégia de migração do drift** antes da primeira mudança de schema (`schemaVersion` hoje é 1).
