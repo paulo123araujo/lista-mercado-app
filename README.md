@@ -41,7 +41,12 @@ Configurado e testado no Manjaro Linux.
    No celular, ative *Opções do desenvolvedor → Depuração USB*. Ao plugar, aceite a chave RSA.
    `adb devices` deve listar o aparelho como `device`. Se aparecer `unauthorized`, desbloqueie a tela e aceite o aviso no celular.
 
-4. Confira tudo com `flutter doctor`. A linha *Android toolchain* deve aparecer com ✓.
+4. Ative o hook de pre-push (roda os testes e2e no celular a cada `git push`):
+   ```sh
+   make setup
+   ```
+
+5. Confira tudo com `flutter doctor`. A linha *Android toolchain* deve aparecer com ✓.
 
 ## Comandos
 
@@ -52,7 +57,9 @@ Sempre rode com flavor. Um `flutter run` sem `--flavor` falha no Gradle.
 | `make gen`      | Gera o código do drift (`*.g.dart`). Rode após clonar e ao mudar tabelas |
 | `make run-dev`  | Roda o flavor dev no celular conectado                       |
 | `make run-prod` | Roda o flavor prod                                           |
-| `make test`     | Testes                                                       |
+| `make setup`    | Ativa o hook de pre-push (uma vez, após clonar)              |
+| `make test`     | Testes unitários e de widget                                 |
+| `make e2e`      | Testes e2e no celular conectado (rodam também no pre-push)   |
 | `make analyze`  | Análise estática (`very_good_analysis`)                      |
 | `make format`   | Formata o código                                             |
 | `make apk-dev` / `make apk-prod` | Gera o APK em `build/app/outputs/flutter-apk/` |

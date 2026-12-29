@@ -1,4 +1,7 @@
-.PHONY: gen run-dev run-prod test analyze format apk-dev apk-prod
+.PHONY: setup e2e gen run-dev run-prod test analyze format apk-dev apk-prod
+
+setup:
+	git config core.hooksPath .githooks
 
 gen:
 	dart run build_runner build --delete-conflicting-outputs
@@ -11,6 +14,9 @@ run-prod:
 
 test:
 	flutter test
+
+e2e:
+	flutter test integration_test --flavor dev
 
 analyze:
 	flutter analyze

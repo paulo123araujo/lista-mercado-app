@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Roda os testes e2e no celular conectado antes de cada push.
+# Emergência: git push --no-verify
+set -euo pipefail
+
+adb_bin="${ANDROID_HOME:-$HOME/Android/Sdk}/platform-tools/adb"
+command -v adb >/dev/null 2>&1 && adb_bin="$(command -v adb)"
+
+if ! "$adb_bin" devices 2>/dev/null | awk 'NR>1 && $2=="device"' | grep -q .; then
+  echo "pre-push: nenhum celular conectado — os testes e2e precisam de um aparelho." >&2
+  echo "Conecte o celular (confira com 'adb devices') ou use 'git push --no-verify'." >&2
+  exit 1
+fi
+
+echo "pre-push: rodando testes e2e (make e2e)..."
+make e2e
