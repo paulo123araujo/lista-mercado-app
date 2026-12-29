@@ -33,5 +33,8 @@ Antes de `flutter pub add`: (1) o SDK Flutter/Dart resolve? (2) OSV sem vulnerab
 ## LGPD
 Colete só o necessário e com finalidade documentada; logs sem dados pessoais; nenhum SDK de analytics/terceiros sem aprovação; com sync/conta: consentimento explícito, exportação e exclusão de dados.
 
+## Dívidas técnicas
+Ao deixar algo para depois (dívida técnica ou melhoria), anote em `docs/todo.md`.
+
 ## Comandos
 Veja o `Makefile` (`make setup` uma vez após clonar). Sempre rode com flavor (`make run-dev`). Antes de commitar: `make format analyze test`.

@@ -1,0 +1,36 @@
+# Dívidas técnicas e melhorias futuras
+
+Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico fica no git).
+
+## Dívidas técnicas
+
+### Código
+- [ ] **Corrida rara no swipe-to-delete** (`lib/features/lista/viewmodel/lista_view_model.dart`, `remover`). Se o drift emitir uma lista antiga logo após o swipe (ex.: marcar e arrastar em poucos ms), o item volta com a mesma chave e o debug acusa "dismissed Dismissible still in tree". Em release, a linha aparece por um instante com altura zero.
+- [ ] **Quebra de linha em valor de log** (`lib/core/log/log_5ws.dart`, `_valor`). `\n`/`\r` são postos entre aspas, mas não escapados, e a linha se divide em duas. Hoje todos os valores são constantes do código.
+- [ ] **`ItemMarcavel` usa o título como chave do `Dismissible`** quando `key` é nula (`lib/ui/components/item_marcavel.dart`). Dois itens com o mesmo título e sem chave dariam erro de chave duplicada. Exigir `key` quando houver `aoRemover`.
+- [ ] **Alternar "comprado" não é atômico no banco.** Grava o valor calculado a partir do item exibido, e dois toques muito rápidos gravam o mesmo valor. Antes era `comprado.not()` em SQL.
+- [ ] **Tela sem retorno ao usuário em caso de falha.** O ViewModel registra o erro no log e desfaz a remoção, mas a View não mostra nenhuma mensagem. O estado de erro do carregamento usa um texto genérico.
+
+### Testes e hook
+- [ ] **O e2e desinstala o app dev do celular** ao terminar (comportamento do `flutter test`), o que apaga os dados do flavor dev a cada push. Investigar como manter o app instalado.
+- [ ] **O hook de pre-push roda o e2e em todo push**, inclusive na exclusão de branch ou quando não há nada novo, porque ignora o stdin do hook.
+- [ ] **A mensagem do hook engana quando o `adb` não está instalado**: diz "nenhum celular conectado".
+- [ ] **Vários aparelhos conectados**: `make e2e` não escolhe um aparelho (`-d`), e o `flutter test` pode recusar a execução.
+
+### CI e build
+- [ ] **O CI roda duas vezes em cada PR** (`push` e `pull_request` em `.github/workflows/ci.yml`). Limitar o `push` à `main`.
+- [ ] **O build de release é assinado com a chave de debug** (`android/app/build.gradle.kts`). Precisa de uma chave própria antes de publicar.
+- [ ] **O namespace Kotlin `com.pauloaraujo.lista_mercado` difere do applicationId `com.pauloaraujo.listamercado`.** A diferença é só cosmética.
+- [ ] **O `.gitignore` da raiz veio de um modelo do repositório do Flutter SDK** e tem regras sem sentido aqui (ex.: `/packages/flutter/coverage/`, `version`). Limpar.
+
+### Documentação
+- [ ] **O README não explica como configurar o Neovim** para usar o `dart language-server`.
+- [ ] **O documento de design das regras** (`docs/superpowers/specs/2026-12-29-regras-arquitetura-design.md`) diz que `quem` é `instalacao:<id>`, mas o código e o `docs/arquitetura.md` usam `usuario`/`sistema`. Alinhar o documento de design.
+
+## Melhorias futuras
+
+- [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
+- [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
+- [ ] **Estratégia de migração do drift** antes da primeira mudança de schema (`schemaVersion` hoje é 1).
+- [ ] **Publicação na Play Store**: assinatura própria, ícone, nome e política de privacidade.
+- [ ] **E2E no CI com emulador**, se rodar só no pre-push local deixar de ser suficiente.
