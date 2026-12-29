@@ -1,0 +1,73 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lista_mercado/ui/components/botao_icone.dart';
+import 'package:lista_mercado/ui/components/cabecalho.dart';
+import 'package:lista_mercado/ui/tema/tema_app.dart';
+import 'package:lista_mercado/ui/tema/textos_app.dart';
+import 'package:material_ui/material_ui.dart';
+
+Widget _montar(Widget filho, {double largura = 390}) => MaterialApp(
+  theme: temaApp(),
+  home: Scaffold(
+    body: Center(
+      child: SizedBox(width: largura, child: filho),
+    ),
+  ),
+);
+
+double? _tamanho(WidgetTester tester, String texto) =>
+    tester.widget<Text>(find.text(texto)).style!.fontSize;
+
+void main() {
+  testWidgets('sem aoVoltar não mostra botão de voltar', (tester) async {
+    await tester.pumpWidget(_montar(const Cabecalho(titulo: 'Minhas listas')));
+
+    expect(find.byType(BotaoIcone), findsNothing);
+  });
+
+  testWidgets('com aoVoltar mostra e chama', (tester) async {
+    var voltou = 0;
+    await tester.pumpWidget(
+      _montar(Cabecalho(titulo: 'Revisar lista', aoVoltar: () => voltou++)),
+    );
+
+    await tester.tap(find.bySemanticsLabel('Voltar'));
+
+    expect(voltou, 1);
+  });
+
+  testWidgets('grande usa tituloGrande, senão titulo', (tester) async {
+    await tester.pumpWidget(
+      _montar(const Cabecalho(titulo: 'Minhas listas', grande: true)),
+    );
+    expect(_tamanho(tester, 'Minhas listas'), TextosApp.tituloGrande.fontSize);
+
+    await tester.pumpWidget(_montar(const Cabecalho(titulo: 'Revisar lista')));
+    expect(_tamanho(tester, 'Revisar lista'), TextosApp.titulo.fontSize);
+  });
+
+  testWidgets('mostra subtítulo e rodapé quando dados', (tester) async {
+    await tester.pumpWidget(
+      _montar(
+        const Cabecalho(
+          titulo: 'Compras da semana',
+          subtitulo: 'qua., 30 de dezembro',
+          rodape: Text('busca'),
+        ),
+      ),
+    );
+
+    expect(find.text('qua., 30 de dezembro'), findsOneWidget);
+    expect(find.text('busca'), findsOneWidget);
+  });
+
+  testWidgets('título longo não estoura em 320 px', (tester) async {
+    await tester.pumpWidget(
+      _montar(
+        Cabecalho(titulo: 'Compras ' * 10, aoVoltar: () {}),
+        largura: 320,
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+  });
+}
