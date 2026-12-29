@@ -26,7 +26,7 @@ void main() {
   });
 
   test('totais somam as quantidades', () {
-    final r = Rascunho({'h-maca': 2, 'h-banana': 3, 'p-pao': 12});
+    final r = Rascunho(const {'h-maca': 2, 'h-banana': 3, 'p-pao': 12});
 
     expect(r.totalItens, 17);
     expect(r.totalNaCategoria(_catalogo, 'h'), 5);
@@ -39,7 +39,12 @@ void main() {
   });
 
   test('grupos seguem a ordem do catálogo e ignoram ids desconhecidos', () {
-    final r = Rascunho({'p-pao': 1, 'h-banana': 2, 'h-maca': 3, 'sumiu': 1});
+    final r = Rascunho(const {
+      'p-pao': 1,
+      'h-banana': 2,
+      'h-maca': 3,
+      'sumiu': 1,
+    });
 
     final grupos = r.grupos(_catalogo);
 
@@ -51,9 +56,7 @@ void main() {
   });
 
   test('é imutável', () {
-    final original = Rascunho({'h-maca': 1});
-
-    original.aumentar('h-maca');
+    final original = Rascunho(const {'h-maca': 1})..aumentar('h-maca');
 
     expect(original.quantidadeDe('h-maca'), 1);
     expect(() => original.itens['x'] = 1, throwsUnsupportedError);
