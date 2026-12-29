@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/features/lista/domain/nome_item.dart';
+import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListaPage extends ConsumerStatefulWidget {
@@ -29,7 +30,7 @@ class _ListaPageState extends ConsumerState<ListaPage> {
   @override
   Widget build(BuildContext context) {
     final repo = ref.watch(listaRepositoryProvider);
-    final itens = ref.watch(itensProvider);
+    final itens = ref.watch(listaViewModelProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(ref.watch(flavorProvider).titulo)),
