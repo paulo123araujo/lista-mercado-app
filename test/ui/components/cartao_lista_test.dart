@@ -63,4 +63,23 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('22 itens'), findsOneWidget);
   });
+
+  testWidgets('mostra as miniaturas dadas', (tester) async {
+    await tester.pumpWidget(
+      _montar(
+        const CartaoLista(
+          titulo: 'Feira',
+          total: '2 itens',
+          situacao: 'Sem data',
+          aoTocar: _nada,
+          miniaturas: [Text('m1'), Text('m2')],
+        ),
+      ),
+    );
+
+    expect(find.text('m1'), findsOneWidget);
+    expect(find.text('m2'), findsOneWidget);
+  });
 }
+
+void _nada() {}

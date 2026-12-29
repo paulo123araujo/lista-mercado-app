@@ -10,6 +10,7 @@ class CartaoLista extends StatelessWidget {
     required this.total,
     required this.situacao,
     required this.aoTocar,
+    this.miniaturas = const [],
     super.key,
   });
 
@@ -17,6 +18,9 @@ class CartaoLista extends StatelessWidget {
   final String total;
   final String situacao;
   final VoidCallback aoTocar;
+
+  /// Até 3 miniaturas das categorias, ao lado da situação.
+  final List<Widget> miniaturas;
 
   @override
   Widget build(BuildContext context) {
@@ -58,9 +62,22 @@ class CartaoLista extends StatelessWidget {
                     ),
                   ],
                 ),
-                Text(
-                  situacao,
-                  style: TextosApp.apoio.copyWith(color: CoresApp.texto),
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        situacao,
+                        style: TextosApp.apoio.copyWith(color: CoresApp.texto),
+                      ),
+                    ),
+                    if (miniaturas.isNotEmpty)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 6,
+                        children: miniaturas,
+                      ),
+                  ],
                 ),
               ],
             ),
