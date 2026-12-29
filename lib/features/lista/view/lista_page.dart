@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
 import 'package:lista_mercado/ui/components/campo_com_acao.dart';
 import 'package:lista_mercado/ui/components/item_marcavel.dart';
+import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListaPage extends ConsumerWidget {
@@ -22,7 +23,7 @@ class ListaPage extends ConsumerWidget {
             padding: const EdgeInsets.all(12),
             child: CampoComAcao(
               rotulo: 'Novo item',
-              icone: Icons.add,
+              icone: IconesApp.adicionar,
               chaveAcao: const Key('adicionar'),
               aoConfirmar: vm.adicionar,
             ),

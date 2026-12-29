@@ -34,4 +34,19 @@ void main() {
 
     expect(proibidos, isEmpty);
   });
+
+  test('só lib/ui/tema/icones_app.dart importa o Lucide', () {
+    final arquivos = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .where(
+          (f) => f.readAsStringSync().contains('package:lucide_icons_flutter'),
+        )
+        .map((f) => f.path.replaceAll(r'\', '/'))
+        .toList();
+
+    expect(arquivos, isNotEmpty);
+    expect(arquivos, everyElement('lib/ui/tema/icones_app.dart'));
+  });
 }

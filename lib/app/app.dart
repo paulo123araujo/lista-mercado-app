@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/app/flavor.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/features/lista/view/lista_page.dart';
+import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:lista_mercado/ui/tema/tema_app.dart';
 import 'package:material_ui/material_ui.dart';
 
 void bootstrap(Flavor flavor) {
+  IconesApp.prepararIcones();
   runApp(
     ProviderScope(
       overrides: [flavorProvider.overrideWithValue(flavor)],
