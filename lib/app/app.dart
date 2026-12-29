@@ -25,6 +25,9 @@ class ListaMercadoApp extends ConsumerWidget {
     return MaterialApp(
       title: titulo,
       theme: temaApp(),
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: const InicioPage(),
     );
   }

@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/features/lista/view/lista_page.dart';
+import 'package:lista_mercado/features/lista/view/nova_lista_page.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/minhas_listas_view_model.dart';
+import 'package:lista_mercado/ui/components/botao_flutuante.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
 import 'package:lista_mercado/ui/components/cartao_lista.dart';
 import 'package:lista_mercado/ui/tema/cores_app.dart';
+import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:lista_mercado/ui/tema/textos_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +20,14 @@ class InicioPage extends ConsumerWidget {
     final estado = ref.watch(minhasListasViewModelProvider);
 
     return Scaffold(
+      floatingActionButtonLocation: const _BotaoNoCanto(),
+      floatingActionButton: BotaoFlutuante(
+        icone: IconesApp.adicionar,
+        rotulo: 'Nova lista',
+        aoTocar: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const NovaListaPage())),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -67,6 +78,24 @@ class InicioPage extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Botão flutuante a 16 da borda direita e 30 do fundo (acima da área do
+/// sistema), como no design.
+class _BotaoNoCanto extends FloatingActionButtonLocation {
+  const new();
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry geometria) {
+    final tamanho = geometria.floatingActionButtonSize;
+    return Offset(
+      geometria.scaffoldSize.width - tamanho.width - 16,
+      geometria.scaffoldSize.height -
+          geometria.minViewPadding.bottom -
+          tamanho.height -
+          30,
     );
   }
 }

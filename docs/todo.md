@@ -37,9 +37,16 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ## Melhorias futuras
 
+- [ ] **Próximas etapas da tela inicial** (design em `docs/superpowers/specs/2026-12-29-tela-inicial-listas-design.md`):
+  - estado "Concluída" (cartão cinza com ✓), junto com a tela "No mercado";
+  - miniaturas de categoria no cartão, junto com o catálogo;
+  - quantidade por item, junto com a tela de produtos;
+  - carregar mais ao rolar, se o número de listas crescer;
+  - editar, renomear e apagar lista; limpar a data depois de escolhida;
+  - mensagem ao usuário quando salvar a lista falha.
 - [ ] **Peças específicas das telas novas** (cartão de lista, quadradinho de categoria, cartão de produto, linha do carrinho, rodapé com total, campo de data) **e ilustrações de produtos/categorias**: criar junto com cada tela (design em `docs/superpowers/specs/2026-12-29-tema-componentes-base-design.md`).
 - [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
 - [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
-- [ ] **Estratégia de migração do drift** antes da primeira mudança de schema (`schemaVersion` hoje é 1).
+- [ ] **Estratégia de migração do drift** antes da próxima mudança de schema (hoje: versão 2; a v2 recriou o banco do zero porque a v1 só tinha dados de teste).
 - [ ] **Publicação na Play Store**: assinatura própria, ícone, nome e política de privacidade.
 - [ ] **E2E no CI com emulador**, se rodar só no pre-push local deixar de ser suficiente.

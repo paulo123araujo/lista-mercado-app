@@ -121,3 +121,4 @@ Registre o resultado da verificação na mensagem do commit que adiciona o pacot
 | Dado | Onde | Finalidade |
 |------|------|------------|
 | Itens da lista (nome, comprado) | SQLite local no aparelho | funcionamento da lista |
+| Listas (nome, data prevista) | SQLite local no aparelho | organizar as compras em várias listas |
