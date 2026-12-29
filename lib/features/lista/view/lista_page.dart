@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
 import 'package:lista_mercado/ui/components/campo_com_acao.dart';
 import 'package:lista_mercado/ui/components/item_marcavel.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListaPage extends ConsumerWidget {
-  const new({super.key});
+  const new({required this.titulo, super.key});
+
+  final String titulo;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -14,7 +15,7 @@ class ListaPage extends ConsumerWidget {
     final vm = ref.read(listaViewModelProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: Text(ref.watch(flavorProvider).titulo)),
+      appBar: AppBar(title: Text(titulo)),
       body: Column(
         children: [
           Padding(

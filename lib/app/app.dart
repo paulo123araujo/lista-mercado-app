@@ -18,10 +18,11 @@ class ListaMercadoApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final titulo = ref.watch(flavorProvider).titulo;
     return MaterialApp(
-      title: ref.watch(flavorProvider).titulo,
+      title: titulo,
       theme: ThemeData(colorSchemeSeed: Colors.green),
-      home: const ListaPage(),
+      home: ListaPage(titulo: titulo),
     );
   }
 }

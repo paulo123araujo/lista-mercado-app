@@ -1,0 +1,37 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+Iterable<String> _importsDe(String camada) sync* {
+  for (final feature in Directory(
+    'lib/features',
+  ).listSync().whereType<Directory>()) {
+    final dir = Directory('${feature.path}/$camada');
+    if (!dir.existsSync()) continue;
+    for (final arquivo in dir.listSync(recursive: true).whereType<File>()) {
+      for (final linha in arquivo.readAsLinesSync()) {
+        if (linha.startsWith('import ')) yield '${arquivo.path}: $linha';
+      }
+    }
+  }
+}
+
+void main() {
+  test('view não importa app/ nem data/', () {
+    final proibidos = _importsDe('view')
+        .where((i) => i.contains('lista_mercado/app/') || i.contains('/data/'));
+
+    expect(proibidos, isEmpty);
+  });
+
+  test('domain importa só Dart, meta e o próprio domain', () {
+    final proibidos = _importsDe('domain').where(
+      (i) =>
+          !i.contains("'dart:") &&
+          !i.contains('package:meta/') &&
+          !RegExp(r'lista_mercado/features/\w+/domain/').hasMatch(i),
+    );
+
+    expect(proibidos, isEmpty);
+  });
+}
