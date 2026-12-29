@@ -1,0 +1,120 @@
+# Arquitetura e regras de desenvolvimento
+
+Fonte única das regras do projeto. O `CLAUDE.md` resume e aponta para cá.
+
+## Princípios
+
+- **Seguir a arquitetura existente.** Antes de criar algo, veja como a feature vizinha resolve.
+- **Coesão.** Cada arquivo tem uma responsabilidade; o que muda junto fica junto.
+- **KISS e YAGNI.** Implemente o que o pedido de hoje exige. Abstrações entram quando o segundo caso real aparece.
+
+## Camadas (MVVM)
+
+```
+lib/
+  app/                      # bootstrap, flavor, providers (injeção de dependências)
+  core/                     # infraestrutura compartilhada (ex.: log/)
+  ui/components/            # componentes atômicos reutilizáveis
+  features/<feature>/
+    domain/                 # entidades, value objects, interface do repositório
+    data/                   # implementação do repositório (drift)
+    viewmodel/              # estado da tela e ações
+    view/                   # widgets da tela
+```
+
+| Camada      | Pode importar                                   | Responsabilidade |
+|-------------|-------------------------------------------------|------------------|
+| `domain`    | apenas Dart (`dart:*`) e o próprio domain        | regras de negócio e invariantes |
+| `data`      | `domain`, drift                                 | persistência; converte linhas ↔ entidades |
+| `viewmodel` | `domain`, `core`, Riverpod                      | orquestra casos de uso, expõe estado, registra logs |
+| `view`      | `viewmodel`, `domain` (entidades para exibir), `ui/components`, Flutter | desenhar e repassar eventos |
+| `app`       | tudo                                            | montar dependências (providers) |
+
+### Regras nas entidades
+
+A regra mora no objeto que ela protege. Exemplo:
+
+```dart
+final nome = NomeItem('  Leite ');   // apara; lança NomeItemInvalido se vazio
+final item = item.alternarComprado(); // retorna cópia; entidade é imutável
+```
+
+- Value objects validam no construtor e são imutáveis, com igualdade por valor.
+- Entidades expõem operações com nome do negócio (`alternarComprado`), em vez de setters.
+- Repositório persiste o que a entidade decidiu; não decide regra.
+- ViewModel traduz entrada da tela em objetos do domínio e trata as exceções do domínio.
+
+### View e ViewModel
+
+- A View lê o estado do ViewModel (`ref.watch(...)`) e chama seus métodos; nada mais.
+- O ViewModel não conhece widgets. Retorna valores simples (`bool`, estado) para a View reagir.
+- Atualizações que o usuário vê na hora (ex.: remover) são otimistas no estado do ViewModel.
+
+## Componentes atômicos
+
+- Ficam em `lib/ui/components/`, um componente por arquivo.
+- Recebem tudo por parâmetro (textos, ícones, callbacks); não leem providers nem conhecem features.
+- Estendem por composição: um componente maior combina componentes menores.
+- Cada componente tem seu teste de widget isolado; a tela não repete esses testes.
+
+## Testes
+
+- **Unitários** para toda entidade e value object (`test/features/<feature>/domain/`).
+- **ViewModel** testado com repositório falso (`test/support/`).
+- **Data** testado com banco em memória (`NativeDatabase.memory()`), cobrindo persistência — não regras.
+- **Componentes** testados isoladamente.
+- **Sem duplicação:** cada regra é testada no nível onde mora. Se a regra está no `NomeItem`, só o teste do `NomeItem` a cobre.
+- **E2E** em `integration_test/`, executados no pre-push (`make e2e`) com o celular conectado. Ative o hook com `make setup`. Emergência: `git push --no-verify`.
+
+## Logs (5Ws)
+
+Baseado nos 5Ws de application logging citados por Alberto Souza ([artigo](https://dev.to/asouza/a-importancia-de-sistematizar-a-geracao-de-log-nas-aplicacoes-47o8)). O formato abaixo é decisão do projeto.
+
+Uma linha por evento, `chave=valor`, nesta ordem:
+
+```
+quando=2026-12-29T21:00:00.000Z quem=usuario o_que=item_adicionado onde=ListaViewModel.adicionar por_que=acao_usuario como=ui
+```
+
+| Campo     | Pergunta  | Valor |
+|-----------|-----------|-------|
+| `quando`  | Quando?   | ISO 8601 em UTC (automático) |
+| `quem`    | Quem?     | ator: `usuario` ou `sistema` — nunca identificação pessoal |
+| `o_que`   | O quê?    | evento em `snake_case`, no passado (`item_adicionado`) |
+| `onde`    | Onde?     | `Classe.metodo` |
+| `por_que` | Por quê?  | motivo/regra (`acao_usuario`, `nome_vazio`) |
+| `como`    | Como?     | canal (`ui`, `sistema`, futuramente `sync`) |
+
+- Use `Logger5Ws` (`lib/core/log/log_5ws.dart`), obtido por `logger5WsProvider`.
+- Níveis: `erro` para exceções (com `erro` e `stack`), `info` para eventos de negócio, `debug` para fluxo e decisões.
+- Onde logar: no ViewModel e na infraestrutura; o domínio permanece sem log.
+- Valores com espaço, `=` ou `"` saem entre aspas automaticamente.
+- Nunca entra no log: nome de item ou qualquer texto digitado, nome, e-mail, telefone, localização, tokens.
+
+## Pacotes
+
+Antes de `flutter pub add <pkg>`, nesta ordem:
+
+1. **O SDK resolve?** (`dart:*`, Flutter, `integration_test` etc.). Se sim, use o SDK.
+2. **Vulnerabilidades conhecidas:**
+   ```sh
+   curl -s https://api.osv.dev/v1/query -d '{"package":{"name":"<pkg>","ecosystem":"Pub"}}'
+   ```
+   Resposta `{}` = nenhuma conhecida.
+3. **Manutenção:** no pub.dev, última publicação recente, publisher verificado e pontuação alta.
+4. **Na dúvida, pacote interno** em `packages/<nome>/` (referenciado por `path:`), com o código sob nosso controle.
+
+Registre o resultado da verificação na mensagem do commit que adiciona o pacote.
+
+## LGPD
+
+- **Minimização:** colete só o necessário; documente a finalidade de cada dado novo neste arquivo.
+- **Logs sem dados pessoais** (ver seção Logs).
+- **Sem analytics/SDKs de terceiros** sem aprovação e base legal registrada.
+- **Com sync ou contas:** consentimento explícito antes de enviar dados; funções de exportar e apagar os dados do usuário.
+
+### Dados tratados hoje
+
+| Dado | Onde | Finalidade |
+|------|------|------------|
+| Itens da lista (nome, comprado) | SQLite local no aparelho | funcionamento da lista |

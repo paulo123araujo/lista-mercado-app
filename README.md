@@ -66,18 +66,9 @@ Sempre rode com flavor. Um `flutter run` sem `--flavor` falha no Gradle.
 
 Os dois podem ficar instalados no mesmo aparelho ao mesmo tempo.
 
-## Estrutura
+## Arquitetura e regras
 
-```
-lib/
-  app/                  # bootstrap, flavor e providers do Riverpod
-  features/lista/
-    domain/             # Item e a interface ListaRepository
-    data/               # AppDatabase (drift) e DriftListaRepository
-    presentation/       # telas
-```
-
-As telas dependem só de `ListaRepository`, obtido pelo `listaRepositoryProvider`. Para sincronizar no futuro, basta criar outra implementação e trocá-la nesse provider.
+MVVM com regras de negócio nas entidades. Camadas, padrão de log (5Ws), checagem de pacotes e LGPD estão em [`docs/arquitetura.md`](docs/arquitetura.md).
 
 ## CI
 
