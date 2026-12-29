@@ -16,9 +16,15 @@ class ListaViewModel extends StreamNotifier<Lista?> {
 
   final int listaId;
 
+  /// Lido no `build`: as ações podem terminar depois que a tela fechou e o
+  /// provider foi descartado, e o log não pode se perder.
+  late Logger5Ws _logger;
+
   @override
-  Stream<Lista?> build() =>
-      ref.watch(listaRepositoryProvider).observarLista(listaId);
+  Stream<Lista?> build() {
+    _logger = ref.read(logger5WsProvider);
+    return ref.watch(listaRepositoryProvider).observarLista(listaId);
+  }
 
   /// Retorna `false` quando [texto] não forma um [NomeItem] válido.
   Future<bool> adicionar(String texto) async {
@@ -58,7 +64,7 @@ class ListaViewModel extends StreamNotifier<Lista?> {
     try {
       await ref.read(listaRepositoryProvider).removerItem(item.id);
     } on Object catch (erro, stack) {
-      if (atual != null) state = AsyncData(atual);
+      if (atual != null && ref.mounted) state = AsyncData(atual);
       _logErro('falha_ao_remover_item', 'remover', erro, stack);
       return;
     }
@@ -73,20 +79,18 @@ class ListaViewModel extends StreamNotifier<Lista?> {
     Object? erro,
     StackTrace? stack,
   }) {
-    ref
-        .read(logger5WsProvider)
-        .registrar(
-          nivel,
-          Evento5Ws(
-            quem: 'usuario',
-            oQue: oQue,
-            onde: 'ListaViewModel.$metodo',
-            porQue: porQue,
-            como: 'ui',
-          ),
-          erro: erro,
-          stack: stack,
-        );
+    _logger.registrar(
+      nivel,
+      Evento5Ws(
+        quem: 'usuario',
+        oQue: oQue,
+        onde: 'ListaViewModel.$metodo',
+        porQue: porQue,
+        como: 'ui',
+      ),
+      erro: erro,
+      stack: stack,
+    );
   }
 
   void _logErro(String oQue, String metodo, Object erro, StackTrace stack) =>

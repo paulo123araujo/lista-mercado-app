@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/core/log/log_5ws.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
@@ -17,6 +18,7 @@ void main() {
   late LoggerEmMemoria logger;
   late ProviderContainer container;
   late int listaId;
+  late ProviderSubscription<AsyncValue<Lista?>> assinatura;
 
   ListaViewModel vm() =>
       container.read(listaViewModelProvider(listaId).notifier);
@@ -32,7 +34,8 @@ void main() {
         listaRepositoryProvider.overrideWithValue(repo),
         logger5WsProvider.overrideWithValue(logger),
       ],
-    )..listen(listaViewModelProvider(listaId), (_, _) {});
+    );
+    assinatura = container.listen(listaViewModelProvider(listaId), (_, _) {});
     await container.read(listaViewModelProvider(listaId).future);
   });
 
@@ -146,5 +149,22 @@ void main() {
 
     expect(repo.itens.single.listaId, listaId);
     expect(repo.listas.firstWhere((l) => l.id == outra.id).itens, isEmpty);
+  });
+
+  test('sair da tela antes do banco responder não gera erro', () async {
+    await vm().adicionar('Leite');
+    await pumpEventQueue();
+    final item = itensNoEstado().single;
+    final viewModel = vm();
+    repo.bloqueioRemocao = Completer<void>();
+
+    final remocao = viewModel.remover(item);
+    assinatura.close();
+    await pumpEventQueue();
+    repo.bloqueioRemocao!.complete();
+
+    await expectLater(remocao, completes);
+    expect(repo.itens, isEmpty);
+    expect(logger.registros.last.$2.oQue, 'item_removido');
   });
 }

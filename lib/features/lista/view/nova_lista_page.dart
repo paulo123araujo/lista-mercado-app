@@ -18,8 +18,18 @@ class NovaListaPage extends ConsumerStatefulWidget {
 class _NovaListaPageState extends ConsumerState<NovaListaPage> {
   var _nome = '';
   DateTime? _data;
+  final _focoData = FocusNode(skipTraversal: true);
+
+  @override
+  void dispose() {
+    _focoData.dispose();
+    super.dispose();
+  }
 
   Future<void> _escolherData() async {
+    // o seletor devolve o foco ao último campo focado ao fechar; com o
+    // foco no campo de data, o teclado não reabre sobre o "Salvar"
+    _focoData.requestFocus();
     final hoje = DateUtils.dateOnly(DateTime.now());
     final escolhida = await showDatePicker(
       context: context,
@@ -27,7 +37,7 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
       firstDate: hoje,
       lastDate: hoje.add(const Duration(days: 365)),
     );
-    if (escolhida != null) setState(() => _data = escolhida);
+    if (escolhida != null && mounted) setState(() => _data = escolhida);
   }
 
   Future<void> _salvar() async {
@@ -62,11 +72,14 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
                     dica: 'Ex.: Compras da semana',
                     aoMudar: (texto) => setState(() => _nome = texto),
                   ),
-                  CampoData(
-                    rotulo: 'Data de previsão',
-                    dica: 'Sem data',
-                    texto: data == null ? null : dataCurta(data),
-                    aoTocar: _escolherData,
+                  Focus(
+                    focusNode: _focoData,
+                    child: CampoData(
+                      rotulo: 'Data de previsão',
+                      dica: 'Sem data',
+                      texto: data == null ? null : dataCurta(data),
+                      aoTocar: _escolherData,
+                    ),
                   ),
                 ],
               ),
