@@ -92,4 +92,42 @@ void main() {
       expect(repo.itens, isEmpty);
     },
   );
+
+  group('quando o repositório falha', () {
+    final erro = StateError('banco indisponível');
+
+    void esperarErroLogado(String oQue) {
+      final (nivel, evento) = logger.registros.last;
+      expect(nivel, NivelLog.erro);
+      expect(evento.oQue, oQue);
+    }
+
+    test('adicionar retorna false e registra erro', () async {
+      repo.falha = erro;
+
+      expect(await vm().adicionar('Leite'), isFalse);
+      esperarErroLogado('falha_ao_adicionar_item');
+    });
+
+    test('alternarComprado registra erro', () async {
+      await vm().adicionar('Leite');
+      repo.falha = erro;
+
+      await vm().alternarComprado(repo.itens.single);
+
+      esperarErroLogado('falha_ao_alternar_item');
+    });
+
+    test('remover devolve o item ao estado e registra erro', () async {
+      await vm().adicionar('Leite');
+      await pumpEventQueue();
+      final item = container.read(listaViewModelProvider).value!.single;
+      repo.falha = erro;
+
+      await vm().remover(item);
+
+      expect(container.read(listaViewModelProvider).value, [item]);
+      esperarErroLogado('falha_ao_remover_item');
+    });
+  });
 }

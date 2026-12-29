@@ -21,13 +21,25 @@ class ListaViewModel extends StreamNotifier<List<Item>> {
       _log(NivelLog.debug, 'nome_item_recusado', 'adicionar', 'nome_vazio');
       return false;
     }
-    await ref.read(listaRepositoryProvider).adicionar(nome);
+    try {
+      await ref.read(listaRepositoryProvider).adicionar(nome);
+    } on Object catch (erro, stack) {
+      _logErro('falha_ao_adicionar_item', 'adicionar', erro, stack);
+      return false;
+    }
     _log(NivelLog.info, 'item_adicionado', 'adicionar', 'acao_usuario');
     return true;
   }
 
   Future<void> alternarComprado(Item item) async {
-    await ref.read(listaRepositoryProvider).atualizar(item.alternarComprado());
+    try {
+      await ref
+          .read(listaRepositoryProvider)
+          .atualizar(item.alternarComprado());
+    } on Object catch (erro, stack) {
+      _logErro('falha_ao_alternar_item', 'alternarComprado', erro, stack);
+      return;
+    }
     _log(NivelLog.info, 'item_alternado', 'alternarComprado', 'acao_usuario');
   }
 
@@ -37,11 +49,24 @@ class ListaViewModel extends StreamNotifier<List<Item>> {
     if (atual != null) {
       state = AsyncData(atual.where((i) => i.id != item.id).toList());
     }
-    await ref.read(listaRepositoryProvider).remover(item.id);
+    try {
+      await ref.read(listaRepositoryProvider).remover(item.id);
+    } on Object catch (erro, stack) {
+      if (atual != null) state = AsyncData(atual);
+      _logErro('falha_ao_remover_item', 'remover', erro, stack);
+      return;
+    }
     _log(NivelLog.info, 'item_removido', 'remover', 'acao_usuario');
   }
 
-  void _log(NivelLog nivel, String oQue, String metodo, String porQue) {
+  void _log(
+    NivelLog nivel,
+    String oQue,
+    String metodo,
+    String porQue, {
+    Object? erro,
+    StackTrace? stack,
+  }) {
     ref
         .read(logger5WsProvider)
         .registrar(
@@ -53,6 +78,18 @@ class ListaViewModel extends StreamNotifier<List<Item>> {
             porQue: porQue,
             como: 'ui',
           ),
+          erro: erro,
+          stack: stack,
         );
   }
+
+  void _logErro(String oQue, String metodo, Object erro, StackTrace stack) =>
+      _log(
+        NivelLog.erro,
+        oQue,
+        metodo,
+        'erro_repositorio',
+        erro: erro,
+        stack: stack,
+      );
 }
