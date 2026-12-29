@@ -14,6 +14,7 @@ Fonte única das regras do projeto. O `CLAUDE.md` resume e aponta para cá.
 lib/
   app/                      # bootstrap, flavor, providers (injeção de dependências)
   core/                     # infraestrutura compartilhada (ex.: log/)
+  ui/tema/                  # cores, textos e ícones com os nomes do design
   ui/components/            # componentes atômicos reutilizáveis
   features/<feature>/
     domain/                 # entidades, value objects, interface do repositório
@@ -27,7 +28,8 @@ lib/
 | `domain`    | apenas Dart (`dart:*`), `package:meta` e o próprio domain | regras de negócio e invariantes |
 | `data`      | `domain`, drift                                 | persistência; converte linhas ↔ entidades |
 | `viewmodel` | `domain`, `core`, Riverpod, `app/providers.dart` (dependências) | orquestra casos de uso, expõe estado, registra logs |
-| `view`      | `viewmodel`, `domain` (entidades para exibir), `ui/components`, Flutter | desenhar e repassar eventos |
+| `view`      | `viewmodel`, `domain` (entidades para exibir), `ui/components`, `ui/tema`, Flutter | desenhar e repassar eventos |
+| `ui/tema`   | Flutter e o pacote de ícones (só em `icones_app.dart`) | valores visuais do design; importável por `view`, `ui/components` e `app` |
 | `app`       | tudo                                            | montar dependências (providers) |
 
 ### Regras nas entidades
@@ -53,6 +55,7 @@ final item = item.alternarComprado(); // retorna cópia; entidade é imutável
 ## Componentes atômicos
 
 - Ficam em `lib/ui/components/`, um componente por arquivo.
+- Cores, estilos de texto e ícones vêm só de `lib/ui/tema/` (`CoresApp`, `TextosApp`, `IconesApp`); nada de literal de cor, fonte ou `Icons.*` nos componentes e views. O `ThemeData` do app (`temaApp()`) é montado a partir desses valores.
 - Recebem tudo por parâmetro (textos, ícones, callbacks); não leem providers nem conhecem features.
 - Estendem por composição: um componente maior combina componentes menores.
 - Cada componente tem seu teste de widget isolado; a tela não repete esses testes.

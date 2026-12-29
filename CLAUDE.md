@@ -18,6 +18,7 @@ App Flutter (Android) de lista de mercado. Arquitetura MVVM com regras de negóc
 
 ## Componentes
 Componentes atômicos em `lib/ui/components/`: parametrizáveis, sem conhecer features, reutilizados pelas Views.
+Visual (cores, textos, ícones) em `lib/ui/tema/`; nada de literal nos componentes.
 
 ## Testes
 - Toda entidade e value object tem teste unitário.
