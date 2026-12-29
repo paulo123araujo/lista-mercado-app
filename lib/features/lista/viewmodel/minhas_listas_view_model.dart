@@ -1,0 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lista_mercado/app/providers.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
+
+final minhasListasViewModelProvider =
+    StreamNotifierProvider<MinhasListasViewModel, List<Lista>>(
+      MinhasListasViewModel.new,
+    );
+
+/// Listas da tela inicial, da mais recente para a mais antiga.
+class MinhasListasViewModel extends StreamNotifier<List<Lista>> {
+  @override
+  Stream<List<Lista>> build() =>
+      ref.watch(listaRepositoryProvider).observarListas();
+}

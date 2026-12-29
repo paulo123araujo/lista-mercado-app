@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/app/flavor.dart';
 import 'package:lista_mercado/app/providers.dart';
-import 'package:lista_mercado/features/lista/view/lista_page.dart';
+import 'package:lista_mercado/features/lista/view/inicio_page.dart';
 import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:lista_mercado/ui/tema/tema_app.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +25,7 @@ class ListaMercadoApp extends ConsumerWidget {
     return MaterialApp(
       title: titulo,
       theme: temaApp(),
-      home: ListaPage(titulo: titulo),
+      home: const InicioPage(),
     );
   }
 }

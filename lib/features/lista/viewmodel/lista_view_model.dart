@@ -1,16 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/core/log/log_5ws.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 
-final listaViewModelProvider =
-    StreamNotifierProvider<ListaViewModel, List<Item>>(ListaViewModel.new);
+/// Itens de uma lista, por `listaId`. Estado `null`: a lista não existe.
+final StreamNotifierProviderFamily<ListaViewModel, Lista?, int>
+listaViewModelProvider = StreamNotifierProvider.autoDispose
+    .family<ListaViewModel, Lista?, int>(ListaViewModel.new);
 
-class ListaViewModel extends StreamNotifier<List<Item>> {
+class ListaViewModel extends StreamNotifier<Lista?> {
+  new(this.listaId);
+
+  final int listaId;
+
   @override
-  Stream<List<Item>> build() =>
-      ref.watch(listaRepositoryProvider).observarItens();
+  Stream<Lista?> build() =>
+      ref.watch(listaRepositoryProvider).observarLista(listaId);
 
   /// Retorna `false` quando [texto] não forma um [NomeItem] válido.
   Future<bool> adicionar(String texto) async {
@@ -22,7 +30,7 @@ class ListaViewModel extends StreamNotifier<List<Item>> {
       return false;
     }
     try {
-      await ref.read(listaRepositoryProvider).adicionar(nome);
+      await ref.read(listaRepositoryProvider).adicionarItem(listaId, nome);
     } on Object catch (erro, stack) {
       _logErro('falha_ao_adicionar_item', 'adicionar', erro, stack);
       return false;
@@ -35,7 +43,7 @@ class ListaViewModel extends StreamNotifier<List<Item>> {
     try {
       await ref
           .read(listaRepositoryProvider)
-          .atualizar(item.alternarComprado());
+          .atualizarItem(item.alternarComprado());
     } on Object catch (erro, stack) {
       _logErro('falha_ao_alternar_item', 'alternarComprado', erro, stack);
       return;
@@ -46,11 +54,9 @@ class ListaViewModel extends StreamNotifier<List<Item>> {
   /// Remove do estado na hora (otimista) e depois do repositório.
   Future<void> remover(Item item) async {
     final atual = state.value;
-    if (atual != null) {
-      state = AsyncData(atual.where((i) => i.id != item.id).toList());
-    }
+    if (atual != null) state = AsyncData(atual.removerItem(item.id));
     try {
-      await ref.read(listaRepositoryProvider).remover(item.id);
+      await ref.read(listaRepositoryProvider).removerItem(item.id);
     } on Object catch (erro, stack) {
       if (atual != null) state = AsyncData(atual);
       _logErro('falha_ao_remover_item', 'remover', erro, stack);

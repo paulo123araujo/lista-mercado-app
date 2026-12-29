@@ -1,32 +1,52 @@
 import 'dart:async';
 
 import 'package:lista_mercado/features/lista/domain/item.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/lista_repository.dart';
 import 'package:lista_mercado/features/lista/domain/nome_item.dart';
+import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 
 /// Repositório em memória para testes.
 class FakeListaRepository implements ListaRepository {
-  final itens = <Item>[];
+  /// Listas sem os itens (id, nome, data), em ordem de criação.
+  final _listas = <Lista>[];
 
-  /// Quando definido, `remover` só conclui após este completer.
+  /// Itens com a lista a que pertencem.
+  final itens = <({int listaId, Item item})>[];
+
+  /// Quando definido, `removerItem` só conclui após este completer.
   Completer<void>? bloqueioRemocao;
+
+  /// Quando definido, `criar` só conclui após este completer.
+  Completer<void>? bloqueioCriacao;
 
   /// Quando definido, as operações de escrita lançam este erro.
   Error? falha;
 
-  final _mudancas = StreamController<List<Item>>.broadcast();
+  final _mudancas = StreamController<void>.broadcast();
   var _proximoId = 1;
 
-  void _emitir() => _mudancas.add(List.unmodifiable(itens));
+  /// Listas com seus itens, da mais recente para a mais antiga.
+  List<Lista> get listas => [
+    for (final l in _listas.reversed)
+      Lista(
+        id: l.id,
+        nome: l.nome,
+        dataPrevista: l.dataPrevista,
+        itens: [
+          for (final e in itens)
+            if (e.listaId == l.id) e.item,
+        ],
+      ),
+  ];
 
-  @override
-  Stream<List<Item>> observarItens() {
-    late final StreamController<List<Item>> saida;
-    StreamSubscription<List<Item>>? origem;
-    saida = StreamController<List<Item>>(
+  Stream<T> _observar<T>(T Function() ler) {
+    late final StreamController<T> saida;
+    StreamSubscription<void>? origem;
+    saida = StreamController<T>(
       onListen: () {
-        saida.add(List.unmodifiable(itens));
-        origem = _mudancas.stream.listen(saida.add);
+        saida.add(ler());
+        origem = _mudancas.stream.listen((_) => saida.add(ler()));
       },
       onCancel: () => origem?.cancel(),
     );
@@ -34,27 +54,49 @@ class FakeListaRepository implements ListaRepository {
   }
 
   @override
-  Future<Item> adicionar(NomeItem nome) async {
+  Stream<List<Lista>> observarListas() => _observar(() => listas);
+
+  @override
+  Stream<Lista?> observarLista(int id) =>
+      _observar(() => listas.where((l) => l.id == id).firstOrNull);
+
+  @override
+  Future<Lista> criar(NomeLista nome, DateTime? dataPrevista) async {
+    await bloqueioCriacao?.future;
+    if (falha case final f?) throw f;
+    final lista = Lista(
+      id: _proximoId++,
+      nome: nome,
+      dataPrevista: dataPrevista,
+    );
+    _listas.add(lista);
+    _mudancas.add(null);
+    return lista;
+  }
+
+  @override
+  Future<Item> adicionarItem(int listaId, NomeItem nome) async {
     if (falha case final f?) throw f;
     final item = Item(id: _proximoId++, nome: nome, comprado: false);
-    itens.add(item);
-    _emitir();
+    itens.add((listaId: listaId, item: item));
+    _mudancas.add(null);
     return item;
   }
 
   @override
-  Future<void> atualizar(Item item) async {
+  Future<void> atualizarItem(Item item) async {
     if (falha case final f?) throw f;
-    itens[itens.indexWhere((e) => e.id == item.id)] = item;
-    _emitir();
+    final i = itens.indexWhere((e) => e.item.id == item.id);
+    itens[i] = (listaId: itens[i].listaId, item: item);
+    _mudancas.add(null);
   }
 
   @override
-  Future<void> remover(int id) async {
+  Future<void> removerItem(int id) async {
     await bloqueioRemocao?.future;
     if (falha case final f?) throw f;
-    itens.removeWhere((e) => e.id == id);
-    _emitir();
+    itens.removeWhere((e) => e.item.id == id);
+    _mudancas.add(null);
   }
 
   Future<void> fechar() => _mudancas.close();
