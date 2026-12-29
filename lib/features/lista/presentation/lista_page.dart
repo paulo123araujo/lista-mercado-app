@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/app/providers.dart';
+import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListaPage extends ConsumerStatefulWidget {
@@ -21,7 +22,7 @@ class _ListaPageState extends ConsumerState<ListaPage> {
   Future<void> _adicionar() async {
     final nome = _controller.text;
     if (nome.trim().isEmpty) return;
-    await ref.read(listaRepositoryProvider).adicionar(nome);
+    await ref.read(listaRepositoryProvider).adicionar(NomeItem(nome));
     _controller.clear();
   }
 
@@ -64,9 +65,10 @@ class _ListaPageState extends ConsumerState<ListaPage> {
                       key: ValueKey(item.id),
                       onDismissed: (_) => repo.remover(item.id),
                       child: CheckboxListTile(
-                        title: Text(item.nome),
+                        title: Text(item.nome.valor),
                         value: item.comprado,
-                        onChanged: (_) => repo.alternarComprado(item.id),
+                        onChanged: (_) =>
+                            repo.atualizar(item.alternarComprado()),
                       ),
                     ),
                 ],

@@ -24,7 +24,7 @@ lib/
 
 | Camada      | Pode importar                                   | Responsabilidade |
 |-------------|-------------------------------------------------|------------------|
-| `domain`    | apenas Dart (`dart:*`) e o próprio domain        | regras de negócio e invariantes |
+| `domain`    | apenas Dart (`dart:*`), `package:meta` e o próprio domain | regras de negócio e invariantes |
 | `data`      | `domain`, drift                                 | persistência; converte linhas ↔ entidades |
 | `viewmodel` | `domain`, `core`, Riverpod                      | orquestra casos de uso, expõe estado, registra logs |
 | `view`      | `viewmodel`, `domain` (entidades para exibir), `ui/components`, Flutter | desenhar e repassar eventos |

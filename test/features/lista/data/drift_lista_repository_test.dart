@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/features/lista/data/app_database.dart';
 import 'package:lista_mercado/features/lista/data/drift_lista_repository.dart';
+import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 
 void main() {
   late AppDatabase db;
@@ -14,42 +15,34 @@ void main() {
 
   tearDown(() => db.close());
 
-  test('adicionar retorna item com nome aparado e comprado=false', () async {
-    final item = await repo.adicionar('  Leite ');
+  test('adicionar persiste item não comprado', () async {
+    final item = await repo.adicionar(NomeItem('Leite'));
 
-    expect(item.nome, 'Leite');
+    expect(await repo.observarItens().first, [item]);
     expect(item.comprado, isFalse);
   });
 
   test('observarItens emite itens em ordem de inserção', () async {
-    await repo.adicionar('Leite');
-    await repo.adicionar('Pão');
+    await repo.adicionar(NomeItem('Leite'));
+    await repo.adicionar(NomeItem('Pão'));
 
     final itens = await repo.observarItens().first;
 
-    expect(itens.map((i) => i.nome), ['Leite', 'Pão']);
+    expect(itens.map((i) => i.nome.valor), ['Leite', 'Pão']);
   });
 
-  test('alternarComprado inverte o estado', () async {
-    final item = await repo.adicionar('Leite');
+  test('atualizar persiste o estado do item', () async {
+    final item = await repo.adicionar(NomeItem('Leite'));
 
-    await repo.alternarComprado(item.id);
+    await repo.atualizar(item.alternarComprado());
+
     expect((await repo.observarItens().first).single.comprado, isTrue);
-
-    await repo.alternarComprado(item.id);
-    expect((await repo.observarItens().first).single.comprado, isFalse);
   });
 
   test('remover tira o item', () async {
-    final item = await repo.adicionar('Leite');
+    final item = await repo.adicionar(NomeItem('Leite'));
 
     await repo.remover(item.id);
-
-    expect(await repo.observarItens().first, isEmpty);
-  });
-
-  test('adicionar rejeita nome vazio', () async {
-    await expectLater(repo.adicionar('   '), throwsArgumentError);
 
     expect(await repo.observarItens().first, isEmpty);
   });

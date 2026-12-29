@@ -1,14 +1,14 @@
 import 'package:lista_mercado/features/lista/domain/item.dart';
+import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 
-/// Fonte dos itens da lista. A UI depende só desta interface, para que a
-/// implementação local possa ser trocada por uma sincronizada no futuro.
+/// Persistência dos itens. Implementações guardam o que as entidades
+/// decidiram; as regras ficam em [Item] e [NomeItem].
 abstract interface class ListaRepository {
   Stream<List<Item>> observarItens();
 
-  /// Lança [ArgumentError] se [nome] estiver vazio após aparar espaços.
-  Future<Item> adicionar(String nome);
+  Future<Item> adicionar(NomeItem nome);
 
-  Future<void> alternarComprado(int id);
+  Future<void> atualizar(Item item);
 
   Future<void> remover(int id);
 }

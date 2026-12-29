@@ -10,7 +10,7 @@ App Flutter (Android) de lista de mercado. Arquitetura MVVM com regras de negóc
 - KISS e YAGNI: a solução mais simples que atende o pedido de hoje.
 
 ## Camadas (`lib/features/<feature>/`)
-- `domain/` — entidades e value objects com as regras de negócio; interface do repositório. Dart puro.
+- `domain/` — entidades e value objects com as regras de negócio; interface do repositório. Dart puro (+ `meta` para `@immutable`).
 - `data/` — implementação do repositório (drift).
 - `viewmodel/` — estado e ações da tela; único ponto que a View chama.
 - `view/` — só desenha e repassa eventos ao ViewModel.

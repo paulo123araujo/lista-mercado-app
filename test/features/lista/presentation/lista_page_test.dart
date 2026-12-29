@@ -7,6 +7,7 @@ import 'package:lista_mercado/app/flavor.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/domain/lista_repository.dart';
+import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _FakeRepo implements ListaRepository {
@@ -23,18 +24,16 @@ class _FakeRepo implements ListaRepository {
   }
 
   @override
-  Future<Item> adicionar(String nome) async {
-    final item = Item(id: _nextId++, nome: nome.trim(), comprado: false);
+  Future<Item> adicionar(NomeItem nome) async {
+    final item = Item(id: _nextId++, nome: nome, comprado: false);
     _itens.add(item);
     _emit();
     return item;
   }
 
   @override
-  Future<void> alternarComprado(int id) async {
-    final i = _itens.indexWhere((e) => e.id == id);
-    final it = _itens[i];
-    _itens[i] = Item(id: it.id, nome: it.nome, comprado: !it.comprado);
+  Future<void> atualizar(Item item) async {
+    _itens[_itens.indexWhere((e) => e.id == item.id)] = item;
     _emit();
   }
 

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:lista_mercado/features/lista/data/app_database.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/domain/lista_repository.dart';
+import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 
 class DriftListaRepository implements ListaRepository {
   new(this._db);
@@ -16,21 +17,20 @@ class DriftListaRepository implements ListaRepository {
   }
 
   @override
-  Future<Item> adicionar(String nome) async {
-    final aparado = nome.trim();
-    if (aparado.isEmpty) {
-      throw ArgumentError.value(nome, 'nome', 'não pode ser vazio');
-    }
+  Future<Item> adicionar(NomeItem nome) async {
     final row = await _db
         .into(_db.itens)
-        .insertReturning(ItensCompanion.insert(nome: aparado));
+        .insertReturning(ItensCompanion.insert(nome: nome.valor));
     return _toItem(row);
   }
 
   @override
-  Future<void> alternarComprado(int id) async {
-    await (_db.update(_db.itens)..where((t) => t.id.equals(id))).write(
-      ItensCompanion.custom(comprado: _db.itens.comprado.not()),
+  Future<void> atualizar(Item item) async {
+    await (_db.update(_db.itens)..where((t) => t.id.equals(item.id))).write(
+      ItensCompanion(
+        nome: Value(item.nome.valor),
+        comprado: Value(item.comprado),
+      ),
     );
   }
 
@@ -40,5 +40,5 @@ class DriftListaRepository implements ListaRepository {
   }
 
   Item _toItem(ItemRow row) =>
-      Item(id: row.id, nome: row.nome, comprado: row.comprado);
+      Item(id: row.id, nome: NomeItem(row.nome), comprado: row.comprado);
 }
