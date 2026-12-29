@@ -20,21 +20,27 @@ class BotaoPrincipal extends StatelessWidget {
           color: CoresApp.acao,
           shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: aoTocar,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 58),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 12,
-                ),
-                child: Center(
-                  widthFactor: 1,
-                  child: Text(
-                    rotulo,
-                    textAlign: TextAlign.center,
-                    style: TextosApp.botao.copyWith(color: Colors.white),
+          child: Semantics(
+            button: true,
+            enabled: aoTocar != null,
+            child: InkWell(
+              onTap: aoTocar,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 58),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      rotulo,
+                      textAlign: TextAlign.center,
+                      style: TextosApp.botao.copyWith(
+                        color: CoresApp.textoSobreAcao,
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -49,4 +49,19 @@ void main() {
     expect(arquivos, isNotEmpty);
     expect(arquivos, everyElement('lib/ui/tema/icones_app.dart'));
   });
+
+  test('componentes não escrevem cor solta (usam CoresApp)', () {
+    final soltas = Directory('lib/ui/components')
+        .listSync()
+        .whereType<File>()
+        .expand(
+          (f) => f
+              .readAsLinesSync()
+              .where((l) => l.contains('Colors.') || l.contains('Color(0x'))
+              .map((l) => '${f.path}: ${l.trim()}'),
+        )
+        .toList();
+
+    expect(soltas, isEmpty);
+  });
 }

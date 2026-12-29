@@ -62,4 +62,41 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('leitor de tela vê botão habilitado', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _montar(BotaoPrincipal(rotulo: 'Confirmar', aoTocar: () {})),
+    );
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Confirmar')),
+      isSemantics(
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        hasTapAction: true,
+        label: 'Confirmar',
+      ),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('leitor de tela vê botão desabilitado', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _montar(const BotaoPrincipal(rotulo: 'Salvar', aoTocar: null)),
+    );
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Salvar')),
+      isSemantics(
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+        label: 'Salvar',
+      ),
+    );
+    handle.dispose();
+  });
 }

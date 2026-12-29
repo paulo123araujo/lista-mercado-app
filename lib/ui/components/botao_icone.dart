@@ -21,18 +21,17 @@ class BotaoIcone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: rotulo,
-      excludeSemantics: true,
-      child: Tooltip(
-        message: rotulo,
-        child: InkResponse(
-          onTap: aoTocar,
-          radius: lado / 2,
-          child: SizedBox.square(
-            dimension: lado,
-            child: Icon(icone, size: IconesApp.tamanho, color: cor),
+    // um só nó para o leitor de tela: rótulo + botão + ação de toque
+    return MergeSemantics(
+      child: Semantics(
+        label: rotulo,
+        child: IconButton(
+          onPressed: aoTocar,
+          icon: Icon(icone, size: IconesApp.tamanho, color: cor),
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints.tightFor(width: lado, height: lado),
+          style: const ButtonStyle(
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ),
       ),

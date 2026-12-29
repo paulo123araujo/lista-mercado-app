@@ -37,6 +37,28 @@ void main() {
     expect(find.bySemanticsLabel('Voltar'), findsOneWidget);
   });
 
+  testWidgets('leitor de tela vê um botão acionável e focável', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _montar(
+        BotaoIcone(icone: IconesApp.voltar, rotulo: 'Voltar', aoTocar: () {}),
+      ),
+    );
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Voltar')),
+      isSemantics(
+        isButton: true,
+        hasTapAction: true,
+        isFocusable: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        label: 'Voltar',
+      ),
+    );
+    handle.dispose();
+  });
+
   testWidgets('alvo de toque cumpre o mínimo do Android', (tester) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(

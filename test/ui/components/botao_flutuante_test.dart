@@ -66,4 +66,23 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('leitor de tela vê um botão', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _montar(
+        BotaoFlutuante(
+          icone: IconesApp.compras,
+          rotulo: 'Ir às compras',
+          aoTocar: () {},
+        ),
+      ),
+    );
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Ir às compras')),
+      isSemantics(isButton: true, hasTapAction: true, label: 'Ir às compras'),
+    );
+    handle.dispose();
+  });
 }

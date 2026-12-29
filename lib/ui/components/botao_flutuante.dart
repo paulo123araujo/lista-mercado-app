@@ -36,26 +36,36 @@ class BotaoFlutuante extends StatelessWidget {
         color: fundo,
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: aoTocar,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 62),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 8, 24, 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icone, size: IconesApp.tamanho, color: Colors.white),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Text(
-                      rotulo,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextosApp.botao.copyWith(color: Colors.white),
+        child: Semantics(
+          button: true,
+          enabled: true,
+          child: InkWell(
+            onTap: aoTocar,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 62),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 24, 8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      icone,
+                      size: IconesApp.tamanho,
+                      color: CoresApp.textoSobreAcao,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Text(
+                        rotulo,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextosApp.botao.copyWith(
+                          color: CoresApp.textoSobreAcao,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

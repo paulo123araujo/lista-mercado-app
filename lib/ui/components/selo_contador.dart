@@ -24,7 +24,7 @@ class SeloContador extends StatelessWidget {
         child: Text(
           texto,
           textAlign: TextAlign.center,
-          style: TextosApp.legenda.copyWith(color: Colors.white),
+          style: TextosApp.legenda.copyWith(color: CoresApp.textoSobreAcao),
         ),
       ),
     );

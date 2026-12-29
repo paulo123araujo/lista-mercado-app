@@ -29,6 +29,9 @@ abstract final class CoresApp {
   /// Linhas entre áreas.
   static const divisorClaro = Color(0xFFEFE9E3);
 
+  /// Texto e ícones sobre `acao`, `sucesso` e `texto` (botões, selo).
+  static const textoSobreAcao = Color(0xFFFFFFFF);
+
   /// Fundo das telas e da busca.
   static const fundo = Color(0xFFFFFFFF);
 

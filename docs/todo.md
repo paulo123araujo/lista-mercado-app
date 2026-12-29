@@ -5,6 +5,14 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ## Dívidas técnicas
 
 ### Código
+- [ ] **Componentes base — ajustes pequenos da revisão** (`lib/ui/components/`, `lib/ui/tema/`):
+  - `temaApp()` usa `size: 24` em vez de `IconesApp.tamanho`;
+  - `Cabecalho` tem o texto fixo `'Voltar'` (componentes deveriam receber textos por parâmetro);
+  - o `ColorScheme` mantém as cores padrão do Material em `secondary` (verde-água), que aparecem se algum widget do Material usar essa cor;
+  - o título do `Cabecalho` não tem limite de linhas, e com fonte ampliada um título longo pode ocupar a tela;
+  - o `SeloContador` deixa de ser pílula quando a fonte cresce (raio fixo de 14; usar `StadiumBorder`);
+  - a `BarraProgresso` não informa nada ao leitor de tela (falta um rótulo ou valor opcional);
+  - o teste do `TituloSecao` confere dois `Expanded` em vez da marcação de cabeçalho.
 - [ ] **Corrida rara no swipe-to-delete** (`lib/features/lista/viewmodel/lista_view_model.dart`, `remover`). Se o drift emitir uma lista antiga logo após o swipe (ex.: marcar e arrastar em poucos ms), o item volta com a mesma chave e o debug acusa "dismissed Dismissible still in tree". Em release, a linha aparece por um instante com altura zero.
 - [ ] **Quebra de linha em valor de log** (`lib/core/log/log_5ws.dart`, `_valor`). `\n`/`\r` são postos entre aspas, mas não escapados, e a linha se divide em duas. Hoje todos os valores são constantes do código.
 - [ ] **`ItemMarcavel` usa o título como chave do `Dismissible`** quando `key` é nula (`lib/ui/components/item_marcavel.dart`). Dois itens com o mesmo título e sem chave dariam erro de chave duplicada. Exigir `key` quando houver `aoRemover`.
