@@ -1,16 +1,19 @@
 import 'package:lista_mercado/ui/tema/cores_app.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Barra horizontal que preenche a fração [valor] (0 a 1).
+/// Barra horizontal que preenche a fração [valor] (0 a 1). Com [rotulo],
+/// o leitor de tela anuncia o rótulo e a porcentagem.
 class BarraProgresso extends StatelessWidget {
   const new({
     required this.valor,
+    this.rotulo,
     this.trilho = CoresApp.acaoEscura,
     this.preenchimento = CoresApp.cabecalho,
     super.key,
   });
 
   final double valor;
+  final String? rotulo;
   final Color trilho;
   final Color preenchimento;
 
@@ -21,7 +24,7 @@ class BarraProgresso extends StatelessWidget {
   Widget build(BuildContext context) {
     const raio = BorderRadius.all(Radius.circular(5));
 
-    return ClipRRect(
+    final barra = ClipRRect(
       borderRadius: raio,
       child: Container(
         height: 10,
@@ -36,6 +39,13 @@ class BarraProgresso extends StatelessWidget {
           ),
         ),
       ),
+    );
+    final texto = rotulo;
+    if (texto == null) return barra;
+    return Semantics(
+      label: texto,
+      value: '${(valorLimitado * 100).round()}%',
+      child: barra,
     );
   }
 }

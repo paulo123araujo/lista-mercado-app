@@ -25,4 +25,24 @@ void main() {
 
     expect(tester.getSize(find.byKey(const Key('preenchimento'))).width, 150);
   });
+
+  testWidgets('com rótulo, o leitor de tela ouve rótulo e porcentagem', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: temaApp(),
+        home: const Scaffold(
+          body: BarraProgresso(valor: 0.5, rotulo: 'Progresso das compras'),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getSemantics(find.byType(BarraProgresso)),
+      isSemantics(label: 'Progresso das compras', value: '50%'),
+    );
+    handle.dispose();
+  });
 }

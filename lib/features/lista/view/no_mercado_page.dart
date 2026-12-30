@@ -58,7 +58,10 @@ class NoMercadoPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         spacing: 12,
                         children: [
-                          BarraProgresso(valor: lista.progresso),
+                          BarraProgresso(
+                            valor: lista.progresso,
+                            rotulo: 'Progresso das compras',
+                          ),
                           Text(
                             textoProgresso(lista),
                             style: TextosApp.apoio.copyWith(
