@@ -50,10 +50,31 @@ void main() {
     expect(estado().editandoListaId, isNull);
   });
 
-  test('buscar guarda o texto', () {
-    vm().buscar('maca');
+  test('categorias visíveis seguem a busca de categoria', () {
+    vm().buscarCategoria('pad');
 
-    expect(estado().busca, 'maca');
+    expect(container.read(categoriasVisiveisProvider).map((c) => c.id), [
+      'padaria',
+    ]);
+  });
+
+  test('produtos visíveis seguem a busca de produto, por categoria', () {
+    vm().buscarProduto('MAÇÃ');
+
+    expect(
+      container.read(produtosVisiveisProvider('hortifruti')).map((p) => p.id),
+      [_maca],
+    );
+  });
+
+  test('iniciarNova limpa as buscas', () {
+    vm()
+      ..buscarCategoria('pad')
+      ..buscarProduto('maca')
+      ..iniciarNova();
+
+    expect(estado().buscaCategoria, isEmpty);
+    expect(estado().buscaProduto, isEmpty);
   });
 
   test('sair sem salvar de uma lista nova guarda o rascunho', () {

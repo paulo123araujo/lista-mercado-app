@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/core/formato/data_curta.dart';
+import 'package:lista_mercado/features/lista/view/rotas.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/botao_principal.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
@@ -55,7 +56,11 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
     final salva = await ref
         .read(montagemViewModelProvider.notifier)
         .salvar(_nome, _data);
-    if (salva && mounted) Navigator.of(context).pop();
+    if (!salva || !mounted) return;
+    // nova: volta ao início; edição: volta à lista
+    Navigator.of(context).popUntil(
+      _editando ? ModalRoute.withName(Rotas.lista) : (rota) => rota.isFirst,
+    );
   }
 
   @override

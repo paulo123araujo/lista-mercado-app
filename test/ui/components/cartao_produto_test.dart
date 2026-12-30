@@ -7,21 +7,20 @@ import '../../support/montar_componente.dart';
 
 Widget _cartao({
   required int quantidade,
+  double largura = 120,
   VoidCallback? aoAumentar,
   VoidCallback? aoDiminuir,
 }) => montarComponente(
-  SizedBox(
-    width: 120,
-    child: CartaoProduto(
-      nome: 'Maçã',
-      fundo: const Color(0xFFCFE8AE),
-      ilustracao: ilustracaoDeTeste,
-      quantidade: quantidade,
-      aoAumentar: aoAumentar ?? () {},
-      aoDiminuir: aoDiminuir ?? () {},
-      rotuloAumentar: 'Aumentar Maçã',
-      rotuloDiminuir: 'Diminuir Maçã',
-    ),
+  largura: largura,
+  CartaoProduto(
+    nome: 'Maçã',
+    fundo: const Color(0xFFCFE8AE),
+    ilustracao: ilustracaoDeTeste,
+    quantidade: quantidade,
+    aoAumentar: aoAumentar ?? () {},
+    aoDiminuir: aoDiminuir ?? () {},
+    rotuloAumentar: 'Aumentar Maçã',
+    rotuloDiminuir: 'Diminuir Maçã',
   ),
 );
 
@@ -70,5 +69,20 @@ void main() {
     await tester.tap(find.text('Maçã'));
 
     expect(aumentos, 1);
+  });
+
+  testWidgets('na largura da grade, o controle fica dentro do cartão', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_cartao(quantidade: 12, largura: 113.6));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final cartao = tester.getRect(find.byType(CartaoProduto));
+    for (final rotulo in ['Aumentar Maçã', 'Diminuir Maçã']) {
+      final botao = tester.getRect(find.bySemanticsLabel(rotulo));
+      expect(cartao.contains(botao.topLeft), isTrue, reason: rotulo);
+      expect(cartao.contains(botao.bottomRight - const Offset(1, 1)), isTrue);
+    }
   });
 }

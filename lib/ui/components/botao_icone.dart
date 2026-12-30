@@ -9,6 +9,7 @@ class BotaoIcone extends StatelessWidget {
     required this.rotulo,
     required this.aoTocar,
     this.cor = CoresApp.texto,
+    this.largura = lado,
     super.key,
   });
 
@@ -18,6 +19,10 @@ class BotaoIcone extends StatelessWidget {
   final String rotulo;
   final VoidCallback aoTocar;
   final Color cor;
+
+  /// Largura da área de toque; a altura é sempre [lado]. Use
+  /// `double.infinity` para ocupar o espaço dado pelo pai.
+  final double largura;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +34,7 @@ class BotaoIcone extends StatelessWidget {
           onPressed: aoTocar,
           icon: Icon(icone, size: IconesApp.tamanho, color: cor),
           padding: EdgeInsets.zero,
-          constraints: const BoxConstraints.tightFor(width: lado, height: lado),
+          constraints: BoxConstraints.tightFor(width: largura, height: lado),
           style: const ButtonStyle(
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),

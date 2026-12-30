@@ -16,15 +16,13 @@ QuadroCategoria _quadro({String? contador, VoidCallback? aoTocar}) =>
 
 void main() {
   testWidgets('mostra o nome; selo só com contador', (tester) async {
-    await tester.pumpWidget(
-      montarComponente(SizedBox(width: 110, child: _quadro())),
-    );
+    await tester.pumpWidget(montarComponente(_quadro(), largura: 110));
     await tester.pumpAndSettle();
     expect(find.text('Hortifruti'), findsOneWidget);
     expect(find.byType(SeloContador), findsNothing);
 
     await tester.pumpWidget(
-      montarComponente(SizedBox(width: 110, child: _quadro(contador: '3'))),
+      montarComponente(_quadro(contador: '3'), largura: 110),
     );
     await tester.pumpAndSettle();
     expect(find.text('3'), findsOneWidget);
@@ -36,9 +34,7 @@ void main() {
     final handle = tester.ensureSemantics();
     var toques = 0;
     await tester.pumpWidget(
-      montarComponente(
-        SizedBox(width: 110, child: _quadro(aoTocar: () => toques++)),
-      ),
+      montarComponente(_quadro(aoTocar: () => toques++), largura: 110),
     );
     await tester.pumpAndSettle();
 

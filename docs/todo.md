@@ -5,6 +5,9 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ## Dívidas técnicas
 
 ### Código
+- [ ] **Ids dos produtos vêm do nome** (`tool/catalogo/gerar.mjs`): renomear um produto no `prototipo.mjs` muda o id, e itens já gravados com o id antigo deixam de aparecer nas listas. Antes de renomear, fixar os ids (ex.: tabela de ids no gerador).
+- [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
+- [ ] **`CampoComAcao` sem uso** desde que o item passou a vir do catálogo: remover se nenhuma tela voltar a usá-lo.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
   - `ListaPage` pode agendar mais de um `maybePop` quando a lista não existe (inofensivo hoje; usar um `ref.listen` que volte uma vez só);
   - o teste de nome longo do `CartaoLista` não confere que o total fica dentro do cartão;
@@ -43,16 +46,15 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ## Melhorias futuras
 
+- [ ] **Próximos projetos até o protótipo completo:** detalhes da lista (agrupada por categoria, "Editar" e "Ir às compras"), no mercado/concluída (progresso, "Concluir lista", cartão cinza com ✓) e comprar novamente.
 - [ ] **Próximas etapas da tela inicial** (design em `docs/superpowers/specs/2026-12-29-tela-inicial-listas-design.md`):
   - estado "Concluída" (cartão cinza com ✓), junto com a tela "No mercado";
-  - miniaturas de categoria no cartão, junto com o catálogo;
-  - quantidade por item, junto com a tela de produtos;
   - carregar mais ao rolar, se o número de listas crescer;
-  - editar, renomear e apagar lista; limpar a data depois de escolhida;
+  - apagar lista; limpar a data depois de escolhida;
   - mensagem ao usuário quando salvar a lista falha.
-- [ ] **Peças específicas das telas novas** (cartão de lista, quadradinho de categoria, cartão de produto, linha do carrinho, rodapé com total, campo de data) **e ilustrações de produtos/categorias**: criar junto com cada tela (design em `docs/superpowers/specs/2026-12-29-tema-componentes-base-design.md`).
+- [ ] **Linha do carrinho** (tela "No mercado"): criar junto com essa tela.
 - [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
 - [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
-- [ ] **Estratégia de migração do drift** antes da próxima mudança de schema (hoje: versão 2; a v2 recriou o banco do zero porque a v1 só tinha dados de teste).
+- [ ] **Estratégia de migração do drift** antes da próxima mudança de schema (hoje: versão 3; v2 e v3 recriaram o banco do zero porque só havia dados de teste).
 - [ ] **Publicação na Play Store**: assinatura própria, ícone, nome e política de privacidade.
 - [ ] **E2E no CI com emulador**, se rodar só no pre-push local deixar de ser suficiente.

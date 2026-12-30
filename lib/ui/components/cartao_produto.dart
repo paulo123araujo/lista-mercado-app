@@ -75,15 +75,14 @@ class CartaoProduto extends StatelessWidget {
             ),
           ),
           if (temQuantidade)
-            Center(
-              child: ControleQuantidade(
-                texto: '$quantidade',
-                aoDiminuir: aoDiminuir,
-                aoAumentar: aoAumentar,
-                rotuloDiminuir: rotuloDiminuir,
-                rotuloAumentar: rotuloAumentar,
-                estilo: TextosApp.botao,
-              ),
+            ControleQuantidade(
+              texto: '$quantidade',
+              aoDiminuir: aoDiminuir,
+              aoAumentar: aoAumentar,
+              rotuloDiminuir: rotuloDiminuir,
+              rotuloAumentar: rotuloAumentar,
+              estilo: TextosApp.botao,
+              ocuparLargura: true,
             )
           else
             TextButton(

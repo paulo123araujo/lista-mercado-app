@@ -1,0 +1,63 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lista_mercado/app/providers.dart';
+import 'package:lista_mercado/features/lista/view/categorias_page.dart';
+import 'package:lista_mercado/features/lista/view/produtos_page.dart';
+import 'package:lista_mercado/ui/tema/tema_app.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../support/fake_lista_repository.dart';
+import '../../../support/logger_em_memoria.dart';
+
+Future<void> _montar(
+  WidgetTester tester,
+  Widget tela, {
+  double escala = 1,
+}) async {
+  // tela de celular comum: 1080×2340 px a 2,75
+  tester.view
+    ..physicalSize = const Size(1080, 2340)
+    ..devicePixelRatio = 2.75;
+  addTearDown(tester.view.reset);
+  final repo = FakeListaRepository();
+  addTearDown(repo.fechar);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        listaRepositoryProvider.overrideWithValue(repo),
+        logger5WsProvider.overrideWithValue(LoggerEmMemoria()),
+      ],
+      child: MaterialApp(
+        theme: temaApp(),
+        home: MediaQuery(
+          data: MediaQueryData(
+            size: const Size(1080 / 2.75, 2340 / 2.75),
+            textScaler: TextScaler.linear(escala),
+          ),
+          child: tela,
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  for (final escala in [1.0, 1.5]) {
+    testWidgets('categorias sem estouro (fonte x$escala)', (tester) async {
+      await _montar(tester, const CategoriasPage(), escala: escala);
+
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('produtos sem estouro (fonte x$escala)', (tester) async {
+      await _montar(
+        tester,
+        const ProdutosPage(categoriaId: 'frios-e-laticinios'),
+        escala: escala,
+      );
+
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

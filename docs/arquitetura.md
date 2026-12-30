@@ -52,6 +52,10 @@ final item = item.alternarComprado(); // retorna cópia; entidade é imutável
 - O ViewModel não conhece widgets. Retorna valores simples (`bool`, estado) para a View reagir.
 - Atualizações que o usuário vê na hora (ex.: remover) são otimistas no estado do ViewModel.
 
+## Catálogo e ilustrações
+
+O catálogo de produtos (categorias, nomes, cores) e as ilustrações em SVG são gerados por `make catalogo` a partir de `tool/catalogo/prototipo.mjs` (cópia do script do protótipo de design). Os arquivos gerados — `assets/ilustracoes/*.svg`, `lib/features/lista/domain/catalogo_gerado.dart` e `lib/features/lista/view/aparencia_catalogo_gerado.dart` — vão para o git e não são editados à mão: mude o `prototipo.mjs` e gere de novo. O build não usa Node.
+
 ## Componentes atômicos
 
 - Ficam em `lib/ui/components/`, um componente por arquivo.
@@ -120,5 +124,5 @@ Registre o resultado da verificação na mensagem do commit que adiciona o pacot
 
 | Dado | Onde | Finalidade |
 |------|------|------------|
-| Itens da lista (nome, comprado) | SQLite local no aparelho | funcionamento da lista |
+| Itens da lista (produto do catálogo, quantidade, comprado) | SQLite local no aparelho | funcionamento da lista |
 | Listas (nome, data prevista) | SQLite local no aparelho | organizar as compras em várias listas |

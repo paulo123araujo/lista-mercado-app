@@ -14,6 +14,7 @@ class ControleQuantidade extends StatelessWidget {
     required this.rotuloDiminuir,
     required this.rotuloAumentar,
     this.estilo = TextosApp.apoio,
+    this.ocuparLargura = false,
     super.key,
   });
 
@@ -24,31 +25,52 @@ class ControleQuantidade extends StatelessWidget {
   final String rotuloAumentar;
   final TextStyle estilo;
 
+  /// Divide a largura dada entre os dois botões, com o texto no meio
+  /// encolhendo se preciso (cartões estreitos da grade de produtos).
+  final bool ocuparLargura;
+
   @override
   Widget build(BuildContext context) {
+    final texto = Text(
+      this.texto,
+      textAlign: TextAlign.center,
+      maxLines: 1,
+      style: estilo.copyWith(color: CoresApp.texto),
+    );
+    final menos = BotaoIcone(
+      icone: IconesApp.diminuir,
+      rotulo: rotuloDiminuir,
+      aoTocar: aoDiminuir,
+      cor: CoresApp.acao,
+      largura: ocuparLargura ? double.infinity : BotaoIcone.lado,
+    );
+    final mais = BotaoIcone(
+      icone: IconesApp.adicionar,
+      rotulo: rotuloAumentar,
+      aoTocar: aoAumentar,
+      cor: CoresApp.acao,
+      largura: ocuparLargura ? double.infinity : BotaoIcone.lado,
+    );
+    if (ocuparLargura) {
+      return Row(
+        children: [
+          Expanded(child: menos),
+          Flexible(
+            child: FittedBox(fit: BoxFit.scaleDown, child: texto),
+          ),
+          Expanded(child: mais),
+        ],
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        BotaoIcone(
-          icone: IconesApp.diminuir,
-          rotulo: rotuloDiminuir,
-          aoTocar: aoDiminuir,
-          cor: CoresApp.acao,
-        ),
+        menos,
         ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 52),
-          child: Text(
-            texto,
-            textAlign: TextAlign.center,
-            style: estilo.copyWith(color: CoresApp.texto),
-          ),
+          child: texto,
         ),
-        BotaoIcone(
-          icone: IconesApp.adicionar,
-          rotulo: rotuloAumentar,
-          aoTocar: aoAumentar,
-          cor: CoresApp.acao,
-        ),
+        mais,
       ],
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/core/log/log_5ws.dart';
+import 'package:lista_mercado/features/lista/domain/catalogo.dart';
 import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
@@ -11,14 +13,20 @@ import 'package:meta/meta.dart';
 class EstadoMontagem {
   const new({
     required this.rascunho,
-    this.busca = '',
+    this.buscaCategoria = '',
+    this.buscaProduto = '',
     this.editandoListaId,
     this.nome = '',
     this.data,
   });
 
   final Rascunho rascunho;
-  final String busca;
+
+  /// Texto da busca na tela de categorias.
+  final String buscaCategoria;
+
+  /// Texto da busca na tela de produtos (limpo ao entrar nela).
+  final String buscaProduto;
 
   /// Lista em edição; `null` numa lista nova.
   final int? editandoListaId;
@@ -27,17 +35,14 @@ class EstadoMontagem {
   final String nome;
   final DateTime? data;
 
-  EstadoMontagem comRascunho(Rascunho novo) => EstadoMontagem(
-    rascunho: novo,
-    busca: busca,
-    editandoListaId: editandoListaId,
-    nome: nome,
-    data: data,
-  );
-
-  EstadoMontagem comBusca(String texto) => EstadoMontagem(
-    rascunho: rascunho,
-    busca: texto,
+  EstadoMontagem copiar({
+    Rascunho? rascunho,
+    String? buscaCategoria,
+    String? buscaProduto,
+  }) => EstadoMontagem(
+    rascunho: rascunho ?? this.rascunho,
+    buscaCategoria: buscaCategoria ?? this.buscaCategoria,
+    buscaProduto: buscaProduto ?? this.buscaProduto,
     editandoListaId: editandoListaId,
     nome: nome,
     data: data,
@@ -46,6 +51,26 @@ class EstadoMontagem {
 
 final montagemViewModelProvider =
     NotifierProvider<MontagemViewModel, EstadoMontagem>(MontagemViewModel.new);
+
+/// Categorias que combinam com a busca de categoria.
+final categoriasVisiveisProvider = Provider<List<Categoria>>(
+  (ref) => ref
+      .watch(catalogoProvider)
+      .categoriasQueCombinam(
+        ref.watch(montagemViewModelProvider).buscaCategoria,
+      ),
+);
+
+/// Produtos da categoria que combinam com a busca de produto.
+final ProviderFamily<List<Produto>, String> produtosVisiveisProvider =
+    Provider.family<List<Produto>, String>(
+      (ref, categoriaId) => ref
+          .watch(catalogoProvider)
+          .produtosQueCombinam(
+            categoriaId,
+            ref.watch(montagemViewModelProvider).buscaProduto,
+          ),
+    );
 
 /// Montagem de uma lista pelo catálogo. Mantido vivo: o rascunho de uma
 /// lista nova abandonada fica guardado (só na memória) para a próxima.
@@ -66,12 +91,15 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
   );
 
   void aumentar(String produtoId) =>
-      state = state.comRascunho(state.rascunho.aumentar(produtoId));
+      state = state.copiar(rascunho: state.rascunho.aumentar(produtoId));
 
   void diminuir(String produtoId) =>
-      state = state.comRascunho(state.rascunho.diminuir(produtoId));
+      state = state.copiar(rascunho: state.rascunho.diminuir(produtoId));
 
-  void buscar(String texto) => state = state.comBusca(texto);
+  void buscarCategoria(String texto) =>
+      state = state.copiar(buscaCategoria: texto);
+
+  void buscarProduto(String texto) => state = state.copiar(buscaProduto: texto);
 
   /// Numa lista nova, guarda o rascunho para a próxima; numa edição,
   /// descarta.

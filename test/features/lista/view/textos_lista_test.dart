@@ -17,4 +17,10 @@ void main() {
     );
     expect(textoSituacao(const SemData()), 'Sem data');
   });
+
+  test('rótulo do total na lista, no singular e no plural', () {
+    expect(rotuloTotalNaLista(0), 'itens na lista');
+    expect(rotuloTotalNaLista(1), 'item na lista');
+    expect(rotuloTotalNaLista(7), 'itens na lista');
+  });
 }

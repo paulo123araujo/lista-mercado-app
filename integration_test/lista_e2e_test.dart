@@ -7,12 +7,17 @@ import 'package:lista_mercado/app/providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _lista = 'Lista E2E';
-const _item = 'Leite E2E';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('cria lista, adiciona, marca e remove item', (tester) async {
+  testWidgets('monta, salva e edita uma lista pelo catálogo', (tester) async {
+    final semantica = tester.ensureSemantics();
+    Future<void> tocar(Finder alvo) async {
+      await tester.tap(alvo);
+      await tester.pumpAndSettle();
+    }
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [flavorProvider.overrideWithValue(Flavor.dev)],
@@ -22,41 +27,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Minhas listas'), findsOneWidget);
 
-    await tester.tap(find.text('Nova lista'));
-    await tester.pumpAndSettle();
+    // montar: Hortifruti → Maçã x2
+    await tocar(find.text('Nova lista'));
+    await tocar(find.text('Hortifruti'));
+    await tocar(find.text('Adicionar').first);
+    await tocar(find.bySemanticsLabel('Aumentar Maçã'));
+    expect(find.text('2'), findsWidgets);
+    await tocar(find.bySemanticsLabel('Voltar'));
+    expect(find.text('2'), findsWidgets); // selo da categoria e total
+
+    // revisar e salvar
+    await tocar(find.bySemanticsLabel('Revisar a lista'));
+    expect(find.text('qtd: 2'), findsOneWidget);
+    await tocar(find.text('Confirmar'));
     await tester.enterText(find.byType(TextField), _lista);
     await tester.pump();
-    await tester.tap(find.text('Salvar'));
-    await tester.pumpAndSettle();
+    await tocar(find.text('Salvar'));
+    expect(find.text(_lista), findsOneWidget);
+    expect(find.text('2 itens'), findsOneWidget);
 
-    // a lista nova fica no topo; o nome pode repetir de execuções anteriores
-    final cartao = find.text(_lista).first;
-    expect(cartao, findsOneWidget);
-    expect(find.text('0 itens').first, findsOneWidget);
-    expect(find.text('Sem data').first, findsOneWidget);
+    // abrir e marcar
+    await tocar(find.text(_lista));
+    await tocar(find.text('Maçã · qtd: 2'));
 
-    await tester.tap(cartao);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), _item);
-    await tester.tap(find.byKey(const Key('adicionar')));
-    await tester.pumpAndSettle();
-    expect(find.text(_item), findsOneWidget);
+    // editar: diminuir a maçã para 1
+    await tocar(find.text('Editar'));
+    expect(find.text('Editar lista'), findsOneWidget);
+    await tocar(find.text('Hortifruti'));
+    await tocar(find.bySemanticsLabel('Diminuir Maçã'));
+    await tocar(find.bySemanticsLabel('Voltar'));
+    await tocar(find.bySemanticsLabel('Revisar a lista'));
+    await tocar(find.text('Confirmar'));
+    expect(find.text('Confirme o nome e a data'), findsOneWidget);
+    await tocar(find.text('Salvar'));
 
-    await tester.tap(find.text(_item));
-    await tester.pumpAndSettle();
+    // de volta na lista, com a maçã ainda marcada
     final linha = find.ancestor(
-      of: find.text(_item),
+      of: find.text('Maçã · qtd: 1'),
       matching: find.byType(CheckboxListTile),
     );
     expect(tester.widget<CheckboxListTile>(linha).value, isTrue);
 
-    await tester.drag(find.text(_item), const Offset(-1000, 0));
-    await tester.pumpAndSettle();
-    expect(find.text(_item), findsNothing);
-
-    await tester.tap(find.bySemanticsLabel('Voltar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Minhas listas'), findsOneWidget);
-    expect(find.text('0 itens').first, findsOneWidget);
+    await tocar(find.bySemanticsLabel('Voltar'));
+    expect(find.text('1 item'), findsOneWidget);
+    expect(find.text('1 de 1 no carrinho'), findsOneWidget);
+    semantica.dispose();
   });
 }

@@ -1,12 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lista_mercado/features/lista/view/aparencia_catalogo_gerado.dart';
+import 'package:lista_mercado/features/lista/view/categorias_page.dart';
 import 'package:lista_mercado/features/lista/view/lista_page.dart';
-import 'package:lista_mercado/features/lista/view/nova_lista_page.dart';
+import 'package:lista_mercado/features/lista/view/rotas.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
+import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/minhas_listas_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/botao_flutuante.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
 import 'package:lista_mercado/ui/components/cartao_lista.dart';
+import 'package:lista_mercado/ui/components/miniatura_categoria.dart';
 import 'package:lista_mercado/ui/tema/cores_app.dart';
 import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:lista_mercado/ui/tema/textos_app.dart';
@@ -19,6 +23,7 @@ class InicioPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final estado = ref.watch(minhasListasViewModelProvider);
+    final catalogo = ref.watch(catalogoViewModelProvider);
 
     return Scaffold(
       floatingActionButtonLocation: const _BotaoNoCanto(),
@@ -26,10 +31,12 @@ class InicioPage extends ConsumerWidget {
         icone: IconesApp.adicionar,
         rotulo: 'Nova lista',
         aoTocar: () {
-          // provisório: a montagem pelo catálogo entra na próxima etapa
           ref.read(montagemViewModelProvider.notifier).iniciarNova();
           Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const NovaListaPage()),
+            MaterialPageRoute<void>(
+              settings: const RouteSettings(name: Rotas.categorias),
+              builder: (_) => const CategoriasPage(),
+            ),
           );
         },
       ),
@@ -70,8 +77,17 @@ class InicioPage extends ConsumerWidget {
                       titulo: lista.nome.valor,
                       total: textoTotal(lista.totalItens),
                       situacao: textoSituacao(lista.situacao),
+                      miniaturas: [
+                        for (final categoriaId
+                            in lista.categoriasDosItens(catalogo).take(3))
+                          MiniaturaCategoria(
+                            fundo: corDaCategoria(categoriaId),
+                            ilustracao: ilustracaoDaCategoria(categoriaId),
+                          ),
+                      ],
                       aoTocar: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
+                          settings: const RouteSettings(name: Rotas.lista),
                           builder: (_) => ListaPage(listaId: lista.id),
                         ),
                       ),
