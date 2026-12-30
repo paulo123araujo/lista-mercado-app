@@ -5,22 +5,10 @@ Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da
 categoria. Para criar um, siga `docs/ilustracoes.md` (lotes em
 `tool/catalogo/desenhos/`) e rode `make catalogo`.
 
-Total: 30
+Total: 18
 
 | Categoria | Produto | Arquivo |
 |---|---|---|
-| Frios e laticínios | Muçarela | `frios-e-laticinios-mucarela.svg` |
-| Frios e laticínios | Queijo prato | `frios-e-laticinios-queijo-prato.svg` |
-| Frios e laticínios | Queijo minas | `frios-e-laticinios-queijo-minas.svg` |
-| Frios e laticínios | Parmesão | `frios-e-laticinios-parmesao.svg` |
-| Frios e laticínios | Ricota | `frios-e-laticinios-ricota.svg` |
-| Frios e laticínios | Peito de peru | `frios-e-laticinios-peito-de-peru.svg` |
-| Frios e laticínios | Mortadela | `frios-e-laticinios-mortadela.svg` |
-| Frios e laticínios | Salame | `frios-e-laticinios-salame.svg` |
-| Frios e laticínios | Apresuntado | `frios-e-laticinios-apresuntado.svg` |
-| Doces e salgadinhos | Chocolate | `doces-e-salgadinhos-chocolate.svg` |
-| Doces e salgadinhos | Pirulito | `doces-e-salgadinhos-pirulito.svg` |
-| Congelados | Picolé | `congelados-picole.svg` |
 | Limpeza | Sabão em barra | `limpeza-sabao-em-barra.svg` |
 | Limpeza | Pano de chão | `limpeza-pano-de-chao.svg` |
 | Limpeza | Flanela | `limpeza-flanela.svg` |
