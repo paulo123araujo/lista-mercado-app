@@ -27,4 +27,33 @@ void main() {
 
     expect(listas.map((l) => l.nome.valor), ['B', 'A']);
   });
+
+  test('abertas primeiro, depois concluídas', () async {
+    final repo = FakeListaRepository();
+    addTearDown(repo.fechar);
+    final container = ProviderContainer(
+      overrides: [
+        listaRepositoryProvider.overrideWithValue(repo),
+        logger5WsProvider.overrideWithValue(LoggerEmMemoria()),
+      ],
+    )..listen(minhasListasViewModelProvider, (_, _) {});
+    addTearDown(container.dispose);
+    await repo.criar(NomeLista('Aberta antiga'), null, Rascunho());
+    final concluida = await repo.criar(
+      NomeLista('Concluída'),
+      null,
+      Rascunho(),
+    );
+    await repo.concluir(concluida.id);
+    await repo.criar(NomeLista('Aberta nova'), null, Rascunho());
+
+    await pumpEventQueue();
+    final listas = container.read(minhasListasViewModelProvider).value!;
+
+    expect(listas.map((l) => l.nome.valor), [
+      'Aberta nova',
+      'Aberta antiga',
+      'Concluída',
+    ]);
+  });
 }

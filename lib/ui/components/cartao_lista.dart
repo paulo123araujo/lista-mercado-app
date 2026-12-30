@@ -11,6 +11,7 @@ class CartaoLista extends StatelessWidget {
     required this.situacao,
     required this.aoTocar,
     this.miniaturas = const [],
+    this.esmaecido = false,
     super.key,
   });
 
@@ -22,13 +23,19 @@ class CartaoLista extends StatelessWidget {
   /// Até 3 miniaturas das categorias, ao lado da situação.
   final List<Widget> miniaturas;
 
+  /// Cartão apagado (lista concluída): fundo cinza e opacidade 0,65.
+  final bool esmaecido;
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: CoresApp.fundo,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
-        side: BorderSide(color: CoresApp.texto, width: 2),
+    final cartao = Material(
+      color: esmaecido ? CoresApp.concluidaFundo : CoresApp.fundo,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        side: BorderSide(
+          color: esmaecido ? CoresApp.concluidaFundo : CoresApp.texto,
+          width: 2,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       child: Semantics(
@@ -85,5 +92,6 @@ class CartaoLista extends StatelessWidget {
         ),
       ),
     );
+    return esmaecido ? Opacity(opacity: 0.65, child: cartao) : cartao;
   }
 }

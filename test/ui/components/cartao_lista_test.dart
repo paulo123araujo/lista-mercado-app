@@ -80,6 +80,28 @@ void main() {
     expect(find.text('m1'), findsOneWidget);
     expect(find.text('m2'), findsOneWidget);
   });
+
+  testWidgets('esmaecido fica com opacidade 0,65', (tester) async {
+    await tester.pumpWidget(
+      _montar(
+        const CartaoLista(
+          titulo: 'Feira',
+          total: '2 itens',
+          situacao: 'Concluída',
+          aoTocar: _nada,
+          esmaecido: true,
+        ),
+      ),
+    );
+
+    final opacidade = tester.widget<Opacity>(
+      find.descendant(
+        of: find.byType(CartaoLista),
+        matching: find.byType(Opacity),
+      ),
+    );
+    expect(opacidade.opacity, 0.65);
+  });
 }
 
 void _nada() {}

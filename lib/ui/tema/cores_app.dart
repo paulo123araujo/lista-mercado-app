@@ -32,6 +32,9 @@ abstract final class CoresApp {
   /// Texto e ícones sobre `acao`, `sucesso` e `texto` (botões, selo).
   static const textoSobreAcao = Color(0xFFFFFFFF);
 
+  /// Fundo e borda do cartão de lista concluída.
+  static const concluidaFundo = Color(0xFFECECEC);
+
   /// Fundo das telas e da busca.
   static const fundo = Color(0xFFFFFFFF);
 

@@ -27,7 +27,7 @@ void main() {
     lista = await repo.criar(
       NomeLista('Feira'),
       null,
-      Rascunho(const {'hortifruti-maca': 6}),
+      Rascunho(const {'hortifruti-maca': 6, 'padaria-pao-frances': 2}),
     );
     logger = LoggerEmMemoria();
     container = ProviderContainer(
@@ -46,9 +46,9 @@ void main() {
   });
 
   test('alternarComprado persiste o item invertido e loga', () async {
-    await vm().alternarComprado(lista.itens.single);
+    await vm().alternarComprado(lista.itens.first);
 
-    expect(repo.listas.single.itens.single.comprado, isTrue);
+    expect(repo.listas.single.itens.first.comprado, isTrue);
     final (nivel, evento) = logger.registros.single;
     expect(nivel, NivelLog.info);
     expect(evento.oQue, 'item_alternado');
@@ -57,7 +57,7 @@ void main() {
   test('falha do repositório registra erro', () async {
     repo.falha = StateError('banco indisponível');
 
-    await vm().alternarComprado(lista.itens.single);
+    await vm().alternarComprado(lista.itens.first);
 
     final (nivel, evento) = logger.registros.last;
     expect(nivel, NivelLog.erro);
@@ -68,12 +68,71 @@ void main() {
     final viewModel = vm();
     repo.bloqueioAtualizacao = Completer<void>();
 
-    final marcacao = viewModel.alternarComprado(lista.itens.single);
+    final marcacao = viewModel.alternarComprado(lista.itens.first);
     assinatura.close();
     await pumpEventQueue();
     repo.bloqueioAtualizacao!.complete();
 
     await expectLater(marcacao, completes);
     expect(logger.registros.last.$2.oQue, 'item_alternado');
+  });
+
+  group('concluir', () {
+    Future<void> marcarTudo() async {
+      for (final item in lista.itens) {
+        await vm().alternarComprado(item);
+      }
+      await pumpEventQueue();
+      logger.registros.clear();
+    }
+
+    test('com tudo marcado conclui, grava e loga', () async {
+      await marcarTudo();
+
+      expect(await vm().concluir(), isTrue);
+
+      expect(repo.listas.single.concluida, isTrue);
+      final (nivel, evento) = logger.registros.single;
+      expect(nivel, NivelLog.info);
+      expect(evento.oQue, 'lista_concluida');
+    });
+
+    test('com item desmarcado é recusado e nada é gravado', () async {
+      await vm().alternarComprado(lista.itens.first);
+      await pumpEventQueue();
+      logger.registros.clear();
+
+      expect(await vm().concluir(), isFalse);
+
+      expect(repo.listas.single.concluida, isFalse);
+      final (nivel, evento) = logger.registros.single;
+      expect(nivel, NivelLog.debug);
+      expect(evento.oQue, 'conclusao_recusada');
+    });
+
+    test('falha do repositório retorna false e loga erro', () async {
+      await marcarTudo();
+      repo.falha = StateError('banco indisponível');
+
+      expect(await vm().concluir(), isFalse);
+
+      expect(logger.registros.single.$2.oQue, 'falha_ao_concluir_lista');
+    });
+
+    test('toque duplo conclui uma vez só', () async {
+      await marcarTudo();
+      repo.bloqueioConclusao = Completer<void>();
+
+      final primeira = vm().concluir();
+      final segunda = vm().concluir();
+      repo.bloqueioConclusao!.complete();
+
+      expect(await primeira, isTrue);
+      expect(await segunda, isFalse);
+      expect(
+        logger.registros.where((r) => r.$2.oQue == 'lista_concluida'),
+        hasLength(1),
+      );
+    });
   });
 }

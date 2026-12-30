@@ -18,6 +18,7 @@ class ListaViewModel extends StreamNotifier<Lista?> {
   /// Lido no `build`: as ações podem terminar depois que a tela fechou e o
   /// provider foi descartado, e o log não pode se perder.
   late Logger5Ws _logger;
+  var _concluindo = false;
 
   @override
   Stream<Lista?> build() {
@@ -35,6 +36,34 @@ class ListaViewModel extends StreamNotifier<Lista?> {
       return;
     }
     _log(NivelLog.info, 'item_alternado', 'alternarComprado', 'acao_usuario');
+  }
+
+  /// Conclui a lista como ela está agora. Retorna `false` se ela não pode
+  /// ser concluída (algum item desmarcado, já concluída), se o repositório
+  /// falha ou se outra conclusão está em andamento (toque duplo).
+  Future<bool> concluir() async {
+    final lista = state.value;
+    if (_concluindo || lista == null || !lista.podeConcluir) {
+      _log(
+        NivelLog.debug,
+        'conclusao_recusada',
+        'concluir',
+        _concluindo ? 'em_andamento' : 'nao_pode',
+      );
+      return false;
+    }
+    _concluindo = true;
+    try {
+      final concluida = lista.concluir();
+      await ref.read(listaRepositoryProvider).concluir(concluida.id);
+    } on Object catch (erro, stack) {
+      _logErro('falha_ao_concluir_lista', 'concluir', erro, stack);
+      return false;
+    } finally {
+      _concluindo = false;
+    }
+    _log(NivelLog.info, 'lista_concluida', 'concluir', 'acao_usuario');
+    return true;
   }
 
   void _log(

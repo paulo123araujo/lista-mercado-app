@@ -7,9 +7,12 @@ final minhasListasViewModelProvider =
       MinhasListasViewModel.new,
     );
 
-/// Listas da tela inicial, da mais recente para a mais antiga.
+/// Listas da tela inicial: abertas primeiro, depois concluídas; dentro de
+/// cada grupo, da mais recente para a mais antiga.
 class MinhasListasViewModel extends StreamNotifier<List<Lista>> {
   @override
-  Stream<List<Lista>> build() =>
-      ref.watch(listaRepositoryProvider).observarListas();
+  Stream<List<Lista>> build() => ref
+      .watch(listaRepositoryProvider)
+      .observarListas()
+      .map(ordenarParaInicio);
 }
