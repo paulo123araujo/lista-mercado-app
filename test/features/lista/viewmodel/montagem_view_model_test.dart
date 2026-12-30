@@ -68,6 +68,22 @@ void main() {
     );
   });
 
+  test('mudar quantidade não recalcula categorias nem produtos visíveis', () {
+    var avisos = 0;
+    container
+      ..listen(categoriasVisiveisProvider, (_, _) => avisos++)
+      ..listen(produtosVisiveisProvider('hortifruti'), (_, _) => avisos++);
+
+    vm()
+      ..aumentar(_maca)
+      ..diminuir(_maca);
+    container
+      ..read(categoriasVisiveisProvider)
+      ..read(produtosVisiveisProvider('hortifruti'));
+
+    expect(avisos, 0);
+  });
+
   test('nome e data digitados ficam guardados ao voltar e avançar', () {
     vm()
       ..iniciarNova()

@@ -111,7 +111,7 @@ final categoriasVisiveisProvider = Provider<List<Categoria>>(
   (ref) => ref
       .watch(catalogoProvider)
       .categoriasQueCombinam(
-        ref.watch(montagemViewModelProvider).buscaCategoria,
+        ref.watch(montagemViewModelProvider.select((e) => e.buscaCategoria)),
       ),
 );
 
@@ -122,7 +122,7 @@ final ProviderFamily<List<Produto>, String> produtosVisiveisProvider =
           .watch(catalogoProvider)
           .produtosQueCombinam(
             categoriaId,
-            ref.watch(montagemViewModelProvider).buscaProduto,
+            ref.watch(montagemViewModelProvider.select((e) => e.buscaProduto)),
           ),
     );
 
