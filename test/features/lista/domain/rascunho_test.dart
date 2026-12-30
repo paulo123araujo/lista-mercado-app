@@ -1,5 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/features/lista/domain/catalogo.dart';
+import 'package:lista_mercado/features/lista/domain/item.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
+import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
+import 'package:lista_mercado/features/lista/domain/quantidade.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 
 const _maca = Produto(id: 'h-maca', nome: 'Maçã', categoriaId: 'h');
@@ -60,5 +64,28 @@ void main() {
 
     expect(original.quantidadeDe('h-maca'), 1);
     expect(() => original.itens['x'] = 1, throwsUnsupportedError);
+  });
+
+  test('daLista copia produtos e quantidades', () {
+    final lista = Lista(
+      id: 1,
+      nome: NomeLista('Feira'),
+      itens: [
+        Item(
+          id: 1,
+          produtoId: 'h-maca',
+          quantidade: Quantidade(6),
+          comprado: true,
+        ),
+        Item(
+          id: 2,
+          produtoId: 'p-pao',
+          quantidade: Quantidade(12),
+          comprado: false,
+        ),
+      ],
+    );
+
+    expect(Rascunho.daLista(lista), Rascunho(const {'h-maca': 6, 'p-pao': 12}));
   });
 }

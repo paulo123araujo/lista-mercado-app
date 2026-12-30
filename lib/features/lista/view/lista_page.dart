@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
-import 'package:lista_mercado/ui/components/campo_com_acao.dart';
 import 'package:lista_mercado/ui/components/item_marcavel.dart';
-import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Itens de uma lista (detalhes provisório até as telas de produtos).
+/// Itens de uma lista (provisória até a tela de detalhes): marcar como
+/// comprado.
 class ListaPage extends ConsumerWidget {
   const new({required this.listaId, super.key});
 
@@ -16,6 +16,7 @@ class ListaPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final estado = ref.watch(listaViewModelProvider(listaId));
     final vm = ref.read(listaViewModelProvider(listaId).notifier);
+    final catalogo = ref.watch(catalogoViewModelProvider);
     final navegador = Navigator.of(context);
 
     return Scaffold(
@@ -40,31 +41,18 @@ class ListaPage extends ConsumerWidget {
                   );
                   return const SizedBox.shrink();
                 }
-                return Column(
+                return ListView(
+                  padding: const EdgeInsets.only(bottom: 116),
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: CampoComAcao(
-                        rotulo: 'Novo item',
-                        icone: IconesApp.adicionar,
-                        chaveAcao: const Key('adicionar'),
-                        aoConfirmar: vm.adicionar,
+                    for (final item in lista.itens)
+                      ItemMarcavel(
+                        key: ValueKey(item.id),
+                        titulo:
+                            '${catalogo.produto(item.produtoId)?.nome} · '
+                            'qtd: ${item.quantidade}',
+                        marcado: item.comprado,
+                        aoAlternar: () => vm.alternarComprado(item),
                       ),
-                    ),
-                    Expanded(
-                      child: ListView(
-                        children: [
-                          for (final item in lista.itens)
-                            ItemMarcavel(
-                              key: ValueKey(item.id),
-                              titulo: item.nome.valor,
-                              marcado: item.comprado,
-                              aoAlternar: () => vm.alternarComprado(item),
-                              aoRemover: () => vm.remover(item),
-                            ),
-                        ],
-                      ),
-                    ),
                   ],
                 );
               },

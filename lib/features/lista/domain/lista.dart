@@ -1,3 +1,4 @@
+import 'package:lista_mercado/features/lista/domain/catalogo.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:meta/meta.dart';
@@ -23,23 +24,29 @@ class Lista {
   final DateTime? dataPrevista;
   final List<Item> itens;
 
-  int get totalItens => itens.length;
+  /// Soma das quantidades.
+  int get totalItens => itens.fold(0, (soma, i) => soma + i.quantidade.valor);
 
   /// Algum item comprado vence a data; sem nenhum dos dois, "sem data".
+  /// "No carrinho" conta produtos, não quantidades.
   SituacaoLista get situacao {
     final marcados = itens.where((i) => i.comprado).length;
-    if (marcados > 0) return NoCarrinho(marcados, totalItens);
+    if (marcados > 0) return NoCarrinho(marcados, itens.length);
     final data = dataPrevista;
     if (data != null) return ComData(data);
     return const SemData();
   }
 
-  Lista removerItem(int itemId) => Lista(
-    id: id,
-    nome: nome,
-    dataPrevista: dataPrevista,
-    itens: itens.where((i) => i.id != itemId).toList(),
-  );
+  /// Categorias dos itens, sem repetir, na ordem do catálogo.
+  List<String> categoriasDosItens(Catalogo catalogo) {
+    final ids = {
+      for (final item in itens) ?catalogo.produto(item.produtoId)?.categoriaId,
+    };
+    return [
+      for (final categoria in catalogo.categorias)
+        if (ids.contains(categoria.id)) categoria.id,
+    ];
+  }
 
   @override
   bool operator ==(Object other) =>

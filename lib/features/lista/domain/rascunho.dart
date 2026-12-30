@@ -1,4 +1,5 @@
 import 'package:lista_mercado/features/lista/domain/catalogo.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:meta/meta.dart';
 
 /// Um produto do rascunho com sua quantidade.
@@ -12,6 +13,11 @@ typedef GrupoDoRascunho = ({Categoria categoria, List<ItemDoRascunho> itens});
 @immutable
 class Rascunho {
   new([Map<String, int> itens = const {}]) : itens = Map.unmodifiable(itens);
+
+  /// Rascunho com os produtos e quantidades de [lista] (para editar).
+  factory daLista(Lista lista) => Rascunho({
+    for (final item in lista.itens) item.produtoId: item.quantidade.valor,
+  });
 
   final Map<String, int> itens;
 

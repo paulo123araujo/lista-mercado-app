@@ -2,8 +2,14 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/features/lista/data/app_database.dart';
 import 'package:lista_mercado/features/lista/data/drift_lista_repository.dart';
-import 'package:lista_mercado/features/lista/domain/nome_item.dart';
+import 'package:lista_mercado/features/lista/domain/catalogo_gerado.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
+import 'package:lista_mercado/features/lista/domain/quantidade.dart';
+import 'package:lista_mercado/features/lista/domain/rascunho.dart';
+
+const _maca = 'hortifruti-maca';
+const _pao = 'padaria-pao-frances';
+const _agua = 'bebidas-agua';
 
 void main() {
   late AppDatabase db;
@@ -11,23 +17,32 @@ void main() {
 
   setUp(() {
     db = AppDatabase.forTesting(NativeDatabase.memory());
-    repo = DriftListaRepository(db);
+    repo = DriftListaRepository(db, catalogoPadrao);
   });
 
   tearDown(() => db.close());
 
-  test('criar devolve a lista com nome e data, sem itens', () async {
-    final lista = await repo.criar(NomeLista('Feira'), DateTime(2026, 12, 30));
+  test('criar grava nome, data e itens com quantidade', () async {
+    final lista = await repo.criar(
+      NomeLista('Feira'),
+      DateTime(2026, 12, 30),
+      Rascunho(const {_maca: 6, _pao: 12}),
+    );
 
-    expect(lista.nome, NomeLista('Feira'));
-    expect(lista.dataPrevista, DateTime(2026, 12, 30));
-    expect(lista.itens, isEmpty);
-    expect(await repo.observarLista(lista.id).first, lista);
+    final lida = (await repo.observarLista(lista.id).first)!;
+    expect(lida, lista);
+    expect(lida.nome, NomeLista('Feira'));
+    expect(lida.dataPrevista, DateTime(2026, 12, 30));
+    expect(
+      {for (final i in lida.itens) i.produtoId: i.quantidade},
+      {_maca: Quantidade(6), _pao: Quantidade(12)},
+    );
+    expect(lida.itens.every((i) => !i.comprado), isTrue);
   });
 
   test('observarListas emite da mais recente para a mais antiga', () async {
-    await repo.criar(NomeLista('A'), null);
-    await repo.criar(NomeLista('B'), null);
+    await repo.criar(NomeLista('A'), null, Rascunho());
+    await repo.criar(NomeLista('B'), null, Rascunho());
 
     final listas = await repo.observarListas().first;
 
@@ -35,34 +50,26 @@ void main() {
   });
 
   test('itens ficam só na própria lista', () async {
-    final a = await repo.criar(NomeLista('A'), null);
-    final b = await repo.criar(NomeLista('B'), null);
+    final a = await repo.criar(
+      NomeLista('A'),
+      null,
+      Rascunho(const {_maca: 1}),
+    );
+    final b = await repo.criar(NomeLista('B'), null, Rascunho());
 
-    final leite = await repo.adicionarItem(a.id, NomeItem('Leite'));
-
-    expect((await repo.observarLista(a.id).first)!.itens, [leite]);
     expect((await repo.observarLista(b.id).first)!.itens, isEmpty);
     final listas = await repo.observarListas().first;
-    expect(listas.firstWhere((l) => l.id == a.id).itens, [leite]);
-    expect(listas.firstWhere((l) => l.id == b.id).itens, isEmpty);
+    expect(listas.firstWhere((l) => l.id == a.id).itens, hasLength(1));
   });
 
-  test('itens da lista em ordem de inserção', () async {
-    final a = await repo.criar(NomeLista('A'), null);
-    await repo.adicionarItem(a.id, NomeItem('Leite'));
-    await repo.adicionarItem(a.id, NomeItem('Pão'));
+  test('atualizarItem persiste o comprado', () async {
+    final a = await repo.criar(
+      NomeLista('A'),
+      null,
+      Rascunho(const {_maca: 1}),
+    );
 
-    final itens = (await repo.observarLista(a.id).first)!.itens;
-
-    expect(itens.map((i) => i.nome.valor), ['Leite', 'Pão']);
-    expect(itens.every((i) => !i.comprado), isTrue);
-  });
-
-  test('atualizarItem persiste o estado do item', () async {
-    final a = await repo.criar(NomeLista('A'), null);
-    final item = await repo.adicionarItem(a.id, NomeItem('Leite'));
-
-    await repo.atualizarItem(item.alternarComprado());
+    await repo.atualizarItem(a.itens.single.alternarComprado());
 
     expect(
       (await repo.observarLista(a.id).first)!.itens.single.comprado,
@@ -70,13 +77,49 @@ void main() {
     );
   });
 
-  test('removerItem tira o item', () async {
-    final a = await repo.criar(NomeLista('A'), null);
-    final item = await repo.adicionarItem(a.id, NomeItem('Leite'));
+  test(
+    'editar troca nome, data e itens e mantém o comprado de quem fica',
+    () async {
+      final a = await repo.criar(
+        NomeLista('A'),
+        null,
+        Rascunho(const {_maca: 6, _pao: 12}),
+      );
+      final maca = a.itens.firstWhere((i) => i.produtoId == _maca);
+      await repo.atualizarItem(maca.alternarComprado());
 
-    await repo.removerItem(item.id);
+      await repo.editar(
+        a.id,
+        NomeLista('A2'),
+        DateTime(2027, 1, 3),
+        Rascunho(const {_maca: 3, _agua: 1}),
+      );
 
-    expect((await repo.observarLista(a.id).first)!.itens, isEmpty);
+      final lida = (await repo.observarLista(a.id).first)!;
+      expect(lida.nome, NomeLista('A2'));
+      expect(lida.dataPrevista, DateTime(2027, 1, 3));
+      final porProduto = {for (final i in lida.itens) i.produtoId: i};
+      expect(porProduto.keys, unorderedEquals([_maca, _agua]));
+      expect(porProduto[_maca]!.quantidade, Quantidade(3));
+      expect(porProduto[_maca]!.comprado, isTrue);
+      expect(porProduto[_agua]!.comprado, isFalse);
+    },
+  );
+
+  test('item de produto fora do catálogo fica de fora', () async {
+    final a = await repo.criar(
+      NomeLista('A'),
+      null,
+      Rascunho(const {_maca: 1}),
+    );
+    await db.customStatement(
+      'INSERT INTO itens (lista_id, produto_id, quantidade, comprado) '
+      "VALUES (${a.id}, 'sumiu-do-catalogo', 2, 0)",
+    );
+
+    final lida = (await repo.observarLista(a.id).first)!;
+
+    expect(lida.itens.map((i) => i.produtoId), [_maca]);
   });
 
   test('observarLista de id inexistente emite null', () async {
@@ -84,7 +127,11 @@ void main() {
   });
 
   test('data prevista volta no mesmo dia, sem hora', () async {
-    final a = await repo.criar(NomeLista('A'), DateTime(2026, 12, 31, 23, 30));
+    final a = await repo.criar(
+      NomeLista('A'),
+      DateTime(2026, 12, 31, 23, 30),
+      Rascunho(),
+    );
 
     expect(
       (await repo.observarLista(a.id).first)!.dataPrevista,
@@ -92,25 +139,37 @@ void main() {
     );
   });
 
-  test('banco da versão 1 abre vazio e funciona', () async {
+  test('banco da versão 2 abre vazio e funciona', () async {
     await db.close();
     db = AppDatabase.forTesting(
       NativeDatabase.memory(
         setup: (raw) {
           raw
             ..execute(
-              'CREATE TABLE itens (id INTEGER PRIMARY KEY AUTOINCREMENT, '
-              'nome TEXT NOT NULL, comprado INTEGER NOT NULL DEFAULT 0)',
+              'CREATE TABLE listas (id INTEGER PRIMARY KEY AUTOINCREMENT, '
+              'nome TEXT NOT NULL, data_prevista TEXT NULL)',
             )
-            ..execute("INSERT INTO itens (nome) VALUES ('velho')")
-            ..execute('PRAGMA user_version = 1');
+            ..execute(
+              'CREATE TABLE itens (id INTEGER PRIMARY KEY AUTOINCREMENT, '
+              'lista_id INTEGER NOT NULL, nome TEXT NOT NULL, '
+              'comprado INTEGER NOT NULL DEFAULT 0)',
+            )
+            ..execute("INSERT INTO listas (nome) VALUES ('velha')")
+            ..execute(
+              "INSERT INTO itens (lista_id, nome) VALUES (1, 'texto livre')",
+            )
+            ..execute('PRAGMA user_version = 2');
         },
       ),
     );
-    repo = DriftListaRepository(db);
+    repo = DriftListaRepository(db, catalogoPadrao);
 
     expect(await repo.observarListas().first, isEmpty);
-    final a = await repo.criar(NomeLista('A'), null);
-    expect(await repo.adicionarItem(a.id, NomeItem('Leite')), isNotNull);
+    final a = await repo.criar(
+      NomeLista('A'),
+      null,
+      Rascunho(const {_maca: 1}),
+    );
+    expect((await repo.observarLista(a.id).first)!.itens, hasLength(1));
   });
 }

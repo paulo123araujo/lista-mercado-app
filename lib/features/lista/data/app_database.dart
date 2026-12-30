@@ -16,8 +16,16 @@ class Listas extends Table {
 class Itens extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get listaId => integer().references(Listas, #id)();
-  TextColumn get nome => text()();
+
+  /// Id do produto no catálogo.
+  TextColumn get produtoId => text()();
+  IntColumn get quantidade => integer()();
   BoolColumn get comprado => boolean().withDefault(const Constant(false))();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {listaId, produtoId},
+  ];
 }
 
 @DriftDatabase(tables: [Listas, Itens])
@@ -27,9 +35,9 @@ class AppDatabase extends _$AppDatabase {
   new forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
-  /// A versão 1 só tinha dados de teste: recria o banco do zero.
+  /// As versões 1 e 2 só tinham dados de teste: recria o banco do zero.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, de, para) async {

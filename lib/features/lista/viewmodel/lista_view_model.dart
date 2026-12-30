@@ -4,9 +4,8 @@ import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/core/log/log_5ws.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/domain/lista.dart';
-import 'package:lista_mercado/features/lista/domain/nome_item.dart';
 
-/// Itens de uma lista, por `listaId`. Estado `null`: a lista não existe.
+/// Uma lista e seus itens, por `listaId`. Estado `null`: a lista não existe.
 final StreamNotifierProviderFamily<ListaViewModel, Lista?, int>
 listaViewModelProvider = StreamNotifierProvider.autoDispose
     .family<ListaViewModel, Lista?, int>(ListaViewModel.new);
@@ -26,25 +25,6 @@ class ListaViewModel extends StreamNotifier<Lista?> {
     return ref.watch(listaRepositoryProvider).observarLista(listaId);
   }
 
-  /// Retorna `false` quando [texto] não forma um [NomeItem] válido.
-  Future<bool> adicionar(String texto) async {
-    final NomeItem nome;
-    try {
-      nome = NomeItem(texto);
-    } on NomeItemInvalido {
-      _log(NivelLog.debug, 'nome_item_recusado', 'adicionar', 'nome_vazio');
-      return false;
-    }
-    try {
-      await ref.read(listaRepositoryProvider).adicionarItem(listaId, nome);
-    } on Object catch (erro, stack) {
-      _logErro('falha_ao_adicionar_item', 'adicionar', erro, stack);
-      return false;
-    }
-    _log(NivelLog.info, 'item_adicionado', 'adicionar', 'acao_usuario');
-    return true;
-  }
-
   Future<void> alternarComprado(Item item) async {
     try {
       await ref
@@ -55,20 +35,6 @@ class ListaViewModel extends StreamNotifier<Lista?> {
       return;
     }
     _log(NivelLog.info, 'item_alternado', 'alternarComprado', 'acao_usuario');
-  }
-
-  /// Remove do estado na hora (otimista) e depois do repositório.
-  Future<void> remover(Item item) async {
-    final atual = state.value;
-    if (atual != null) state = AsyncData(atual.removerItem(item.id));
-    try {
-      await ref.read(listaRepositoryProvider).removerItem(item.id);
-    } on Object catch (erro, stack) {
-      if (atual != null && ref.mounted) state = AsyncData(atual);
-      _logErro('falha_ao_remover_item', 'remover', erro, stack);
-      return;
-    }
-    _log(NivelLog.info, 'item_removido', 'remover', 'acao_usuario');
   }
 
   void _log(

@@ -3,6 +3,7 @@ import 'package:lista_mercado/features/lista/view/lista_page.dart';
 import 'package:lista_mercado/features/lista/view/nova_lista_page.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/minhas_listas_view_model.dart';
+import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/botao_flutuante.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
 import 'package:lista_mercado/ui/components/cartao_lista.dart';
@@ -24,9 +25,13 @@ class InicioPage extends ConsumerWidget {
       floatingActionButton: BotaoFlutuante(
         icone: IconesApp.adicionar,
         rotulo: 'Nova lista',
-        aoTocar: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const NovaListaPage())),
+        aoTocar: () {
+          // provisório: a montagem pelo catálogo entra na próxima etapa
+          ref.read(montagemViewModelProvider.notifier).iniciarNova();
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const NovaListaPage()),
+          );
+        },
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
