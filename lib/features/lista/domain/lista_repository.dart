@@ -25,4 +25,7 @@ abstract interface class ListaRepository {
   );
 
   Future<void> atualizarItem(Item item);
+
+  /// Grava a lista como concluída. Quem decide se pode é [Lista.concluir].
+  Future<void> concluir(int id);
 }

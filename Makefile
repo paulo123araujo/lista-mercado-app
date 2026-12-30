@@ -1,10 +1,13 @@
-.PHONY: setup e2e gen catalogo run-dev run-prod test analyze format apk-dev apk-prod
+.PHONY: setup e2e gen catalogo migracoes run-dev run-prod test analyze format apk-dev apk-prod
 
 setup:
 	git config core.hooksPath .githooks
 
 gen:
 	dart run build_runner build --delete-conflicting-outputs
+
+migracoes:
+	dart run drift_dev make-migrations
 
 catalogo:
 	node tool/catalogo/gerar.mjs

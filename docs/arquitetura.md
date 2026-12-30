@@ -52,6 +52,18 @@ final item = item.alternarComprado(); // retorna cópia; entidade é imutável
 - O ViewModel não conhece widgets. Retorna valores simples (`bool`, estado) para a View reagir.
 - Atualizações que o usuário vê na hora (ex.: remover) são otimistas no estado do ViewModel.
 
+## Banco e migrações
+
+O banco (drift) muda só por **migração que preserva os dados**, com a ferramenta do drift (`make migracoes` = `dart run drift_dev make-migrations`, configurada em `build.yaml`). Roteiro de toda mudança de esquema:
+
+1. Com o esquema atual, rode `make migracoes` (garante a foto da versão atual em `drift_schemas/`).
+2. Mude as tabelas em `lib/features/lista/data/app_database.dart` e suba `schemaVersion`.
+3. Rode `make gen` e `make migracoes`: geram a foto nova, `app_database.steps.dart` e os testes em `test/drift/`.
+4. Escreva o passo `fromNToM` no `stepByStep` do `AppDatabase`.
+5. Preencha o teste de integridade de dados gerado (dados da versão antiga → como devem ficar).
+
+Fotos, `.steps.dart` e testes gerados vão para o git. Versões anteriores à 3 (só dados de teste, sem foto) recriam o banco do zero.
+
 ## Catálogo e ilustrações
 
 O catálogo de produtos (categorias, nomes, cores) e as ilustrações em SVG são gerados por `make catalogo` a partir de `tool/catalogo/prototipo.mjs` (cópia do script do protótipo de design). Os arquivos gerados — `assets/ilustracoes/*.svg`, `lib/features/lista/domain/catalogo_gerado.dart` e `lib/features/lista/view/aparencia_catalogo_gerado.dart` — vão para o git e não são editados à mão: mude o `prototipo.mjs` e gere de novo. O build não usa Node.
@@ -125,4 +137,4 @@ Registre o resultado da verificação na mensagem do commit que adiciona o pacot
 | Dado | Onde | Finalidade |
 |------|------|------------|
 | Itens da lista (produto do catálogo, quantidade, comprado) | SQLite local no aparelho | funcionamento da lista |
-| Listas (nome, data prevista) | SQLite local no aparelho | organizar as compras em várias listas |
+| Listas (nome, data prevista, concluída) | SQLite local no aparelho | organizar as compras em várias listas |

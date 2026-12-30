@@ -15,6 +15,9 @@ class FakeListaRepository implements ListaRepository {
   /// Quando definido, `criar` e `editar` só concluem após este completer.
   Completer<void>? bloqueioGravacao;
 
+  /// Quando definido, `concluir` só termina após este completer.
+  Completer<void>? bloqueioConclusao;
+
   /// Quando definido, `atualizarItem` só conclui após este completer.
   Completer<void>? bloqueioAtualizacao;
 
@@ -113,6 +116,23 @@ class FakeListaRepository implements ListaRepository {
         for (final e in lista.itens)
           if (e.id == item.id) item else e,
       ],
+      concluida: lista.concluida,
+    );
+    _mudancas.add(null);
+  }
+
+  @override
+  Future<void> concluir(int id) async {
+    await bloqueioConclusao?.future;
+    if (falha case final f?) throw f;
+    final i = _listas.indexWhere((l) => l.id == id);
+    final lista = _listas[i];
+    _listas[i] = Lista(
+      id: lista.id,
+      nome: lista.nome,
+      dataPrevista: lista.dataPrevista,
+      itens: lista.itens,
+      concluida: true,
     );
     _mudancas.add(null);
   }

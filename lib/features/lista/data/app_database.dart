@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:lista_mercado/features/lista/data/app_database.steps.dart';
 
 part 'app_database.g.dart';
 
@@ -10,6 +11,8 @@ class Listas extends Table {
 
   /// Só a data, `AAAA-MM-DD`, para não mudar de dia com o fuso.
   TextColumn get dataPrevista => text().nullable()();
+
+  BoolColumn get concluida => boolean().withDefault(const Constant(false))();
 }
 
 @DataClassName('ItemRow')
@@ -35,16 +38,29 @@ class AppDatabase extends _$AppDatabase {
   new forTesting(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
-  /// As versões 1 e 2 só tinham dados de teste: recria o banco do zero.
+  /// Da versão 3 em diante, migra passo a passo preservando os dados
+  /// (passos e fotos do esquema gerados por `make migracoes`; ver
+  /// docs/arquitetura.md). As versões 1 e 2 só tinham dados de teste e não
+  /// têm foto: recriam o banco do zero.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, de, para) async {
-      for (final tabela in allTables.toList().reversed) {
-        await m.deleteTable(tabela.actualTableName);
+      if (de < 3) {
+        for (final tabela in allTables.toList().reversed) {
+          await m.deleteTable(tabela.actualTableName);
+        }
+        await m.createAll();
+        return;
       }
-      await m.createAll();
+      await _passoAPasso(m, de, para);
+    },
+  );
+
+  static final OnUpgrade _passoAPasso = stepByStep(
+    from3To4: (m, schema) async {
+      await m.addColumn(schema.listas, schema.listas.concluida);
     },
   );
 }

@@ -122,6 +122,20 @@ void main() {
     expect(lida.itens.map((i) => i.produtoId), [_maca]);
   });
 
+  test('concluir grava e as listas trazem o estado', () async {
+    final a = await repo.criar(
+      NomeLista('A'),
+      null,
+      Rascunho(const {_maca: 1}),
+    );
+    expect(a.concluida, isFalse);
+
+    await repo.concluir(a.id);
+
+    expect((await repo.observarLista(a.id).first)!.concluida, isTrue);
+    expect((await repo.observarListas().first).single.concluida, isTrue);
+  });
+
   test('observarLista de id inexistente emite null', () async {
     expect(await repo.observarLista(999).first, isNull);
   });

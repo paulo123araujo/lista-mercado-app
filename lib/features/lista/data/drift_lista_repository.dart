@@ -93,6 +93,13 @@ class DriftListaRepository implements ListaRepository {
     );
   }
 
+  @override
+  Future<void> concluir(int id) async {
+    await (_db.update(_db.listas)..where((t) => t.id.equals(id))).write(
+      const ListasCompanion(concluida: Value(true)),
+    );
+  }
+
   Future<void> _inserirItens(int listaId, Map<String, int> itens) async {
     for (final MapEntry(key: produtoId, value: quantidade) in itens.entries) {
       await _db
@@ -143,6 +150,7 @@ class DriftListaRepository implements ListaRepository {
       null => null,
     },
     itens: itens,
+    concluida: row.concluida,
   );
 
   Item _toItem(ItemRow row) => Item(

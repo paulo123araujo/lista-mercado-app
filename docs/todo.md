@@ -61,6 +61,5 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **Linha do carrinho** (tela "No mercado"): criar junto com essa tela.
 - [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
 - [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
-- [ ] **Estratégia de migração do drift** antes da próxima mudança de schema (hoje: versão 3; v2 e v3 recriaram o banco do zero porque só havia dados de teste).
 - [ ] **Publicação na Play Store**: assinatura própria, ícone, nome e política de privacidade.
 - [ ] **E2E no CI com emulador**, se rodar só no pre-push local deixar de ser suficiente.
