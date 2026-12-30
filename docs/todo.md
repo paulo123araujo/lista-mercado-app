@@ -6,7 +6,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### Código
 - [ ] **Detalhes, no mercado e concluída — ajustes pequenos da revisão:**
-  - "Lista concluída!" some em 1,9 s, o que pode cortar o leitor de tela (alongar com `accessibleNavigation`);
   - `NoMercadoPage` mostra corpo vazio em carregando/erro/lista apagada (mostrar como `DetalhesPage`).
 - [ ] **Montagem pelo catálogo — ajustes pequenos da revisão:**
   - `ProdutosPage` limpa a busca de produto num `microtask`: no primeiro quadro, a grade ainda usa a busca da categoria anterior (limpar antes do `push`);

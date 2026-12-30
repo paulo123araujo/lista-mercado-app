@@ -5,7 +5,8 @@ import 'package:lista_mercado/ui/tema/cores_app.dart';
 import 'package:lista_mercado/ui/tema/textos_app.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// "Lista concluída!": aparece por um instante e volta ao início.
+/// "Lista concluída!": aparece por um instante e volta ao início. Com
+/// leitor de tela, fica mais tempo, para dar tempo de ser lida.
 class ConcluidaPage extends StatefulWidget {
   const new({required this.nome, super.key});
 
@@ -16,20 +17,23 @@ class ConcluidaPage extends StatefulWidget {
 }
 
 class _ConcluidaPageState extends State<ConcluidaPage> {
-  late final Timer _volta;
+  Timer? _volta;
 
   @override
-  void initState() {
-    super.initState();
-    _volta = Timer(
-      const Duration(milliseconds: 1900),
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // o tempo depende do leitor de tela, que só se lê fora do initState
+    _volta ??= Timer(
+      MediaQuery.accessibleNavigationOf(context)
+          ? const Duration(seconds: 5)
+          : const Duration(milliseconds: 1900),
       () => Navigator.of(context).popUntil((rota) => rota.isFirst),
     );
   }
 
   @override
   void dispose() {
-    _volta.cancel();
+    _volta?.cancel();
     super.dispose();
   }
 
