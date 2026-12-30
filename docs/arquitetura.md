@@ -70,7 +70,7 @@ O catálogo de produtos (categorias, nomes, cores) e as ilustrações em SVG sã
 
 - Produto novo usa um desenho do design: próprio ou uma embalagem (`garrafa`, `lata`, `saco`, `caixa`, `pote`…) com as cores do produto. Ilustração baixada da internet não entra.
 - Sem desenho adequado, o produto entra só com o nome (`['Nome']`): usa o desenho da categoria e aparece em `docs/ilustracoes-pendentes.md`.
-- Não renomeie produto ou categoria existente: o id é o slug do nome e fica gravado nas listas.
+- O id é o slug do nome e fica gravado nas listas. O gerador falha se um id já publicado sumir: para renomear, mantenha o id antigo em `RENOMEADOS`; para remover de propósito, ponha o id em `REMOVIDOS` (ambos no `prototipo.mjs`).
 
 ## Componentes atômicos
 

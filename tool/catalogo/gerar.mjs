@@ -4,11 +4,17 @@
 //   lib/features/lista/view/aparencia_catalogo_gerado.dart
 //   docs/ilustracoes-pendentes.md (produtos que usam o desenho da categoria)
 // Uso: make catalogo (roda este script e formata os .dart gerados).
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { DADOS } from './prototipo.mjs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { DADOS, REMOVIDOS, RENOMEADOS } from './prototipo.mjs';
 
 const AVISO = '// Gerado por tool/catalogo/gerar.mjs — não editar.';
 const PASTA_SVG = 'assets/ilustracoes';
+const DART_CATALOGO = 'lib/features/lista/domain/catalogo_gerado.dart';
+
+// Ids já publicados: os do catálogo gerado antes desta execução.
+const publicados = existsSync(DART_CATALOGO)
+  ? [...readFileSync(DART_CATALOGO, 'utf8').matchAll(/id: '([^']+)'/g)].map((m) => m[1])
+  : [];
 
 const slug = (texto) =>
   texto
@@ -59,11 +65,31 @@ const svg = (desenho) => {
 const texto = (valor) => `'${valor.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
 const ids = new Set();
+const comoPublicado = (id) => RENOMEADOS[id] ?? id;
 const unico = (id) => {
   if (ids.has(id)) throw new Error(`id repetido: ${id}`);
   ids.add(id);
   return id;
 };
+
+// Confere os ids antes de escrever qualquer arquivo.
+{
+  const novos = new Set();
+  for (const [nome, , , produtos] of DADOS) {
+    const id = comoPublicado(slug(nome));
+    novos.add(id);
+    for (const [nomeProduto] of produtos) novos.add(comoPublicado(`${id}-${slug(nomeProduto)}`));
+  }
+  const sumidos = publicados.filter((id) => !novos.has(id) && !REMOVIDOS.includes(id));
+  if (sumidos.length > 0) {
+    throw new Error(
+      `ids já publicados sumiram: ${sumidos.join(', ')}. ` +
+        'Itens gravados com eles deixariam de aparecer nas listas. Para renomear, ' +
+        'ponha o id antigo em RENOMEADOS; para remover de propósito, em REMOVIDOS ' +
+        '(tool/catalogo/prototipo.mjs).',
+    );
+  }
+}
 
 mkdirSync(PASTA_SVG, { recursive: true });
 for (const arquivo of readdirSync(PASTA_SVG)) {
@@ -72,14 +98,14 @@ for (const arquivo of readdirSync(PASTA_SVG)) {
 
 const pendentes = [];
 const categorias = DADOS.map(([nome, corHex, desenho, produtos]) => {
-  const id = unico(slug(nome));
+  const id = unico(comoPublicado(slug(nome)));
   writeFileSync(`${PASTA_SVG}/categoria-${id}.svg`, svg(desenho));
   return {
     id,
     nome,
     cor: cor(corHex).cor,
     produtos: produtos.map(([nomeProduto, desenhoProduto]) => {
-      const idProduto = unico(`${id}-${slug(nomeProduto)}`);
+      const idProduto = unico(comoPublicado(`${id}-${slug(nomeProduto)}`));
       if (!desenhoProduto) pendentes.push({ categoria: nome, produto: nomeProduto, id: idProduto });
       writeFileSync(`${PASTA_SVG}/${idProduto}.svg`, svg(desenhoProduto ?? desenho));
       return { id: idProduto, nome: nomeProduto };
@@ -106,7 +132,7 @@ const catalogo = [
   ']);',
   '',
 ].join('\n');
-writeFileSync('lib/features/lista/domain/catalogo_gerado.dart', catalogo);
+writeFileSync(DART_CATALOGO, catalogo);
 
 const aparencia = [
   AVISO,

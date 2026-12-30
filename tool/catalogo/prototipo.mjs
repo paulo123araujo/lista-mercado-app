@@ -5,8 +5,10 @@
 // Cada categoria: [nome, cor, desenho, produtos]. Cada produto:
 // [nome, desenho] ou só [nome] quando ainda não há desenho próprio; aí o
 // produto usa o desenho da categoria e entra em docs/ilustracoes-pendentes.md.
-// Não mude o nome de um produto ou categoria existente: o id (slug do nome)
-// fica gravado nas listas do usuário.
+// O id é o slug do nome (produto: `<categoria>-<produto>`) e fica gravado
+// nas listas do usuário. O gerador falha se um id já publicado sumir:
+//   - para renomear, mantenha o id antigo em RENOMEADOS (id novo → antigo);
+//   - para tirar um produto de vez, ponha o id em REMOVIDOS.
 const P = (d, f) => ({ d, f, s: 'none', w: 0 });
 const S = (d, s, w) => ({ d, f: 'none', s, w });
 const E = (x, y, a, b, f) => P(`M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`, f);
@@ -230,4 +232,11 @@ const DADOS = [
  ['Copo descartável'], ['Prato descartável'], ['Pano de prato']]]
 ];
 
-export { DADOS };
+// Ids derivados de nomes novos → ids já publicados (ver o cabeçalho).
+// Ex.: 'higiene-pessoal': 'higiene'.
+const RENOMEADOS = {};
+
+// Ids já publicados que saíram do catálogo de propósito.
+const REMOVIDOS = [];
+
+export { DADOS, REMOVIDOS, RENOMEADOS };
