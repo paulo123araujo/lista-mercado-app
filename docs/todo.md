@@ -8,8 +8,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
   - o SQLite não liga `PRAGMA foreign_keys` (resolver junto com "apagar lista");
-- [ ] **Componentes base — ajustes pequenos da revisão** (`lib/ui/components/`, `lib/ui/tema/`):
-  - o teste do `TituloSecao` confere dois `Expanded` em vez da marcação de cabeçalho.
 - [ ] **Corrida rara no swipe-to-delete** (`lib/features/lista/viewmodel/lista_view_model.dart`, `remover`). Se o drift emitir uma lista antiga logo após o swipe (ex.: marcar e arrastar em poucos ms), o item volta com a mesma chave e o debug acusa "dismissed Dismissible still in tree". Em release, a linha aparece por um instante com altura zero.
 - [ ] **Quebra de linha em valor de log** (`lib/core/log/log_5ws.dart`, `_valor`). `\n`/`\r` são postos entre aspas, mas não escapados, e a linha se divide em duas. Hoje todos os valores são constantes do código.
 - [ ] **Alternar "comprado" não é atômico no banco.** Grava o valor calculado a partir do item exibido, e dois toques muito rápidos gravam o mesmo valor. Antes era `comprado.not()` em SQL.

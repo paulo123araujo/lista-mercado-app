@@ -16,10 +16,26 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(TituloSecao),
-        matching: find.byType(Expanded),
+        matching: find.byType(Divider),
       ),
       findsNWidgets(2),
     );
+  });
+
+  testWidgets('leitor de tela vê um cabeçalho', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: temaApp(),
+        home: const Scaffold(body: TituloSecao(texto: 'Padaria')),
+      ),
+    );
+
+    expect(
+      tester.getSemantics(find.text('Padaria')),
+      isSemantics(label: 'Padaria', isHeader: true),
+    );
+    handle.dispose();
   });
 
   testWidgets('texto longo não estoura em 320 px', (tester) async {
