@@ -12,7 +12,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### Testes e hook
 - [ ] **O e2e desinstala o app dev do celular** ao terminar (comportamento do `flutter test`), o que apaga os dados do flavor dev a cada push. Investigar como manter o app instalado.
-- [ ] **Vários aparelhos conectados**: `make e2e` não escolhe um aparelho (`-d`), e o `flutter test` pode recusar a execução.
 
 ### CI e build
 - [ ] **O CI roda duas vezes em cada PR** (`push` e `pull_request` em `.github/workflows/ci.yml`). Limitar o `push` à `main`.

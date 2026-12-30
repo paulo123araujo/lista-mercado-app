@@ -22,8 +22,9 @@ run-prod:
 test:
 	flutter test
 
+# Com mais de um aparelho conectado: make e2e DISPOSITIVO=<serial>
 e2e:
-	flutter test integration_test --flavor dev
+	flutter test integration_test --flavor dev $(if $(DISPOSITIVO),-d $(DISPOSITIVO))
 
 analyze:
 	flutter analyze

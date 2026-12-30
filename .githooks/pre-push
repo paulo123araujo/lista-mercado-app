@@ -27,11 +27,25 @@ if [ ! -x "$adb_bin" ]; then
   exit 1
 fi
 
-if ! "$adb_bin" devices 2>/dev/null | awk 'NR>1 && $2=="device"' | grep -q .; then
+aparelhos="$("$adb_bin" devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1}')"
+
+if [ -z "$aparelhos" ]; then
   echo "pre-push: nenhum celular conectado — os testes e2e precisam de um aparelho." >&2
   echo "Conecte o celular (confira com 'adb devices') ou use 'git push --no-verify'." >&2
   exit 1
 fi
 
-echo "pre-push: rodando testes e2e (make e2e)..."
-make e2e
+# Com mais de um aparelho, usa o de ANDROID_SERIAL.
+if [ "$(printf '%s\n' "$aparelhos" | wc -l)" -eq 1 ]; then
+  aparelho="$aparelhos"
+elif [ -n "${ANDROID_SERIAL:-}" ] && printf '%s\n' "$aparelhos" | grep -qx "$ANDROID_SERIAL"; then
+  aparelho="$ANDROID_SERIAL"
+else
+  echo "pre-push: há mais de um aparelho conectado:" >&2
+  printf '  %s\n' $aparelhos >&2
+  echo "Escolha um com ANDROID_SERIAL=<serial> git push (ou desconecte os outros)." >&2
+  exit 1
+fi
+
+echo "pre-push: rodando testes e2e no aparelho $aparelho (make e2e)..."
+make e2e DISPOSITIVO="$aparelho"
