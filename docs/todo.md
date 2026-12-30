@@ -8,15 +8,13 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
   - o SQLite não liga `PRAGMA foreign_keys` (resolver junto com "apagar lista");
-- [ ] **Tela sem retorno ao usuário em caso de falha.** O ViewModel registra o erro no log e desfaz a remoção, mas a View não mostra nenhuma mensagem. O estado de erro do carregamento usa um texto genérico.
+- [ ] **Tela sem retorno ao usuário em caso de falha.** Ao falhar salvar, marcar ou concluir, o ViewModel registra o erro no log, mas a View não mostra nenhuma mensagem. Para mostrar, o ViewModel precisa distinguir falha de toque duplo (hoje os dois retornam `false`). O estado de erro do carregamento usa um texto genérico.
 
 ### Testes e hook
 - [ ] **O e2e deixa listas de teste no app dev**: `make e2e` mantém o app instalado (`--no-uninstall`) e cada execução cria duas listas "Lista E2E <instante>". Apagar ao final quando existir "apagar lista".
 
 ### CI e build
 - [ ] **O build de release é assinado com a chave de debug** (`android/app/build.gradle.kts`). Precisa de uma chave própria antes de publicar.
-
-### Documentação
 
 ## Melhorias futuras
 
