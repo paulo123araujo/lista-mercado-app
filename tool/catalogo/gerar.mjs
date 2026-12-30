@@ -2,6 +2,7 @@
 //   assets/ilustracoes/<produto>.svg e categoria-<categoria>.svg
 //   lib/features/lista/domain/catalogo_gerado.dart
 //   lib/features/lista/view/aparencia_catalogo_gerado.dart
+//   docs/ilustracoes-pendentes.md (produtos que usam o desenho da categoria)
 // Uso: make catalogo (roda este script e formata os .dart gerados).
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { DADOS } from './prototipo.mjs';
@@ -69,6 +70,7 @@ for (const arquivo of readdirSync(PASTA_SVG)) {
   if (arquivo.endsWith('.svg')) rmSync(`${PASTA_SVG}/${arquivo}`);
 }
 
+const pendentes = [];
 const categorias = DADOS.map(([nome, corHex, desenho, produtos]) => {
   const id = unico(slug(nome));
   writeFileSync(`${PASTA_SVG}/categoria-${id}.svg`, svg(desenho));
@@ -78,7 +80,8 @@ const categorias = DADOS.map(([nome, corHex, desenho, produtos]) => {
     cor: cor(corHex).cor,
     produtos: produtos.map(([nomeProduto, desenhoProduto]) => {
       const idProduto = unico(`${id}-${slug(nomeProduto)}`);
-      writeFileSync(`${PASTA_SVG}/${idProduto}.svg`, svg(desenhoProduto));
+      if (!desenhoProduto) pendentes.push({ categoria: nome, produto: nomeProduto, id: idProduto });
+      writeFileSync(`${PASTA_SVG}/${idProduto}.svg`, svg(desenhoProduto ?? desenho));
       return { id: idProduto, nome: nomeProduto };
     }),
   };
@@ -130,6 +133,23 @@ const aparencia = [
 ].join('\n');
 writeFileSync('lib/features/lista/view/aparencia_catalogo_gerado.dart', aparencia);
 
+const tabelaPendentes = [
+  '<!-- Gerado por tool/catalogo/gerar.mjs — não editar. -->',
+  '# Ilustrações pendentes',
+  '',
+  'Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da',
+  'categoria. Para criar um, desenhe em `tool/catalogo/prototipo.mjs` (troque',
+  "`['Nome']` por `['Nome', desenho]`) e rode `make catalogo`.",
+  '',
+  `Total: ${pendentes.length}`,
+  '',
+  '| Categoria | Produto | Arquivo |',
+  '|---|---|---|',
+  ...pendentes.map((p) => `| ${p.categoria} | ${p.produto} | \`${p.id}.svg\` |`),
+  '',
+].join('\n');
+writeFileSync('docs/ilustracoes-pendentes.md', tabelaPendentes);
+
 console.log(
-  `${categorias.length} categorias, ${ids.size - categorias.length} produtos, ${ids.size} SVGs`,
+  `${categorias.length} categorias, ${ids.size - categorias.length} produtos, ${ids.size} SVGs, ${pendentes.length} ilustrações pendentes`,
 );

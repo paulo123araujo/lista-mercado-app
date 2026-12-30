@@ -8,8 +8,8 @@ import 'package:lista_mercado/ui/tema/cores_app.dart';
 void main() {
   final produtos = [for (final c in catalogoPadrao.categorias) ...c.produtos];
 
-  test('12 categorias e ids únicos', () {
-    expect(catalogoPadrao.categorias, hasLength(12));
+  test('16 categorias e ids únicos', () {
+    expect(catalogoPadrao.categorias, hasLength(16));
     final ids = [
       ...catalogoPadrao.categorias.map((c) => c.id),
       ...produtos.map((p) => p.id),

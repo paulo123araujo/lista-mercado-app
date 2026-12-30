@@ -59,6 +59,7 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ## Melhorias futuras
 
+- [ ] **Ilustrações pendentes do catálogo**: produtos sem desenho próprio usam o da categoria. A lista está em `docs/ilustracoes-pendentes.md`, gerada por `make catalogo`.
 - [ ] **Próximas etapas da tela inicial** (design em `docs/superpowers/specs/2026-12-29-tela-inicial-listas-design.md`):
   - carregar mais ao rolar, se o número de listas crescer;
   - apagar lista; limpar a data depois de escolhida;

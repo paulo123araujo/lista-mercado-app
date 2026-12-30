@@ -66,7 +66,11 @@ Fotos, `.steps.dart` e testes gerados vão para o git. Versões anteriores à 3 
 
 ## Catálogo e ilustrações
 
-O catálogo de produtos (categorias, nomes, cores) e as ilustrações em SVG são gerados por `make catalogo` a partir de `tool/catalogo/prototipo.mjs` (cópia do script do protótipo de design). Os arquivos gerados — `assets/ilustracoes/*.svg`, `lib/features/lista/domain/catalogo_gerado.dart` e `lib/features/lista/view/aparencia_catalogo_gerado.dart` — vão para o git e não são editados à mão: mude o `prototipo.mjs` e gere de novo. O build não usa Node.
+O catálogo de produtos (categorias, nomes, cores) e as ilustrações em SVG são gerados por `make catalogo` a partir de `tool/catalogo/prototipo.mjs` (script do protótipo de design, ampliado com corredores e produtos de supermercado, sem marca). Os arquivos gerados — `assets/ilustracoes/*.svg`, `lib/features/lista/domain/catalogo_gerado.dart`, `lib/features/lista/view/aparencia_catalogo_gerado.dart` e `docs/ilustracoes-pendentes.md` — vão para o git e não são editados à mão: mude o `prototipo.mjs` e gere de novo. O build não usa Node.
+
+- Produto novo usa um desenho do design: próprio ou uma embalagem (`garrafa`, `lata`, `saco`, `caixa`, `pote`…) com as cores do produto. Ilustração baixada da internet não entra.
+- Sem desenho adequado, o produto entra só com o nome (`['Nome']`): usa o desenho da categoria e aparece em `docs/ilustracoes-pendentes.md`.
+- Não renomeie produto ou categoria existente: o id é o slug do nome e fica gravado nas listas.
 
 ## Componentes atômicos
 
