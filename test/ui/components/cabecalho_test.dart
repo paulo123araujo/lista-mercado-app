@@ -109,4 +109,33 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('título longo com fonte ampliada ocupa no máximo 2 linhas', (
+    tester,
+  ) async {
+    final titulo = 'Compras ' * 20;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: temaApp(),
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                child: Cabecalho(titulo: titulo, grande: true),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final linha =
+        TextosApp.tituloGrande.fontSize! * TextosApp.tituloGrande.height! * 2;
+    expect(
+      tester.getSize(find.text(titulo)).height,
+      lessThanOrEqualTo(linha * 2 + 1),
+    );
+  });
 }

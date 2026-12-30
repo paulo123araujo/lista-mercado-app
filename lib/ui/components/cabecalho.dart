@@ -68,7 +68,14 @@ class Cabecalho extends StatelessWidget {
                   Expanded(
                     child: Semantics(
                       header: true,
-                      child: Text(titulo, style: estilo),
+                      // no máximo 2 linhas: com fonte ampliada, um título
+                      // longo não ocupa a tela (o leitor lê o texto todo)
+                      child: Text(
+                        titulo,
+                        style: estilo,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],

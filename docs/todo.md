@@ -9,7 +9,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
   - o SQLite não liga `PRAGMA foreign_keys` (resolver junto com "apagar lista");
 - [ ] **Componentes base — ajustes pequenos da revisão** (`lib/ui/components/`, `lib/ui/tema/`):
-  - o título do `Cabecalho` não tem limite de linhas, e com fonte ampliada um título longo pode ocupar a tela;
   - o `SeloContador` deixa de ser pílula quando a fonte cresce (raio fixo de 14; usar `StadiumBorder`);
   - a `BarraProgresso` não informa nada ao leitor de tela (falta um rótulo ou valor opcional);
   - o teste do `TituloSecao` confere dois `Expanded` em vez da marcação de cabeçalho.
