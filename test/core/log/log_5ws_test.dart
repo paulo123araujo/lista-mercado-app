@@ -32,6 +32,14 @@ void main() {
     );
   });
 
+  test('quebra de linha no valor é escapada: o evento fica numa linha', () {
+    final linha = _evento(porQue: 'a\nb\rc').formatar();
+
+    expect(linha, contains(r'por_que="a\nb\rc"'));
+    expect(linha, isNot(contains('\n')));
+    expect(linha, isNot(contains('\r')));
+  });
+
   test('quando padrão é o instante atual em UTC', () {
     final evento = Evento5Ws(
       quem: 'sistema',

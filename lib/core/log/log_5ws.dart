@@ -40,9 +40,17 @@ class Evento5Ws {
 
   static final _precisaAspas = RegExp(r'[\s="]');
 
-  static String _valor(String v) => _precisaAspas.hasMatch(v)
-      ? '"${v.replaceAll(r'\', r'\\').replaceAll('"', r'\"')}"'
-      : v;
+  /// Valor com espaço, `=` ou aspas vai entre aspas; barra, aspas e
+  /// quebras de linha são escapadas, para o evento ficar numa linha só.
+  static String _valor(String v) {
+    if (!_precisaAspas.hasMatch(v)) return v;
+    final escapado = v
+        .replaceAll(r'\', r'\\')
+        .replaceAll('"', r'\"')
+        .replaceAll('\n', r'\n')
+        .replaceAll('\r', r'\r');
+    return '"$escapado"';
+  }
 }
 
 abstract interface class Logger5Ws {
