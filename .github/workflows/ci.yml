@@ -1,7 +1,9 @@
 name: CI
 
+# push só na main: nos outros branches, o pull_request já roda o CI
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:

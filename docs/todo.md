@@ -14,7 +14,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **O e2e deixa listas de teste no app dev**: `make e2e` mantém o app instalado (`--no-uninstall`) e cada execução cria duas listas "Lista E2E <instante>". Apagar ao final quando existir "apagar lista".
 
 ### CI e build
-- [ ] **O CI roda duas vezes em cada PR** (`push` e `pull_request` em `.github/workflows/ci.yml`). Limitar o `push` à `main`.
 - [ ] **O build de release é assinado com a chave de debug** (`android/app/build.gradle.kts`). Precisa de uma chave própria antes de publicar.
 - [ ] **O namespace Kotlin `com.pauloaraujo.lista_mercado` difere do applicationId `com.pauloaraujo.listamercado`.** A diferença é só cosmética.
 - [ ] **O `.gitignore` da raiz veio de um modelo do repositório do Flutter SDK** e tem regras sem sentido aqui (ex.: `/packages/flutter/coverage/`, `version`). Limpar.
