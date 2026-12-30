@@ -12,6 +12,8 @@
 .pub-cache/
 .pub/
 build/
+# APKs gerados, por flavor e data (dist/<flavor>/<data-hora>/)
+dist/
 coverage/
 app.*.symbols
 app.*.map.json
