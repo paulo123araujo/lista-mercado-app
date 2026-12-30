@@ -5,8 +5,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ## Dívidas técnicas
 
 ### Código
-- [ ] **Detalhes, no mercado e concluída — ajustes pequenos da revisão:**
-  - `NoMercadoPage` mostra corpo vazio em carregando/erro/lista apagada (mostrar como `DetalhesPage`).
 - [ ] **Montagem pelo catálogo — ajustes pequenos da revisão:**
   - `ProdutosPage` limpa a busca de produto num `microtask`: no primeiro quadro, a grade ainda usa a busca da categoria anterior (limpar antes do `push`);
   - o construtor público de `Rascunho` aceita quantidade 0 ou negativa (hoje só `aumentar`/`diminuir`/`daLista` criam rascunhos);

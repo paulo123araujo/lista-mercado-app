@@ -111,9 +111,8 @@ class DetalhesPage extends ConsumerWidget {
           Expanded(
             child: estado.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) => const Center(
-                child: Text('Não foi possível carregar a lista'),
-              ),
+              error: (_, _) =>
+                  const Center(child: Text(textoErroAoCarregarLista)),
               data: (lista) {
                 if (lista == null) {
                   // a lista não existe mais: volta para o início

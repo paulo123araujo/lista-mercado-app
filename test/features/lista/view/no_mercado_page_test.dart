@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/app/providers.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 import 'package:lista_mercado/features/lista/view/no_mercado_page.dart';
@@ -90,4 +93,67 @@ void main() {
 
     expect(logo.top, greaterThan(final_.top));
   });
+
+  group('sem lista para mostrar', () {
+    /// Abre a tela da lista 1 por cima de um início, com [lista] no lugar
+    /// do que o repositório emitiria.
+    Future<void> abrir(WidgetTester tester, Stream<Lista?> lista) async {
+      final repo = _RepoComLista(lista);
+      addTearDown(repo.fechar);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            listaRepositoryProvider.overrideWithValue(repo),
+            logger5WsProvider.overrideWithValue(LoggerEmMemoria()),
+          ],
+          child: MaterialApp(
+            theme: temaApp(),
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const NoMercadoPage(listaId: 1),
+                  ),
+                ),
+                child: const Text('início'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('início'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    testWidgets('carregando mostra o indicador', (tester) async {
+      await abrir(tester, StreamController<Lista?>().stream);
+
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    });
+
+    testWidgets('erro mostra a mensagem', (tester) async {
+      await abrir(tester, Stream.error(StateError('banco')));
+
+      expect(find.text('Não foi possível carregar a lista'), findsOneWidget);
+    });
+
+    testWidgets('lista apagada volta para a tela anterior', (tester) async {
+      await abrir(tester, Stream.value(null));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NoMercadoPage), findsNothing);
+      expect(find.text('início'), findsOneWidget);
+    });
+  });
+}
+
+/// Repositório cuja lista observada é [lista].
+class _RepoComLista extends FakeListaRepository {
+  new(this.lista);
+
+  final Stream<Lista?> lista;
+
+  @override
+  Stream<Lista?> observarLista(int id) => lista;
 }

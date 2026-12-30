@@ -27,6 +27,11 @@ class NoMercadoPage extends ConsumerWidget {
     final navegador = Navigator.of(context);
     final lista = estado.value;
 
+    // a lista não existe mais: volta uma vez só
+    ref.listen(listaViewModelProvider(listaId), (_, proximo) {
+      if (proximo case AsyncData(value: null)) navegador.maybePop();
+    });
+
     Future<void> concluir() async {
       final nome = lista?.nome.valor ?? '';
       if (!await vm.concluir() || !context.mounted) return;
@@ -64,30 +69,36 @@ class NoMercadoPage extends ConsumerWidget {
                       ),
               ),
               Expanded(
-                child: lista == null
-                    ? const SizedBox.shrink()
-                    : ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 112),
-                        children: [
-                          for (final grupo in lista.grupos(catalogo)) ...[
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                top: 16,
-                                bottom: 4,
+                child: estado.when(
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (_, _) =>
+                      const Center(child: Text(textoErroAoCarregarLista)),
+                  data: (lista) => lista == null
+                      ? const SizedBox.shrink()
+                      : ListView(
+                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 112),
+                          children: [
+                            for (final grupo in lista.grupos(catalogo)) ...[
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 16,
+                                  bottom: 4,
+                                ),
+                                child: TituloSecao(texto: grupo.categoria.nome),
                               ),
-                              child: TituloSecao(texto: grupo.categoria.nome),
-                            ),
-                            for (final (:produto, :item) in grupo.itens)
-                              LinhaCarrinho(
-                                key: ValueKey(item.id),
-                                nome: produto.nome,
-                                quantidade: 'qtd: ${item.quantidade}',
-                                marcado: item.comprado,
-                                aoAlternar: () => vm.alternarComprado(item),
-                              ),
+                              for (final (:produto, :item) in grupo.itens)
+                                LinhaCarrinho(
+                                  key: ValueKey(item.id),
+                                  nome: produto.nome,
+                                  quantidade: 'qtd: ${item.quantidade}',
+                                  marcado: item.comprado,
+                                  aoAlternar: () => vm.alternarComprado(item),
+                                ),
+                            ],
                           ],
-                        ],
-                      ),
+                        ),
+                ),
               ),
             ],
           ),

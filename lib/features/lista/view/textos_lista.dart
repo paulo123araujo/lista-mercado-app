@@ -34,3 +34,6 @@ String textoSubtitulo(Lista lista) {
 String textoProgresso(Lista lista) => lista.tudoNoCarrinho
     ? 'Tudo no carrinho'
     : '${lista.marcados} de ${lista.itens.length} produtos no carrinho';
+
+/// Erro ao carregar uma lista (Detalhes e No mercado).
+const textoErroAoCarregarLista = 'Não foi possível carregar a lista';
