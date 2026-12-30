@@ -54,6 +54,21 @@ void main() {
     expect(evento.oQue, 'item_alternado');
   });
 
+  test(
+    'dois toques antes do banco responder voltam ao valor inicial',
+    () async {
+      repo.bloqueioAtualizacao = Completer<void>();
+      final exibido = lista.itens.first;
+
+      final primeiro = vm().alternarComprado(exibido);
+      final segundo = vm().alternarComprado(exibido);
+      repo.bloqueioAtualizacao!.complete();
+      await Future.wait([primeiro, segundo]);
+
+      expect(repo.listas.single.itens.first.comprado, isFalse);
+    },
+  );
+
   test('falha do repositório registra erro', () async {
     repo.falha = StateError('banco indisponível');
 

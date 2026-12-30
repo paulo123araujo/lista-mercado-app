@@ -27,6 +27,11 @@ class ListaViewModel extends StreamNotifier<Lista?> {
   /// pode estar atrasado e concluir é recusado.
   var _alternacoesPendentes = 0;
 
+  /// Último valor pedido por item enquanto a gravação não termina: um
+  /// segundo toque inverte esse pedido, não o item exibido (que pode estar
+  /// atrasado).
+  final _pedidos = <int, Item>{};
+
   @override
   Stream<Lista?> build() {
     _logger = ref.read(logger5WsProvider);
@@ -34,16 +39,17 @@ class ListaViewModel extends StreamNotifier<Lista?> {
   }
 
   Future<void> alternarComprado(Item item) async {
+    final pedido = (_pedidos[item.id] ?? item).alternarComprado();
+    _pedidos[item.id] = pedido;
     _alternacoesPendentes++;
     try {
-      await ref
-          .read(listaRepositoryProvider)
-          .atualizarItem(item.alternarComprado());
+      await ref.read(listaRepositoryProvider).atualizarItem(pedido);
     } on Object catch (erro, stack) {
       _logErro('falha_ao_alternar_item', 'alternarComprado', erro, stack);
       return;
     } finally {
       _alternacoesPendentes--;
+      if (identical(_pedidos[item.id], pedido)) _pedidos.remove(item.id);
     }
     _log(NivelLog.info, 'item_alternado', 'alternarComprado', 'acao_usuario');
   }
