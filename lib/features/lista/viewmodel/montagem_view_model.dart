@@ -22,7 +22,7 @@ final class ModoNova extends ModoMontagem {
   bool operator ==(Object other) => other is ModoNova;
 
   @override
-  int get hashCode => 0;
+  int get hashCode => (ModoNova).hashCode;
 }
 
 /// Edição da lista [listaId]: salvar troca os itens; sair descarta.
@@ -47,7 +47,7 @@ final class ModoRepetir extends ModoMontagem {
   bool operator ==(Object other) => other is ModoRepetir;
 
   @override
-  int get hashCode => 2;
+  int get hashCode => (ModoRepetir).hashCode;
 }
 
 /// Estado da montagem de uma lista (nova, em edição ou recompra).

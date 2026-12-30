@@ -5,8 +5,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ## Dívidas técnicas
 
 ### Código
-- [ ] **Comprar novamente — ajustes pequenos da revisão:**
-  - `hashCode` fixos (0 e 2) nos modos da montagem.
 - [ ] **Detalhes, no mercado e concluída — ajustes pequenos da revisão:**
   - `ListaViewModel.concluir` libera a trava mesmo após sucesso (uma 2ª chamada antes do banco reemitir gravaria de novo, sem efeito visível);
   - `Lista.hashCode` não inclui `concluida` (correto, mas diferente do `==`);
