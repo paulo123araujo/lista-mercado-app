@@ -85,14 +85,21 @@ class CartaoProduto extends StatelessWidget {
               ocuparLargura: true,
             )
           else
-            TextButton(
-              onPressed: aoAumentar,
-              style: TextButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
-                foregroundColor: CoresApp.textoApoio,
-                textStyle: TextosApp.legenda,
+            // lido como "Aumentar <produto>", não um "Adicionar" anônimo
+            Semantics(
+              button: true,
+              label: rotuloAumentar,
+              excludeSemantics: true,
+              onTap: aoAumentar,
+              child: TextButton(
+                onPressed: aoAumentar,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size.fromHeight(44),
+                  foregroundColor: CoresApp.textoApoio,
+                  textStyle: TextosApp.legenda,
+                ),
+                child: const Text('Adicionar'),
               ),
-              child: const Text('Adicionar'),
             ),
         ],
       ),

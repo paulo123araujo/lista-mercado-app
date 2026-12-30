@@ -5,6 +5,12 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ## Dívidas técnicas
 
 ### Código
+- [ ] **Montagem pelo catálogo — ajustes pequenos da revisão:**
+  - `ProdutosPage` limpa a busca de produto num `microtask`: no primeiro quadro, a grade ainda usa a busca da categoria anterior (limpar antes do `push`);
+  - o construtor público de `Rascunho` aceita quantidade 0 ou negativa (hoje só `aumentar`/`diminuir`/`daLista` criam rascunhos);
+  - `ListaPage` mostraria "null · qtd" para produto fora do catálogo (o repositório já filtra);
+  - `categoriasVisiveisProvider`/`produtosVisiveisProvider` recalculam a cada toque de quantidade (usar `select` na busca);
+  - o teste "12 categorias e ids únicos" está no arquivo de testes da view, mas testa o domínio.
 - [ ] **Ids dos produtos vêm do nome** (`tool/catalogo/gerar.mjs`): renomear um produto no `prototipo.mjs` muda o id, e itens já gravados com o id antigo deixam de aparecer nas listas. Antes de renomear, fixar os ids (ex.: tabela de ids no gerador).
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
 - [ ] **`CampoComAcao` sem uso** desde que o item passou a vir do catálogo: remover se nenhuma tela voltar a usá-lo.

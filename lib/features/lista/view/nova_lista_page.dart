@@ -18,15 +18,13 @@ class NovaListaPage extends ConsumerStatefulWidget {
 }
 
 class _NovaListaPageState extends ConsumerState<NovaListaPage> {
-  late final EstadoMontagem _inicio = ref.read(montagemViewModelProvider);
+  // nome e data ficam na montagem: sobrevivem a voltar e avançar
   late final TextEditingController _controleNome = TextEditingController(
-    text: _inicio.nome,
+    text: ref.read(montagemViewModelProvider).nome,
   );
-  late String _nome = _inicio.nome;
-  late DateTime? _data = _inicio.data;
   final _focoData = FocusNode(skipTraversal: true);
 
-  bool get _editando => _inicio.editandoListaId != null;
+  MontagemViewModel get _vm => ref.read(montagemViewModelProvider.notifier);
 
   @override
   void dispose() {
@@ -40,7 +38,7 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
     // foco no campo de data, o teclado não reabre sobre o "Salvar"
     _focoData.requestFocus();
     final hoje = DateUtils.dateOnly(DateTime.now());
-    final atual = _data;
+    final atual = ref.read(montagemViewModelProvider).data;
     // numa edição, a data da lista pode já ter passado
     final primeira = atual != null && atual.isBefore(hoje) ? atual : hoje;
     final escolhida = await showDatePicker(
@@ -49,30 +47,32 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
       firstDate: primeira,
       lastDate: hoje.add(const Duration(days: 365)),
     );
-    if (escolhida != null && mounted) setState(() => _data = escolhida);
+    if (escolhida != null && mounted) _vm.mudarData(escolhida);
   }
 
   Future<void> _salvar() async {
-    final salva = await ref
-        .read(montagemViewModelProvider.notifier)
-        .salvar(_nome, _data);
+    final estado = ref.read(montagemViewModelProvider);
+    final editando = estado.editandoListaId != null;
+    final salva = await _vm.salvar(estado.nome, estado.data);
     if (!salva || !mounted) return;
     // nova: volta ao início; edição: volta à lista
     Navigator.of(context).popUntil(
-      _editando ? ModalRoute.withName(Rotas.lista) : (rota) => rota.isFirst,
+      editando ? ModalRoute.withName(Rotas.lista) : (rota) => rota.isFirst,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final data = _data;
+    final estado = ref.watch(montagemViewModelProvider);
+    final data = estado.data;
+    final editando = estado.editandoListaId != null;
 
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Cabecalho(
-            titulo: _editando
+            titulo: editando
                 ? 'Confirme o nome e a data'
                 : 'Dê um nome para a lista',
             grande: true,
@@ -89,7 +89,7 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
                     rotulo: 'Nome da lista',
                     dica: 'Ex.: Compras da semana',
                     controller: _controleNome,
-                    aoMudar: (texto) => setState(() => _nome = texto),
+                    aoMudar: _vm.mudarNome,
                   ),
                   Focus(
                     focusNode: _focoData,
@@ -110,7 +110,7 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
               child: BotaoPrincipal(
                 rotulo: 'Salvar',
-                aoTocar: _nome.trim().isEmpty ? null : _salvar,
+                aoTocar: estado.nome.trim().isEmpty ? null : _salvar,
               ),
             ),
           ),

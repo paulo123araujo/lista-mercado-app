@@ -31,7 +31,8 @@ class EstadoMontagem {
   /// Lista em edição; `null` numa lista nova.
   final int? editandoListaId;
 
-  /// Nome e data atuais da lista em edição, para pré-preencher.
+  /// Nome e data da tela final: digitados (ficam ao voltar e avançar) ou,
+  /// numa edição, os da lista.
   final String nome;
   final DateTime? data;
 
@@ -39,13 +40,23 @@ class EstadoMontagem {
     Rascunho? rascunho,
     String? buscaCategoria,
     String? buscaProduto,
+    String? nome,
   }) => EstadoMontagem(
     rascunho: rascunho ?? this.rascunho,
     buscaCategoria: buscaCategoria ?? this.buscaCategoria,
     buscaProduto: buscaProduto ?? this.buscaProduto,
     editandoListaId: editandoListaId,
-    nome: nome,
+    nome: nome ?? this.nome,
     data: data,
+  );
+
+  EstadoMontagem comData(DateTime? novaData) => EstadoMontagem(
+    rascunho: rascunho,
+    buscaCategoria: buscaCategoria,
+    buscaProduto: buscaProduto,
+    editandoListaId: editandoListaId,
+    nome: nome,
+    data: novaData,
   );
 }
 
@@ -100,6 +111,10 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
       state = state.copiar(buscaCategoria: texto);
 
   void buscarProduto(String texto) => state = state.copiar(buscaProduto: texto);
+
+  void mudarNome(String nome) => state = state.copiar(nome: nome);
+
+  void mudarData(DateTime? data) => state = state.comData(data);
 
   /// Numa lista nova, guarda o rascunho para a próxima; numa edição,
   /// descarta.

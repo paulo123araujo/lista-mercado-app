@@ -67,6 +67,22 @@ void main() {
     );
   });
 
+  test('nome e data digitados ficam guardados ao voltar e avançar', () {
+    vm()
+      ..iniciarNova()
+      ..mudarNome('Feira')
+      ..mudarData(DateTime(2026, 12, 30));
+
+    expect(estado().nome, 'Feira');
+    expect(estado().data, DateTime(2026, 12, 30));
+
+    vm()
+      ..aumentar(_maca)
+      ..iniciarNova();
+    expect(estado().nome, isEmpty);
+    expect(estado().data, isNull);
+  });
+
   test('iniciarNova limpa as buscas', () {
     vm()
       ..buscarCategoria('pad')

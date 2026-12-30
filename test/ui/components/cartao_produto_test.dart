@@ -85,4 +85,17 @@ void main() {
       expect(cartao.contains(botao.bottomRight - const Offset(1, 1)), isTrue);
     }
   });
+
+  testWidgets('leitor de tela: Adicionar diz qual produto', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_cartao(quantidade: 0));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Aumentar Maçã')),
+      isSemantics(isButton: true, hasTapAction: true),
+    );
+    expect(find.bySemanticsLabel('Adicionar'), findsNothing);
+    handle.dispose();
+  });
 }
