@@ -4,6 +4,7 @@ import 'package:lista_mercado/features/lista/view/montagem_comum.dart';
 import 'package:lista_mercado/features/lista/view/produtos_page.dart';
 import 'package:lista_mercado/features/lista/view/revisao_page.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
+import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
@@ -41,7 +42,7 @@ class CategoriasPage extends ConsumerWidget {
               titulo: estado.modo is! ModoEditar
                   ? 'Nova lista'
                   : 'Editar lista',
-              aoVoltar: sair,
+              voltar: (rotulo: textoVoltar, aoTocar: sair),
               rodape: CampoBusca(
                 dica: 'Buscar categoria',
                 aoMudar: vm.buscarCategoria,

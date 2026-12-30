@@ -12,7 +12,7 @@ class Cabecalho extends StatelessWidget {
     required this.titulo,
     this.grande = false,
     this.subtitulo,
-    this.aoVoltar,
+    this.voltar,
     this.rodape,
     this.fundo = CoresApp.cabecalho,
     this.corTexto = CoresApp.texto,
@@ -22,30 +22,32 @@ class Cabecalho extends StatelessWidget {
   final String titulo;
   final bool grande;
   final String? subtitulo;
-  final VoidCallback? aoVoltar;
+
+  /// Botão de voltar: rótulo para o leitor de tela e ação.
+  final ({String rotulo, VoidCallback aoTocar})? voltar;
   final Widget? rodape;
   final Color fundo;
   final Color corTexto;
 
   @override
   Widget build(BuildContext context) {
-    final voltar = aoVoltar;
     final sub = subtitulo;
     final extra = rodape;
     final estilo = (grande ? TextosApp.tituloGrande : TextosApp.titulo)
         .copyWith(color: corTexto);
-    final botaoVoltar = voltar == null
-        ? null
-        : Transform.translate(
-            // alinha o ícone à margem, como no design
-            offset: const Offset(-12, 0),
-            child: BotaoIcone(
-              icone: IconesApp.voltar,
-              rotulo: 'Voltar',
-              aoTocar: voltar,
-              cor: corTexto,
-            ),
-          );
+    final botaoVoltar = switch (voltar) {
+      null => null,
+      (:final rotulo, :final aoTocar) => Transform.translate(
+        // alinha o ícone à margem, como no design
+        offset: const Offset(-12, 0),
+        child: BotaoIcone(
+          icone: IconesApp.voltar,
+          rotulo: rotulo,
+          aoTocar: aoTocar,
+          cor: corTexto,
+        ),
+      ),
+    };
 
     return ColoredBox(
       color: fundo,

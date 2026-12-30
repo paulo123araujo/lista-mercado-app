@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/features/lista/view/aparencia_catalogo_gerado.dart';
 import 'package:lista_mercado/features/lista/view/nova_lista_page.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
+import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/botao_principal.dart';
@@ -28,7 +29,10 @@ class RevisaoPage extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Cabecalho(titulo: 'Revisar lista', aoVoltar: navegador.maybePop),
+          Cabecalho(
+            titulo: 'Revisar lista',
+            voltar: (rotulo: textoVoltar, aoTocar: navegador.maybePop),
+          ),
           Expanded(
             child: grupos.isEmpty
                 ? Padding(

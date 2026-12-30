@@ -51,7 +51,7 @@ class NoMercadoPage extends ConsumerWidget {
                 titulo: lista?.nome.valor ?? '',
                 fundo: CoresApp.acao,
                 corTexto: CoresApp.textoSobreAcao,
-                aoVoltar: navegador.maybePop,
+                voltar: (rotulo: textoVoltar, aoTocar: navegador.maybePop),
                 rodape: lista == null
                     ? null
                     : Column(

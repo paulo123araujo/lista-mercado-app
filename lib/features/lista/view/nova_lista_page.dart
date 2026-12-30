@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/core/formato/data_curta.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
+import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/botao_principal.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
@@ -77,7 +78,10 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
                 ? 'Confirme o nome e a data'
                 : 'Dê um nome para a lista',
             grande: true,
-            aoVoltar: Navigator.of(context).maybePop,
+            voltar: (
+              rotulo: textoVoltar,
+              aoTocar: Navigator.of(context).maybePop,
+            ),
           ),
           Expanded(
             child: SingleChildScrollView(

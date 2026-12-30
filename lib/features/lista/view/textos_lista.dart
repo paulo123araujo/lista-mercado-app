@@ -37,3 +37,6 @@ String textoProgresso(Lista lista) => lista.tudoNoCarrinho
 
 /// Erro ao carregar uma lista (Detalhes e No mercado).
 const textoErroAoCarregarLista = 'Não foi possível carregar a lista';
+
+/// Rótulo do botão de voltar dos cabeçalhos.
+const textoVoltar = 'Voltar';

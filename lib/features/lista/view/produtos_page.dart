@@ -3,6 +3,7 @@ import 'package:lista_mercado/features/lista/view/aparencia_catalogo_gerado.dart
 import 'package:lista_mercado/features/lista/view/montagem_comum.dart';
 import 'package:lista_mercado/features/lista/view/revisao_page.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
+import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
@@ -33,7 +34,7 @@ class ProdutosPage extends ConsumerWidget {
         children: [
           Cabecalho(
             titulo: categoria?.nome ?? '',
-            aoVoltar: navegador.maybePop,
+            voltar: (rotulo: textoVoltar, aoTocar: navegador.maybePop),
             rodape: CampoBusca(
               dica: 'Buscar produto',
               aoMudar: vm.buscarProduto,

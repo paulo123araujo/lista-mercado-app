@@ -27,7 +27,12 @@ void main() {
   testWidgets('com aoVoltar mostra e chama', (tester) async {
     var voltou = 0;
     await tester.pumpWidget(
-      _montar(Cabecalho(titulo: 'Revisar lista', aoVoltar: () => voltou++)),
+      _montar(
+        Cabecalho(
+          titulo: 'Revisar lista',
+          voltar: (rotulo: 'Voltar', aoTocar: () => voltou++),
+        ),
+      ),
     );
 
     await tester.tap(find.bySemanticsLabel('Voltar'));
@@ -47,7 +52,13 @@ void main() {
 
   testWidgets('grande: voltar numa linha acima do título', (tester) async {
     await tester.pumpWidget(
-      _montar(Cabecalho(titulo: 'Dê um nome', grande: true, aoVoltar: () {})),
+      _montar(
+        Cabecalho(
+          titulo: 'Dê um nome',
+          grande: true,
+          voltar: (rotulo: 'Voltar', aoTocar: () {}),
+        ),
+      ),
     );
 
     final voltar = tester.getRect(find.byType(BotaoIcone));
@@ -57,7 +68,12 @@ void main() {
 
   testWidgets('normal: voltar ao lado do título', (tester) async {
     await tester.pumpWidget(
-      _montar(Cabecalho(titulo: 'Padaria', aoVoltar: () {})),
+      _montar(
+        Cabecalho(
+          titulo: 'Padaria',
+          voltar: (rotulo: 'Voltar', aoTocar: () {}),
+        ),
+      ),
     );
 
     final voltar = tester.getRect(find.byType(BotaoIcone));
@@ -83,7 +99,10 @@ void main() {
   testWidgets('título longo não estoura em 320 px', (tester) async {
     await tester.pumpWidget(
       _montar(
-        Cabecalho(titulo: 'Compras ' * 10, aoVoltar: () {}),
+        Cabecalho(
+          titulo: 'Compras ' * 10,
+          voltar: (rotulo: 'Voltar', aoTocar: () {}),
+        ),
         largura: 320,
       ),
     );

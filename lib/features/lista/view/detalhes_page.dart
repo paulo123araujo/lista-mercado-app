@@ -111,7 +111,7 @@ class DetalhesPage extends ConsumerWidget {
           Cabecalho(
             titulo: lista?.nome.valor ?? '',
             subtitulo: lista == null ? null : textoSubtitulo(lista),
-            aoVoltar: navegador.maybePop,
+            voltar: (rotulo: textoVoltar, aoTocar: navegador.maybePop),
           ),
           Expanded(
             child: estado.when(
