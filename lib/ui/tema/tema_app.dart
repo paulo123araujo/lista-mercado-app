@@ -1,4 +1,5 @@
 import 'package:lista_mercado/ui/tema/cores_app.dart';
+import 'package:lista_mercado/ui/tema/icones_app.dart';
 import 'package:lista_mercado/ui/tema/textos_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,6 +38,9 @@ ThemeData temaApp() {
       enabledBorder: borda,
       focusedBorder: borda,
     ),
-    iconTheme: const IconThemeData(size: 24, color: CoresApp.texto),
+    iconTheme: const IconThemeData(
+      size: IconesApp.tamanho,
+      color: CoresApp.texto,
+    ),
   );
 }
