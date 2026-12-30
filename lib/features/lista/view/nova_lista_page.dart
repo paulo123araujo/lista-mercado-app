@@ -52,7 +52,7 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
 
   Future<void> _salvar() async {
     final estado = ref.read(montagemViewModelProvider);
-    final editando = estado.editandoListaId != null;
+    final editando = estado.modo is ModoEditar;
     final salva = await _vm.salvar(estado.nome, estado.data);
     if (!salva || !mounted) return;
     // nova: volta ao início; edição: volta à lista
@@ -65,14 +65,14 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
   Widget build(BuildContext context) {
     final estado = ref.watch(montagemViewModelProvider);
     final data = estado.data;
-    final editando = estado.editandoListaId != null;
+    final confirmando = estado.modo is! ModoNova;
 
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Cabecalho(
-            titulo: editando
+            titulo: confirmando
                 ? 'Confirme o nome e a data'
                 : 'Dê um nome para a lista',
             grande: true,

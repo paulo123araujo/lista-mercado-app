@@ -38,7 +38,7 @@ class CategoriasPage extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Cabecalho(
-              titulo: estado.editandoListaId == null
+              titulo: estado.modo is! ModoEditar
                   ? 'Nova lista'
                   : 'Editar lista',
               aoVoltar: sair,

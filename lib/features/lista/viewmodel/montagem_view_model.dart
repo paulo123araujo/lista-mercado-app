@@ -8,14 +8,56 @@ import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 import 'package:meta/meta.dart';
 
-/// Estado da montagem de uma lista (nova ou em edição).
+/// De onde vem a montagem e o que "Salvar" faz.
+@immutable
+sealed class ModoMontagem {
+  const new();
+}
+
+/// Lista nova: salvar cria; sair guarda o rascunho para a próxima.
+final class ModoNova extends ModoMontagem {
+  const new();
+
+  @override
+  bool operator ==(Object other) => other is ModoNova;
+
+  @override
+  int get hashCode => 0;
+}
+
+/// Edição da lista [listaId]: salvar troca os itens; sair descarta.
+final class ModoEditar extends ModoMontagem {
+  const new(this.listaId);
+
+  final int listaId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ModoEditar && other.listaId == listaId;
+
+  @override
+  int get hashCode => listaId.hashCode;
+}
+
+/// Comprar novamente: salvar cria uma lista nova; sair descarta.
+final class ModoRepetir extends ModoMontagem {
+  const new();
+
+  @override
+  bool operator ==(Object other) => other is ModoRepetir;
+
+  @override
+  int get hashCode => 2;
+}
+
+/// Estado da montagem de uma lista (nova, em edição ou recompra).
 @immutable
 class EstadoMontagem {
   const new({
     required this.rascunho,
     this.buscaCategoria = '',
     this.buscaProduto = '',
-    this.editandoListaId,
+    this.modo = const ModoNova(),
     this.nome = '',
     this.data,
   });
@@ -28,8 +70,7 @@ class EstadoMontagem {
   /// Texto da busca na tela de produtos (limpo ao entrar nela).
   final String buscaProduto;
 
-  /// Lista em edição; `null` numa lista nova.
-  final int? editandoListaId;
+  final ModoMontagem modo;
 
   /// Nome e data da tela final: digitados (ficam ao voltar e avançar) ou,
   /// numa edição, os da lista.
@@ -45,7 +86,7 @@ class EstadoMontagem {
     rascunho: rascunho ?? this.rascunho,
     buscaCategoria: buscaCategoria ?? this.buscaCategoria,
     buscaProduto: buscaProduto ?? this.buscaProduto,
-    editandoListaId: editandoListaId,
+    modo: modo,
     nome: nome ?? this.nome,
     data: data,
   );
@@ -54,7 +95,7 @@ class EstadoMontagem {
     rascunho: rascunho,
     buscaCategoria: buscaCategoria,
     buscaProduto: buscaProduto,
-    editandoListaId: editandoListaId,
+    modo: modo,
     nome: nome,
     data: novaData,
   );
@@ -96,9 +137,16 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
 
   void iniciarEdicao(Lista lista) => state = EstadoMontagem(
     rascunho: Rascunho.daLista(lista),
-    editandoListaId: lista.id,
+    modo: ModoEditar(lista.id),
     nome: lista.nome.valor,
     data: lista.dataPrevista,
+  );
+
+  /// Comprar novamente: os itens e o nome de [lista], sem data.
+  void iniciarRepeticao(Lista lista) => state = EstadoMontagem(
+    rascunho: Rascunho.daLista(lista),
+    modo: const ModoRepetir(),
+    nome: lista.nome.valor,
   );
 
   void aumentar(String produtoId) =>
@@ -116,10 +164,10 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
 
   void mudarData(DateTime? data) => state = state.comData(data);
 
-  /// Numa lista nova, guarda o rascunho para a próxima; numa edição,
-  /// descarta.
+  /// Numa lista nova, guarda o rascunho para a próxima; numa edição ou
+  /// recompra, descarta.
   void sairSemSalvar() {
-    if (state.editandoListaId == null) _guardado = state.rascunho;
+    if (state.modo is ModoNova) _guardado = state.rascunho;
     state = EstadoMontagem(rascunho: Rascunho());
   }
 
@@ -139,14 +187,15 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
       return false;
     }
     final repositorio = ref.read(listaRepositoryProvider);
-    final editando = state.editandoListaId;
+    final modo = state.modo;
     final rascunho = state.rascunho;
     _salvando = true;
     try {
-      if (editando == null) {
-        await repositorio.criar(valido, data, rascunho);
-      } else {
-        await repositorio.editar(editando, valido, data, rascunho);
+      switch (modo) {
+        case ModoEditar(:final listaId):
+          await repositorio.editar(listaId, valido, data, rascunho);
+        case ModoNova() || ModoRepetir():
+          await repositorio.criar(valido, data, rascunho);
       }
     } on Object catch (erro, stack) {
       _log(
@@ -160,13 +209,13 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
     } finally {
       _salvando = false;
     }
-    if (editando == null) _guardado = Rascunho();
+    if (modo is ModoNova) _guardado = Rascunho();
     state = EstadoMontagem(rascunho: Rascunho());
-    _log(
-      NivelLog.info,
-      editando == null ? 'lista_criada' : 'lista_editada',
-      'acao_usuario',
-    );
+    _log(NivelLog.info, switch (modo) {
+      ModoNova() => 'lista_criada',
+      ModoEditar() => 'lista_editada',
+      ModoRepetir() => 'lista_recomprada',
+    }, 'acao_usuario');
     return true;
   }
 

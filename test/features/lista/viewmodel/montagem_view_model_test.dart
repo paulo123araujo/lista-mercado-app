@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/core/log/log_5ws.dart';
+import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
@@ -47,7 +48,7 @@ void main() {
       ..diminuir(_pao);
 
     expect(estado().rascunho, Rascunho(const {_maca: 2}));
-    expect(estado().editandoListaId, isNull);
+    expect(estado().modo, const ModoNova());
   });
 
   test('categorias visíveis seguem a busca de categoria', () {
@@ -116,7 +117,7 @@ void main() {
       ..iniciarEdicao(lista);
 
     expect(estado().rascunho, Rascunho(const {_pao: 12}));
-    expect(estado().editandoListaId, lista.id);
+    expect(estado().modo, ModoEditar(lista.id));
     expect(estado().nome, 'Feira');
     expect(estado().data, DateTime(2026, 12, 30));
 
@@ -198,5 +199,88 @@ void main() {
     expect(await primeira, isTrue);
     expect(await segunda, isFalse);
     expect(repo.listas, hasLength(1));
+  });
+
+  group('repetir (comprar novamente)', () {
+    Future<Lista> concluidaTodaMarcada() async {
+      final lista = await repo.criar(
+        NomeLista('Feira'),
+        DateTime(2026, 12, 30),
+        Rascunho(const {_maca: 6, _pao: 12}),
+      );
+      for (final item in lista.itens) {
+        await repo.atualizarItem(item.alternarComprado());
+      }
+      await repo.concluir(lista.id);
+      return repo.listas.single;
+    }
+
+    test('iniciarRepeticao parte dos itens e do nome, sem data', () async {
+      final concluida = await concluidaTodaMarcada();
+
+      vm().iniciarRepeticao(concluida);
+
+      expect(estado().modo, const ModoRepetir());
+      expect(estado().rascunho, Rascunho(const {_maca: 6, _pao: 12}));
+      expect(estado().nome, 'Feira');
+      expect(estado().data, isNull);
+    });
+
+    test('salvar cria lista nova desmarcada, sem mexer na concluída nem no '
+        'rascunho guardado', () async {
+      final concluida = await concluidaTodaMarcada();
+      vm()
+        ..iniciarNova()
+        ..aumentar(_maca)
+        ..sairSemSalvar()
+        ..iniciarRepeticao(concluida);
+      logger.registros.clear();
+
+      expect(await vm().salvar('Feira', null), isTrue);
+
+      expect(repo.listas, hasLength(2));
+      final nova = repo.listas.first;
+      expect(nova.id, isNot(concluida.id));
+      expect(nova.concluida, isFalse);
+      expect(
+        {for (final i in nova.itens) i.produtoId: i.quantidade.valor},
+        {_maca: 6, _pao: 12},
+      );
+      expect(nova.itens.every((i) => !i.comprado), isTrue);
+      final antiga = repo.listas.last;
+      expect(antiga.concluida, isTrue);
+      expect(antiga.itens.every((i) => i.comprado), isTrue);
+      expect(logger.registros.single.$2.oQue, 'lista_recomprada');
+      vm().iniciarNova();
+      expect(estado().rascunho, Rascunho(const {_maca: 1}));
+    });
+
+    test('sair sem salvar não cria nada e mantém o guardado', () async {
+      final concluida = await concluidaTodaMarcada();
+      vm()
+        ..iniciarNova()
+        ..aumentar(_pao)
+        ..sairSemSalvar()
+        ..iniciarRepeticao(concluida)
+        ..sairSemSalvar()
+        ..iniciarNova();
+
+      expect(repo.listas, hasLength(1));
+      expect(estado().rascunho, Rascunho(const {_pao: 1}));
+    });
+
+    test('toque duplo cria uma lista só', () async {
+      final concluida = await concluidaTodaMarcada();
+      vm().iniciarRepeticao(concluida);
+      repo.bloqueioGravacao = Completer<void>();
+
+      final primeira = vm().salvar('Feira', null);
+      final segunda = vm().salvar('Feira', null);
+      repo.bloqueioGravacao!.complete();
+
+      expect(await primeira, isTrue);
+      expect(await segunda, isFalse);
+      expect(repo.listas, hasLength(2));
+    });
   });
 }
