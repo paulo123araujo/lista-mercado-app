@@ -5,24 +5,10 @@ Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da
 categoria. Para criar um, siga `docs/ilustracoes.md` (lotes em
 `tool/catalogo/desenhos/`) e rode `make catalogo`.
 
-Total: 99
+Total: 85
 
 | Categoria | Produto | Arquivo |
 |---|---|---|
-| Hortifruti | Limão | `hortifruti-limao.svg` |
-| Hortifruti | Mamão | `hortifruti-mamao.svg` |
-| Hortifruti | Melancia | `hortifruti-melancia.svg` |
-| Hortifruti | Melão | `hortifruti-melao.svg` |
-| Hortifruti | Abacaxi | `hortifruti-abacaxi.svg` |
-| Hortifruti | Manga | `hortifruti-manga.svg` |
-| Hortifruti | Morango | `hortifruti-morango.svg` |
-| Hortifruti | Pera | `hortifruti-pera.svg` |
-| Hortifruti | Abacate | `hortifruti-abacate.svg` |
-| Hortifruti | Maracujá | `hortifruti-maracuja.svg` |
-| Hortifruti | Kiwi | `hortifruti-kiwi.svg` |
-| Hortifruti | Tangerina | `hortifruti-tangerina.svg` |
-| Hortifruti | Goiaba | `hortifruti-goiaba.svg` |
-| Hortifruti | Coco | `hortifruti-coco.svg` |
 | Hortifruti | Alho | `hortifruti-alho.svg` |
 | Hortifruti | Batata-doce | `hortifruti-batata-doce.svg` |
 | Hortifruti | Mandioca | `hortifruti-mandioca.svg` |

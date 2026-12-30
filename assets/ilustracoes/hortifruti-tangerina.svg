@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M32 20c0-7 2-10 6-12" fill="none" stroke="#7a4a24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M34 14c5-6 12-6 15-4-2 6-9 8-15 4z" fill="#4c9a3f" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 20c-5-4-20-4-20 14 0 13 8 24 15 24 2 0 3-1 5-1s3 1 5 1c7 0 15-11 15-24 0-18-15-18-20-14z" fill="#d63a26" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 17c7 1 12 7 12 17 0 13-8 24-15 24 9-8 11-26 3-41z" fill="#231a16" fill-opacity="0.14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M17.5 30a3.5 6 0 1 0 7 0a3.5 6 0 1 0 -7 0z" fill="#ffffff" fill-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 40a25 18 0 1 0 50 0a25 18 0 1 0 -50 0z" fill="#e8591c" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 23a7 3 0 1 0 14 0a7 3 0 1 0 -14 0z" fill="#e8591c" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 22a25 18 0 0 1 0 36a17.5 18 0 0 0 0 -36z" fill="#231a16" fill-opacity="0.14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 22v-6" fill="none" stroke="#7a4a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 16c-6-6-15-5-18-2 4 6 12 7 18 2z" fill="#4c9a3f" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 16c5-7 13-8 17-5-3 7-11 9-17 5z" fill="#3f8a35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 44a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#c9481a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 48a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#c9481a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 38a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#c9481a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 36a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#c9481a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 40a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#c9481a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 50a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#c9481a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 33a4 3.5 0 1 0 8 0a4 3.5 0 1 0 -8 0z" fill="#ffffff" fill-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
