@@ -18,7 +18,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### Documentação
 - [ ] **O README não explica como configurar o Neovim** para usar o `dart language-server`.
-- [ ] **O documento de design das regras** (`docs/superpowers/specs/2026-12-29-regras-arquitetura-design.md`) diz que `quem` é `instalacao:<id>`, mas o código e o `docs/arquitetura.md` usam `usuario`/`sistema`. Alinhar o documento de design.
 
 ## Melhorias futuras
 
