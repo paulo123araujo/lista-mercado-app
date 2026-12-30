@@ -8,7 +8,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
   - o SQLite não liga `PRAGMA foreign_keys` (resolver junto com "apagar lista");
-  - no cabeçalho de "Dê um nome para a lista", o "voltar" fica ao lado do título grande (no design, fica numa linha acima);
 - [ ] **Componentes base — ajustes pequenos da revisão** (`lib/ui/components/`, `lib/ui/tema/`):
   - `temaApp()` usa `size: 24` em vez de `IconesApp.tamanho`;
   - `Cabecalho` tem o texto fixo `'Voltar'` (componentes deveriam receber textos por parâmetro);

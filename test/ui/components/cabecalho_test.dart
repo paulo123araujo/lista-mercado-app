@@ -45,6 +45,26 @@ void main() {
     expect(_tamanho(tester, 'Revisar lista'), TextosApp.titulo.fontSize);
   });
 
+  testWidgets('grande: voltar numa linha acima do título', (tester) async {
+    await tester.pumpWidget(
+      _montar(Cabecalho(titulo: 'Dê um nome', grande: true, aoVoltar: () {})),
+    );
+
+    final voltar = tester.getRect(find.byType(BotaoIcone));
+    final titulo = tester.getRect(find.text('Dê um nome'));
+    expect(voltar.bottom, lessThanOrEqualTo(titulo.top));
+  });
+
+  testWidgets('normal: voltar ao lado do título', (tester) async {
+    await tester.pumpWidget(
+      _montar(Cabecalho(titulo: 'Padaria', aoVoltar: () {})),
+    );
+
+    final voltar = tester.getRect(find.byType(BotaoIcone));
+    final titulo = tester.getRect(find.text('Padaria'));
+    expect(voltar.right, lessThanOrEqualTo(titulo.left));
+  });
+
   testWidgets('mostra subtítulo e rodapé quando dados', (tester) async {
     await tester.pumpWidget(
       _montar(
