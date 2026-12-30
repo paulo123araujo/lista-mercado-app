@@ -17,7 +17,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **O build de release é assinado com a chave de debug** (`android/app/build.gradle.kts`). Precisa de uma chave própria antes de publicar.
 
 ### Documentação
-- [ ] **O README não explica como configurar o Neovim** para usar o `dart language-server`.
 
 ## Melhorias futuras
 

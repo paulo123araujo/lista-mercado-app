@@ -48,6 +48,18 @@ Configurado e testado no Manjaro Linux.
 
 5. Confira tudo com `flutter doctor`. A linha *Android toolchain* deve aparecer com ✓.
 
+## Editor: Neovim
+
+O editor usa o servidor de linguagem do próprio SDK (`dart language-server`), que vem com o Flutter do asdf. Confira que `dart` está no PATH: `command -v dart` deve apontar para `~/.asdf/shims/dart`.
+
+- **LazyVim:** rode `:LazyExtras`, ative `lang.dart` e reinicie. Ele liga o `dartls` (via nvim-lspconfig), o Treesitter de Dart e o `dart format` ao salvar.
+- **Neovim 0.11+ sem LazyVim**, com o plugin [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) instalado:
+  ```lua
+  vim.lsp.enable('dartls')
+  ```
+
+Abra o Neovim na raiz do repositório (onde está o `pubspec.yaml`) e confira com `:checkhealth vim.lsp` que o `dartls` está anexado ao abrir um `.dart`. Rode `make gen` antes: sem os `*.g.dart`, o analisador acusa erros no drift.
+
 ## Comandos
 
 Sempre rode com flavor. Um `flutter run` sem `--flavor` falha no Gradle.
