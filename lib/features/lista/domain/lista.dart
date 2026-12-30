@@ -111,7 +111,7 @@ class Lista {
 
   @override
   int get hashCode =>
-      Object.hash(id, nome, dataPrevista, Object.hashAll(itens));
+      Object.hash(id, nome, dataPrevista, concluida, Object.hashAll(itens));
 
   static bool _mesmosItens(List<Item> a, List<Item> b) {
     if (a.length != b.length) return false;
