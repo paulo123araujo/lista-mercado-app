@@ -16,6 +16,8 @@ ThemeData temaApp() {
     scaffoldBackgroundColor: CoresApp.fundo,
     colorScheme: const ColorScheme.light(
       primary: CoresApp.acao,
+      secondary: CoresApp.acao,
+      onSecondary: CoresApp.textoSobreAcao,
       onSurface: CoresApp.texto,
     ),
     textTheme: const TextTheme(
