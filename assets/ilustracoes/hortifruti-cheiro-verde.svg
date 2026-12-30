@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M32 20c0-7 2-10 6-12" fill="none" stroke="#7a4a24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M34 14c5-6 12-6 15-4-2 6-9 8-15 4z" fill="#4c9a3f" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 20c-5-4-20-4-20 14 0 13 8 24 15 24 2 0 3-1 5-1s3 1 5 1c7 0 15-11 15-24 0-18-15-18-20-14z" fill="#d63a26" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 17c7 1 12 7 12 17 0 13-8 24-15 24 9-8 11-26 3-41z" fill="#231a16" fill-opacity="0.14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M17.5 30a3.5 6 0 1 0 7 0a3.5 6 0 1 0 -7 0z" fill="#ffffff" fill-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 54L38 8M41 54L46 10M45 54L53 14" fill="none" stroke="#2f7a33" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 54L42 9" fill="none" stroke="#4a9a3f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 54L24 26M30 54L16 34M30 54l2-30" fill="none" stroke="#5a9a3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 20a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#2c7230" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.5 28a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z" fill="#3f8a35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.5 18a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z" fill="#2c7230" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 36a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z" fill="#3f8a35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 28a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z" fill="#2c7230" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.5 46h21a2.5 2.5 0 0 1 2.5 2.5v0a2.5 2.5 0 0 1 -2.5 2.5h-21a2.5 2.5 0 0 1 -2.5 -2.5v0a2.5 2.5 0 0 1 2.5 -2.5z" fill="#d63a26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 51v7M33 51v7M37 51v7M41 51v7M45 51v6" fill="none" stroke="#9ccf7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -5,26 +5,10 @@ Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da
 categoria. Para criar um, siga `docs/ilustracoes.md` (lotes em
 `tool/catalogo/desenhos/`) e rode `make catalogo`.
 
-Total: 67
+Total: 51
 
 | Categoria | Produto | Arquivo |
 |---|---|---|
-| Hortifruti | Couve | `hortifruti-couve.svg` |
-| Hortifruti | Rúcula | `hortifruti-rucula.svg` |
-| Hortifruti | Agrião | `hortifruti-agriao.svg` |
-| Hortifruti | Espinafre | `hortifruti-espinafre.svg` |
-| Hortifruti | Cheiro-verde | `hortifruti-cheiro-verde.svg` |
-| Hortifruti | Manjericão | `hortifruti-manjericao.svg` |
-| Hortifruti | Hortelã | `hortifruti-hortela.svg` |
-| Padaria | Pão de queijo | `padaria-pao-de-queijo.svg` |
-| Padaria | Pão integral | `padaria-pao-integral.svg` |
-| Padaria | Pão de hambúrguer | `padaria-pao-de-hamburguer.svg` |
-| Padaria | Pão de cachorro-quente | `padaria-pao-de-cachorro-quente.svg` |
-| Padaria | Rosca | `padaria-rosca.svg` |
-| Padaria | Sonho | `padaria-sonho.svg` |
-| Padaria | Broa de milho | `padaria-broa-de-milho.svg` |
-| Padaria | Salgado | `padaria-salgado.svg` |
-| Padaria | Torta | `padaria-torta.svg` |
 | Açougue | Picanha | `acougue-picanha.svg` |
 | Açougue | Alcatra | `acougue-alcatra.svg` |
 | Açougue | Contrafilé | `acougue-contrafile.svg` |

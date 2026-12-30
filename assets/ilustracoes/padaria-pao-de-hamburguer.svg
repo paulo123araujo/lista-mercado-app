@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M10 30c-6-14 8-18 22-18s28 4 22 18v23a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#c9803a" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M15 30c-5-10 5-13 17-13s22 3 17 13v20a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z" fill="#f8dda6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M23 30a2 1.5 0 1 0 4 0a2 1.5 0 1 0 -4 0z" fill="#e2b56d" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M34.5 38a2.5 1.6 0 1 0 5 0a2.5 1.6 0 1 0 -5 0z" fill="#e2b56d" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M25 45a2 1.4 0 1 0 4 0a2 1.4 0 1 0 -4 0z" fill="#e2b56d" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 42h34a7 7 0 0 1 7 7v0a7 7 0 0 1 -7 7h-34a7 7 0 0 1 -7 -7v0a7 7 0 0 1 7 -7z" fill="#d08a3e" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.5 42h43a2.5 2.5 0 0 1 2.5 2.5v0a2.5 2.5 0 0 1 -2.5 2.5h-43a2.5 2.5 0 0 1 -2.5 -2.5v0a2.5 2.5 0 0 1 2.5 -2.5z" fill="#f8dda6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 40c0-16 12-26 26-26s26 10 26 26a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#c9803a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 37c1-12 11-19 22-19s21 7 22 19c-6 2-38 2-44 0z" fill="#e2a24a" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 20c9 5 14 12 14 20a3 3 0 0 1-3 3h-4c1-9-2-17-7-23z" fill="#231a16" fill-opacity="0.14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.2 26a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.2 22a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38.2 25a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.2 32a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34.2 30a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.2 32a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.2 34a1.8 1.1 0 1 0 3.6 0a1.8 1.1 0 1 0 -3.6 0z" fill="#fbf3e0" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
