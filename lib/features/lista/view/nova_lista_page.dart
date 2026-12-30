@@ -9,7 +9,8 @@ import 'package:lista_mercado/ui/components/campo_rotulado.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Último passo da montagem: nome obrigatório e data de previsão opcional.
-/// Numa edição, vem preenchida com o nome e a data da lista.
+/// Numa edição, vem preenchida com o nome e a data da lista; na recompra
+/// ("Comprar novamente"), é a primeira tela e vem com o nome, sem data.
 class NovaListaPage extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -55,7 +56,7 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
     final editando = estado.modo is ModoEditar;
     final salva = await _vm.salvar(estado.nome, estado.data);
     if (!salva || !mounted) return;
-    // nova: volta ao início; edição: volta à lista
+    // nova e recompra: volta ao início; edição: volta à lista
     Navigator.of(context).popUntil(
       editando ? ModalRoute.withName(Rotas.lista) : (rota) => rota.isFirst,
     );

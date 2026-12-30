@@ -70,10 +70,12 @@ class EstadoMontagem {
   /// Texto da busca na tela de produtos (limpo ao entrar nela).
   final String buscaProduto;
 
+  /// De onde veio a montagem (nova, edição ou recompra): decide o que
+  /// "Salvar" e "sair" fazem.
   final ModoMontagem modo;
 
   /// Nome e data da tela final: digitados (ficam ao voltar e avançar) ou,
-  /// numa edição, os da lista.
+  /// numa edição ou recompra, os da lista (a recompra vem sem data).
   final String nome;
   final DateTime? data;
 
@@ -166,12 +168,17 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
 
   /// Numa lista nova, guarda o rascunho para a próxima; numa edição ou
   /// recompra, descarta.
+  ///
+  /// A recompra começa na tela de nome, e voltar dela não chama este
+  /// método, de propósito: chamar durante a saída redesenharia a tela com
+  /// o título de lista nova, e toda entrada já reinicia o estado
+  /// (`iniciarNova`, `iniciarEdicao`, `iniciarRepeticao`).
   void sairSemSalvar() {
     if (state.modo is ModoNova) _guardado = state.rascunho;
     state = EstadoMontagem(rascunho: Rascunho());
   }
 
-  /// Cria a lista nova ou salva a edição. Retorna `false` quando [nome]
+  /// Cria a lista (nova ou recompra) ou salva a edição. Retorna `false` quando [nome]
   /// não forma um [NomeLista] válido, quando o repositório falha ou
   /// quando outro salvamento ainda está em andamento (toque duplo).
   Future<bool> salvar(String nome, DateTime? data) async {
