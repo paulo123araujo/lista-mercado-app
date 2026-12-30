@@ -37,4 +37,19 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('continua pílula com fonte ampliada', (tester) async {
+    await tester.pumpWidget(
+      _montar(const SeloContador(texto: '12'), escala: 2),
+    );
+
+    final caixa = tester.widget<Container>(
+      find.descendant(
+        of: find.byType(SeloContador),
+        matching: find.byType(Container),
+      ),
+    );
+    final decoracao = caixa.decoration! as ShapeDecoration;
+    expect(decoracao.shape, isA<StadiumBorder>());
+  });
 }

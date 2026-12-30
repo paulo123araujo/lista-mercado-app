@@ -14,9 +14,10 @@ class SeloContador extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: const BoxDecoration(
+      // pílula em qualquer altura (a fonte ampliada aumenta o selo)
+      decoration: const ShapeDecoration(
         color: CoresApp.acao,
-        borderRadius: BorderRadius.all(Radius.circular(14)),
+        shape: StadiumBorder(),
       ),
       child: Center(
         widthFactor: 1,
