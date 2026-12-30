@@ -682,6 +682,106 @@ const catalogoPadrao = Catalogo([
         nome: 'Sal grosso',
         categoriaId: 'temperos-e-molhos',
       ),
+      Produto(
+        id: 'temperos-e-molhos-chimichurri',
+        nome: 'Chimichurri',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-tempero-baiano',
+        nome: 'Tempero baiano',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-lemon-pepper',
+        nome: 'Lemon pepper',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-paprica-defumada',
+        nome: 'Páprica defumada',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-acafrao-da-terra',
+        nome: 'Açafrão-da-terra',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-curry',
+        nome: 'Curry',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-noz-moscada',
+        nome: 'Noz-moscada',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-cravo-da-india',
+        nome: 'Cravo-da-índia',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-alecrim',
+        nome: 'Alecrim',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-tomilho',
+        nome: 'Tomilho',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-ervas-finas',
+        nome: 'Ervas finas',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-alho-em-po',
+        nome: 'Alho em pó',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-pimenta-calabresa',
+        nome: 'Pimenta calabresa',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-alho-e-sal',
+        nome: 'Alho e sal',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-tempero-para-churrasco',
+        nome: 'Tempero para churrasco',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-sal-de-parrilla',
+        nome: 'Sal de parrilla',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-gergelim',
+        nome: 'Gergelim',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-molho-barbecue',
+        nome: 'Molho barbecue',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-molho-teriyaki',
+        nome: 'Molho teriyaki',
+        categoriaId: 'temperos-e-molhos',
+      ),
+      Produto(
+        id: 'temperos-e-molhos-azeite-de-dende',
+        nome: 'Azeite de dendê',
+        categoriaId: 'temperos-e-molhos',
+      ),
     ],
   ),
   Categoria(
