@@ -43,10 +43,13 @@ class AppDatabase extends _$AppDatabase {
   /// Da versão 3 em diante, migra passo a passo preservando os dados
   /// (passos e fotos do esquema gerados por `make migracoes`; ver
   /// docs/arquitetura.md). As versões 1 e 2 só tinham dados de teste e não
-  /// têm foto: recriam o banco do zero.
+  /// têm foto: recriam o banco do zero. Banco de versão mais nova que a do
+  /// app (app voltou para uma versão anterior) não abre: recriar apagaria
+  /// os dados, e o esquema novo pode não servir para este app.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, de, para) async {
+      if (de > para) throw BancoMaisNovoQueOApp(de, para);
       if (de < 3) {
         for (final tabela in allTables.toList().reversed) {
           await m.deleteTable(tabela.actualTableName);
@@ -63,4 +66,17 @@ class AppDatabase extends _$AppDatabase {
       await m.addColumn(schema.listas, schema.listas.concluida);
     },
   );
+}
+
+/// O banco no aparelho é de uma versão do app mais nova que esta.
+class BancoMaisNovoQueOApp implements Exception {
+  const new(this.versaoDoBanco, this.versaoDoApp);
+
+  final int versaoDoBanco;
+  final int versaoDoApp;
+
+  @override
+  String toString() =>
+      'BancoMaisNovoQueOApp: banco na versão $versaoDoBanco, app na '
+      '$versaoDoApp; instale a versão mais nova do app';
 }

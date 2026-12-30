@@ -6,7 +6,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### Código
 - [ ] **Detalhes, no mercado e concluída — ajustes pequenos da revisão:**
-  - voltar o app para uma versão anterior (downgrade) não é tratado: deixar explícito no `onUpgrade` (recriar ou falhar);
   - "Lista concluída!" some em 1,9 s, o que pode cortar o leitor de tela (alongar com `accessibleNavigation`);
   - `NoMercadoPage` mostra corpo vazio em carregando/erro/lista apagada (mostrar como `DetalhesPage`).
 - [ ] **Montagem pelo catálogo — ajustes pequenos da revisão:**
