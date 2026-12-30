@@ -6,7 +6,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### Código
 - [ ] **Montagem pelo catálogo — ajustes pequenos da revisão:**
-  - `ProdutosPage` limpa a busca de produto num `microtask`: no primeiro quadro, a grade ainda usa a busca da categoria anterior (limpar antes do `push`);
   - o construtor público de `Rascunho` aceita quantidade 0 ou negativa (hoje só `aumentar`/`diminuir`/`daLista` criam rascunhos);
   - `categoriasVisiveisProvider`/`produtosVisiveisProvider` recalculam a cada toque de quantidade (usar `select` na busca);
   - o teste "12 categorias e ids únicos" está no arquivo de testes da view, mas testa o domínio.

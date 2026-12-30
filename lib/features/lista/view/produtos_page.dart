@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/features/lista/view/aparencia_catalogo_gerado.dart';
 import 'package:lista_mercado/features/lista/view/montagem_comum.dart';
@@ -12,36 +10,21 @@ import 'package:lista_mercado/ui/components/campo_busca.dart';
 import 'package:lista_mercado/ui/components/cartao_produto.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Produtos de uma categoria, com "Adicionar" e quantidade.
-class ProdutosPage extends ConsumerStatefulWidget {
+/// Produtos de uma categoria, com "Adicionar" e quantidade. Quem abre
+/// limpa antes a busca de produto (`buscarProduto('')`): o campo nasce vazio.
+class ProdutosPage extends ConsumerWidget {
   const new({required this.categoriaId, super.key});
 
   final String categoriaId;
 
   @override
-  ConsumerState<ProdutosPage> createState() => _ProdutosPageState();
-}
-
-class _ProdutosPageState extends ConsumerState<ProdutosPage> {
-  @override
-  void initState() {
-    super.initState();
-    // cada visita à categoria começa sem busca; o campo também nasce vazio
-    unawaited(
-      Future.microtask(
-        () => ref.read(montagemViewModelProvider.notifier).buscarProduto(''),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final rascunho = ref.watch(montagemViewModelProvider).rascunho;
     final vm = ref.read(montagemViewModelProvider.notifier);
     final categoria = ref
         .watch(catalogoViewModelProvider)
-        .categoria(widget.categoriaId);
-    final produtos = ref.watch(produtosVisiveisProvider(widget.categoriaId));
+        .categoria(categoriaId);
+    final produtos = ref.watch(produtosVisiveisProvider(categoriaId));
     final navegador = Navigator.of(context);
 
     return Scaffold(
@@ -65,7 +48,7 @@ class _ProdutosPageState extends ConsumerState<ProdutosPage> {
                       final produto = produtos[i];
                       return CartaoProduto(
                         nome: produto.nome,
-                        fundo: corDaCategoria(widget.categoriaId),
+                        fundo: corDaCategoria(categoriaId),
                         ilustracao: ilustracaoDoProduto(produto.id),
                         quantidade: rascunho.quantidadeDe(produto.id),
                         aoAumentar: () => vm.aumentar(produto.id),

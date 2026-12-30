@@ -60,4 +60,22 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('outra categoria abre sem a busca anterior', (tester) async {
+    await _montar(tester, const CategoriasPage());
+    await tester.tap(find.text('Hortifruti'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Voltar'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Padaria'));
+    // já no primeiro quadro em que a tela de produtos existe
+    while (find.byType(ProdutosPage).evaluate().isEmpty) {
+      await tester.pump();
+    }
+
+    expect(find.text('Pão francês'), findsOneWidget);
+  });
 }

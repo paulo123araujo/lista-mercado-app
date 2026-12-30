@@ -63,15 +63,20 @@ class CategoriasPage extends ConsumerWidget {
                           fundo: corDaCategoria(categoria.id),
                           ilustracao: ilustracaoDaCategoria(categoria.id),
                           contador: total > 0 ? '$total' : null,
-                          aoTocar: () => navegador.push(
-                            MaterialPageRoute<void>(
-                              settings: const RouteSettings(
-                                name: Rotas.produtos,
+                          aoTocar: () {
+                            // cada visita à categoria começa sem busca, já
+                            // no primeiro quadro
+                            vm.buscarProduto('');
+                            navegador.push(
+                              MaterialPageRoute<void>(
+                                settings: const RouteSettings(
+                                  name: Rotas.produtos,
+                                ),
+                                builder: (_) =>
+                                    ProdutosPage(categoriaId: categoria.id),
                               ),
-                              builder: (_) =>
-                                  ProdutosPage(categoriaId: categoria.id),
-                            ),
-                          ),
+                            );
+                          },
                         );
                       },
                     ),
