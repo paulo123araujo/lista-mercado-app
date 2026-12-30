@@ -1,4 +1,4 @@
-package com.pauloaraujo.lista_mercado
+package com.pauloaraujo.listamercado
 
 import io.flutter.embedding.android.FlutterActivity
 

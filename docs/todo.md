@@ -15,7 +15,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### CI e build
 - [ ] **O build de release é assinado com a chave de debug** (`android/app/build.gradle.kts`). Precisa de uma chave própria antes de publicar.
-- [ ] **O namespace Kotlin `com.pauloaraujo.lista_mercado` difere do applicationId `com.pauloaraujo.listamercado`.** A diferença é só cosmética.
 
 ### Documentação
 - [ ] **O README não explica como configurar o Neovim** para usar o `dart language-server`.

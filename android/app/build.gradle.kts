@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pauloaraujo.lista_mercado"
+    namespace = "com.pauloaraujo.listamercado"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
