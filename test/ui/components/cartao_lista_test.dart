@@ -61,7 +61,14 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(find.text('22 itens'), findsOneWidget);
+    final cartao = tester.getRect(find.byType(CartaoLista));
+    final total = tester.getRect(find.text('22 itens'));
+    expect(cartao.contains(total.topLeft), isTrue, reason: '$total em $cartao');
+    expect(
+      cartao.contains(total.bottomRight - const Offset(0.1, 0.1)),
+      isTrue,
+      reason: '$total em $cartao',
+    );
   });
 
   testWidgets('mostra as miniaturas dadas', (tester) async {

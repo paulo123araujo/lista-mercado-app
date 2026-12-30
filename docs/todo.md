@@ -7,7 +7,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ### Código
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
-  - o teste de nome longo do `CartaoLista` não confere que o total fica dentro do cartão;
   - o SQLite não liga `PRAGMA foreign_keys` (resolver junto com "apagar lista");
   - no cabeçalho de "Dê um nome para a lista", o "voltar" fica ao lado do título grande (no design, fica numa linha acima);
   - o texto do `CampoData` fica ~4 dp à esquerda do texto do `CampoRotulado`.
