@@ -31,6 +31,11 @@ class DetalhesPage extends ConsumerWidget {
     final navegador = Navigator.of(context);
     final lista = estado.value;
 
+    // a lista não existe mais: volta uma vez só
+    ref.listen(listaViewModelProvider(listaId), (_, proximo) {
+      if (proximo case AsyncData(value: null)) navegador.maybePop();
+    });
+
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: lista == null
@@ -114,13 +119,7 @@ class DetalhesPage extends ConsumerWidget {
               error: (_, _) =>
                   const Center(child: Text(textoErroAoCarregarLista)),
               data: (lista) {
-                if (lista == null) {
-                  // a lista não existe mais: volta para o início
-                  WidgetsBinding.instance.addPostFrameCallback(
-                    (_) => navegador.maybePop(),
-                  );
-                  return const SizedBox.shrink();
-                }
+                if (lista == null) return const SizedBox.shrink();
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 116),
                   children: [

@@ -48,4 +48,42 @@ void main() {
     expect(find.text('Editar'), findsNothing);
     expect(find.text('Ir às compras'), findsNothing);
   });
+
+  testWidgets('lista que não existe volta uma tela só', (tester) async {
+    final repo = FakeListaRepository();
+    addTearDown(repo.fechar);
+    Widget abre(String texto, Widget destino) => Builder(
+      builder: (context) => TextButton(
+        onPressed: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => destino)),
+        child: Text(texto),
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          listaRepositoryProvider.overrideWithValue(repo),
+          logger5WsProvider.overrideWithValue(LoggerEmMemoria()),
+        ],
+        child: MaterialApp(
+          theme: temaApp(),
+          home: abre(
+            'início',
+            Scaffold(body: abre('meio', const DetalhesPage(listaId: 99))),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('início'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('meio'));
+    await tester.pump();
+    // o banco reemite (outra lista mudou) enquanto a tela ainda está aberta
+    await repo.criar(NomeLista('Outra'), null, Rascunho());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DetalhesPage), findsNothing);
+    expect(find.text('meio'), findsOneWidget);
+  });
 }
