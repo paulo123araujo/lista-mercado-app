@@ -195,7 +195,10 @@ const DADOS = [
  ['Chiclete', caixa('#6fcf5b', '#ffffff')], ['Biscoito recheado', saco('#2f6fb5', '#8a4f2c')], ['Biscoito de água e sal', saco('#ffd23f', '#2f6fb5')],
  ['Biscoito maisena', saco('#ffd23f', '#c92a17')], ['Wafer', saco('#c92a17', '#f8dda6')], ['Batata chips', saco('#ffd23f', '#c92a17')],
  ['Salgadinho', saco('#f78f1e', '#2f6fb5')], ['Amendoim', saco('#d3a262', '#c92a17')], ['Pipoca de micro-ondas', caixa('#c92a17', '#ffffff')],
- ['Paçoca', pote('#d3a262', '#c92a17', '#ffffff')], ['Pirulito']]],
+ ['Paçoca', pote('#d3a262', '#c92a17', '#ffffff')], ['Pirulito'],
+ ['Granulado', [...saco('#ffffff', '#5b3420'), S('M26 32l3-2M33 30l3 1M37 36l2 3M27 39l3 1M32 42l-2 2M34 35l1 3', '#e2a24a', 2)]],
+ ['Chocolate em pó', lata('#5b3420', '#e2a24a')], ['Coco ralado', saco('#ffffff', '#8a4f2c')],
+ ['Confeito colorido', [...pote('#ffffff', '#e8618c', '#ffffff'), C(24, 37, 2.5, '#e8618c'), C(31, 34, 2.5, '#4aa3df'), C(38, 38, 2.5, '#ffd23f'), C(28, 42, 2.5, '#6fcf5b'), C(35, 43, 2.5, '#8450ac')]]]],
 ['Bebidas', '#ffcf7a', garrafa('#7a2d1c', '#c92a17', '#ffffff'), [
  ['Água', garrafa('#a9dbf5', '#2f6fb5', '#ffffff')], ['Refrigerante', garrafa('#6b2a1a', '#c92a17', '#c92a17')], ['Suco', caixinha('#f78f1e', '#ffffff')],
  ['Cerveja', lata('#e8a91c', '#ffffff')], ['Vinho', garrafa('#4d1730', '#2a0d1a', '#f7ecd9')], ['Chá gelado', lata('#4c9a3f', '#ffd23f')],

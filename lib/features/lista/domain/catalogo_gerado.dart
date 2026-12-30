@@ -986,6 +986,26 @@ const catalogoPadrao = Catalogo([
         nome: 'Pirulito',
         categoriaId: 'doces-e-salgadinhos',
       ),
+      Produto(
+        id: 'doces-e-salgadinhos-granulado',
+        nome: 'Granulado',
+        categoriaId: 'doces-e-salgadinhos',
+      ),
+      Produto(
+        id: 'doces-e-salgadinhos-chocolate-em-po',
+        nome: 'Chocolate em pó',
+        categoriaId: 'doces-e-salgadinhos',
+      ),
+      Produto(
+        id: 'doces-e-salgadinhos-coco-ralado',
+        nome: 'Coco ralado',
+        categoriaId: 'doces-e-salgadinhos',
+      ),
+      Produto(
+        id: 'doces-e-salgadinhos-confeito-colorido',
+        nome: 'Confeito colorido',
+        categoriaId: 'doces-e-salgadinhos',
+      ),
     ],
   ),
   Categoria(
