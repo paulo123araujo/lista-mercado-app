@@ -5,31 +5,10 @@ Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da
 categoria. Para criar um, siga `docs/ilustracoes.md` (lotes em
 `tool/catalogo/desenhos/`) e rode `make catalogo`.
 
-Total: 51
+Total: 30
 
 | Categoria | Produto | Arquivo |
 |---|---|---|
-| Açougue | Picanha | `acougue-picanha.svg` |
-| Açougue | Alcatra | `acougue-alcatra.svg` |
-| Açougue | Contrafilé | `acougue-contrafile.svg` |
-| Açougue | Patinho | `acougue-patinho.svg` |
-| Açougue | Acém | `acougue-acem.svg` |
-| Açougue | Costela | `acougue-costela.svg` |
-| Açougue | Fraldinha | `acougue-fraldinha.svg` |
-| Açougue | Cupim | `acougue-cupim.svg` |
-| Açougue | Músculo | `acougue-musculo.svg` |
-| Açougue | Fígado | `acougue-figado.svg` |
-| Açougue | Peito de frango | `acougue-peito-de-frango.svg` |
-| Açougue | Coxa de frango | `acougue-coxa-de-frango.svg` |
-| Açougue | Sobrecoxa | `acougue-sobrecoxa.svg` |
-| Açougue | Asa de frango | `acougue-asa-de-frango.svg` |
-| Açougue | Lombo suíno | `acougue-lombo-suino.svg` |
-| Açougue | Costelinha suína | `acougue-costelinha-suina.svg` |
-| Açougue | Bisteca suína | `acougue-bisteca-suina.svg` |
-| Açougue | Pernil | `acougue-pernil.svg` |
-| Açougue | Tilápia | `acougue-tilapia.svg` |
-| Açougue | Salmão | `acougue-salmao.svg` |
-| Açougue | Camarão | `acougue-camarao.svg` |
 | Frios e laticínios | Muçarela | `frios-e-laticinios-mucarela.svg` |
 | Frios e laticínios | Queijo prato | `frios-e-laticinios-queijo-prato.svg` |
 | Frios e laticínios | Queijo minas | `frios-e-laticinios-queijo-minas.svg` |
