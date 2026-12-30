@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/features/lista/view/aparencia_catalogo_gerado.dart';
 import 'package:lista_mercado/features/lista/view/categorias_page.dart';
 import 'package:lista_mercado/features/lista/view/no_mercado_page.dart';
+import 'package:lista_mercado/features/lista/view/nova_lista_page.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
@@ -17,7 +18,7 @@ import 'package:lista_mercado/ui/tema/textos_app.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Página da lista: itens agrupados por categoria (só leitura). Aberta:
-/// "Editar" e "Ir às compras". Concluída: só leitura.
+/// "Editar" e "Ir às compras". Concluída: "Comprar novamente".
 class DetalhesPage extends ConsumerWidget {
   const new({required this.listaId, super.key});
 
@@ -32,8 +33,36 @@ class DetalhesPage extends ConsumerWidget {
 
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: lista == null || lista.concluida
+      floatingActionButton: lista == null
           ? null
+          : lista.concluida
+          ? Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              // linha à direita: um Align aqui ocuparia a altura toda e
+              // centralizaria o botão no meio da tela
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Flexible(
+                    child: BotaoFlutuante(
+                      icone: IconesApp.comprarNovamente,
+                      rotulo: 'Comprar novamente',
+                      aoTocar: () {
+                        ref
+                            .read(montagemViewModelProvider.notifier)
+                            .iniciarRepeticao(lista);
+                        navegador.push(
+                          MaterialPageRoute<void>(
+                            settings: const RouteSettings(name: Rotas.nome),
+                            builder: (_) => const NovaListaPage(),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            )
           : Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
               child: Row(

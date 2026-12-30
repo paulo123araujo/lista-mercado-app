@@ -55,7 +55,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ## Melhorias futuras
 
-- [ ] **Último projeto até o protótipo completo: comprar novamente** — a partir de uma lista concluída, confirmar nome e data e criar outra com os mesmos itens (botão "Comprar novamente" nos detalhes da lista concluída).
 - [ ] **Próximas etapas da tela inicial** (design em `docs/superpowers/specs/2026-12-29-tela-inicial-listas-design.md`):
   - carregar mais ao rolar, se o número de listas crescer;
   - apagar lista; limpar a data depois de escolhida;

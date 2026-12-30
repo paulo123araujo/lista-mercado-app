@@ -81,6 +81,19 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 3));
     expect(find.text('Minhas listas'), findsOneWidget);
     expect(noCartao('Concluída'), findsOneWidget);
+
+    // comprar novamente: voltar não cria nada; salvar cria uma aberta
+    await tocar(noCartao('Concluída'));
+    await tocar(find.text('Comprar novamente'));
+    expect(find.text('Confirme o nome e a data'), findsOneWidget);
+    expect(find.widgetWithText(TextField, _lista), findsOneWidget);
+    await tocar(find.bySemanticsLabel('Voltar'));
+    expect(find.text('Concluída · 3 itens'), findsOneWidget);
+    await tocar(find.text('Comprar novamente'));
+    await tocar(find.text('Salvar'));
+    expect(find.text('Minhas listas'), findsOneWidget);
+    expect(noCartao('Sem data'), findsOneWidget);
+    expect(noCartao('Concluída'), findsOneWidget);
     semantica.dispose();
   });
 }
