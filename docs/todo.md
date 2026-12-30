@@ -6,7 +6,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ### Código
 - [ ] **Detalhes, no mercado e concluída — ajustes pequenos da revisão:**
-  - `ListaViewModel.concluir` libera a trava mesmo após sucesso (uma 2ª chamada antes do banco reemitir gravaria de novo, sem efeito visível);
   - `Lista.hashCode` não inclui `concluida` (correto, mas diferente do `==`);
   - voltar o app para uma versão anterior (downgrade) não é tratado: deixar explícito no `onUpgrade` (recriar ou falhar);
   - "Lista concluída!" some em 1,9 s, o que pode cortar o leitor de tela (alongar com `accessibleNavigation`);

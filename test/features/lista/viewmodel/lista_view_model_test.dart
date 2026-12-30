@@ -133,6 +133,21 @@ void main() {
       expect(logger.registros.single.$2.oQue, 'falha_ao_concluir_lista');
     });
 
+    test(
+      'depois de concluir, nova chamada é recusada sem ler o banco',
+      () async {
+        await marcarTudo();
+        expect(await vm().concluir(), isTrue);
+        logger.registros.clear();
+
+        expect(await vm().concluir(), isFalse);
+
+        final (nivel, evento) = logger.registros.single;
+        expect(nivel, NivelLog.debug);
+        expect(evento.porQue, 'em_andamento');
+      },
+    );
+
     test('toque duplo conclui uma vez só', () async {
       await marcarTudo();
       repo.bloqueioConclusao = Completer<void>();
