@@ -330,6 +330,73 @@ const catalogoPadrao = Catalogo([
       Produto(id: 'acougue-tilapia', nome: 'Tilápia', categoriaId: 'acougue'),
       Produto(id: 'acougue-salmao', nome: 'Salmão', categoriaId: 'acougue'),
       Produto(id: 'acougue-camarao', nome: 'Camarão', categoriaId: 'acougue'),
+      Produto(
+        id: 'acougue-bombom-de-alcatra',
+        nome: 'Bombom de alcatra',
+        categoriaId: 'acougue',
+      ),
+      Produto(id: 'acougue-maminha', nome: 'Maminha', categoriaId: 'acougue'),
+      Produto(
+        id: 'acougue-miolo-da-alcatra',
+        nome: 'Miolo da alcatra',
+        categoriaId: 'acougue',
+      ),
+      Produto(
+        id: 'acougue-file-mignon',
+        nome: 'Filé mignon',
+        categoriaId: 'acougue',
+      ),
+      Produto(
+        id: 'acougue-coxao-mole',
+        nome: 'Coxão mole',
+        categoriaId: 'acougue',
+      ),
+      Produto(
+        id: 'acougue-coxao-duro',
+        nome: 'Coxão duro',
+        categoriaId: 'acougue',
+      ),
+      Produto(id: 'acougue-lagarto', nome: 'Lagarto', categoriaId: 'acougue'),
+      Produto(
+        id: 'acougue-miolo-da-paleta',
+        nome: 'Miolo da paleta',
+        categoriaId: 'acougue',
+      ),
+      Produto(id: 'acougue-ancho', nome: 'Ancho', categoriaId: 'acougue'),
+      Produto(
+        id: 'acougue-bife-de-chorizo',
+        nome: 'Bife de chorizo',
+        categoriaId: 'acougue',
+      ),
+      Produto(
+        id: 'acougue-peito-bovino',
+        nome: 'Peito bovino',
+        categoriaId: 'acougue',
+      ),
+      Produto(id: 'acougue-ossobuco', nome: 'Ossobuco', categoriaId: 'acougue'),
+      Produto(id: 'acougue-rabada', nome: 'Rabada', categoriaId: 'acougue'),
+      Produto(
+        id: 'acougue-carne-seca',
+        nome: 'Carne seca',
+        categoriaId: 'acougue',
+      ),
+      Produto(id: 'acougue-panceta', nome: 'Panceta', categoriaId: 'acougue'),
+      Produto(
+        id: 'acougue-picanha-suina',
+        nome: 'Picanha suína',
+        categoriaId: 'acougue',
+      ),
+      Produto(
+        id: 'acougue-copa-lombo',
+        nome: 'Copa lombo',
+        categoriaId: 'acougue',
+      ),
+      Produto(
+        id: 'acougue-coracao-de-frango',
+        nome: 'Coração de frango',
+        categoriaId: 'acougue',
+      ),
+      Produto(id: 'acougue-moela', nome: 'Moela', categoriaId: 'acougue'),
     ],
   ),
   Categoria(
