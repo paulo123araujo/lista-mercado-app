@@ -1,4 +1,4 @@
-.PHONY: setup e2e gen catalogo migracoes run-dev run-prod test analyze format apk-dev apk-prod
+.PHONY: setup e2e gen catalogo icone migracoes run-dev run-prod test analyze format apk-dev apk-prod
 
 setup:
 	git config core.hooksPath .githooks
@@ -12,6 +12,9 @@ migracoes:
 catalogo:
 	node tool/catalogo/gerar.mjs
 	dart format lib/features/lista/domain/catalogo_gerado.dart lib/features/lista/view/aparencia_catalogo_gerado.dart
+
+icone:
+	tool/icone/gerar.sh
 
 run-dev:
 	flutter run --flavor dev -t lib/main_dev.dart

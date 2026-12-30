@@ -25,5 +25,5 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
   - mensagem ao usuário quando salvar a lista falha.
 - [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
 - [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
-- [ ] **Publicação na Play Store**: assinatura própria, ícone, nome e política de privacidade.
+- [ ] **Publicação na Play Store**: assinatura própria, nome, ícone de 512 px da loja e política de privacidade.
 - [ ] **E2E no CI com emulador**, se rodar só no pre-push local deixar de ser suficiente.

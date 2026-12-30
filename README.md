@@ -75,6 +75,7 @@ Sempre rode com flavor. Um `flutter run` sem `--flavor` falha no Gradle.
 | `make e2e`      | Testes e2e no celular conectado (rodam também no pre-push). Mantém o app dev instalado; com vários aparelhos: `make e2e DISPOSITIVO=<serial>` |
 | `make analyze`  | Análise estática (`very_good_analysis`)                      |
 | `make format`   | Formata o código                                             |
+| `make icone`    | Gera o ícone do app (PNGs em `android/app/src/main/res/`) a partir de `tool/icone/*.svg`; precisa de `rsvg-convert` |
 | `make apk-dev` / `make apk-prod` | Gera o APK em `build/app/outputs/flutter-apk/` |
 
 ## Flavors
