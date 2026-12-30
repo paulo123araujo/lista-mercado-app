@@ -1,5 +1,6 @@
 import 'package:lista_mercado/features/lista/domain/catalogo.dart';
 import 'package:lista_mercado/features/lista/domain/lista.dart';
+import 'package:lista_mercado/features/lista/domain/quantidade.dart';
 import 'package:meta/meta.dart';
 
 /// Um produto do rascunho com sua quantidade.
@@ -12,7 +13,9 @@ typedef GrupoDoRascunho = ({Categoria categoria, List<ItemDoRascunho> itens});
 /// Produto com quantidade 0 sai do rascunho.
 @immutable
 class Rascunho {
-  new([Map<String, int> itens = const {}]) : itens = Map.unmodifiable(itens);
+  /// Lança [QuantidadeInvalida] se alguma quantidade for menor que 1.
+  new([Map<String, int> itens = const {}])
+    : itens = Map.unmodifiable(_validos(itens));
 
   /// Rascunho com os produtos e quantidades de [lista] (para editar).
   factory daLista(Lista lista) => Rascunho({
@@ -20,6 +23,11 @@ class Rascunho {
   });
 
   final Map<String, int> itens;
+
+  static Map<String, int> _validos(Map<String, int> itens) {
+    if (itens.values.any((q) => q < 1)) throw const QuantidadeInvalida();
+    return itens;
+  }
 
   int quantidadeDe(String produtoId) => itens[produtoId] ?? 0;
 

@@ -59,6 +59,17 @@ void main() {
     ]);
   });
 
+  test('quantidade menor que 1 é recusada', () {
+    expect(
+      () => Rascunho(const {'h-maca': 0}),
+      throwsA(isA<QuantidadeInvalida>()),
+    );
+    expect(
+      () => Rascunho(const {'h-maca': -2}),
+      throwsA(isA<QuantidadeInvalida>()),
+    );
+  });
+
   test('é imutável', () {
     final original = Rascunho(const {'h-maca': 1})..aumentar('h-maca');
 
