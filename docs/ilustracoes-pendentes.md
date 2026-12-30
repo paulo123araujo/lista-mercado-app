@@ -5,28 +5,10 @@ Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da
 categoria. Para criar um, siga `docs/ilustracoes.md` (lotes em
 `tool/catalogo/desenhos/`) e rode `make catalogo`.
 
-Total: 85
+Total: 67
 
 | Categoria | Produto | Arquivo |
 |---|---|---|
-| Hortifruti | Alho | `hortifruti-alho.svg` |
-| Hortifruti | Batata-doce | `hortifruti-batata-doce.svg` |
-| Hortifruti | Mandioca | `hortifruti-mandioca.svg` |
-| Hortifruti | Abóbora | `hortifruti-abobora.svg` |
-| Hortifruti | Abobrinha | `hortifruti-abobrinha.svg` |
-| Hortifruti | Berinjela | `hortifruti-berinjela.svg` |
-| Hortifruti | Pimentão | `hortifruti-pimentao.svg` |
-| Hortifruti | Pepino | `hortifruti-pepino.svg` |
-| Hortifruti | Beterraba | `hortifruti-beterraba.svg` |
-| Hortifruti | Chuchu | `hortifruti-chuchu.svg` |
-| Hortifruti | Brócolis | `hortifruti-brocolis.svg` |
-| Hortifruti | Couve-flor | `hortifruti-couve-flor.svg` |
-| Hortifruti | Repolho | `hortifruti-repolho.svg` |
-| Hortifruti | Quiabo | `hortifruti-quiabo.svg` |
-| Hortifruti | Vagem | `hortifruti-vagem.svg` |
-| Hortifruti | Milho verde | `hortifruti-milho-verde.svg` |
-| Hortifruti | Gengibre | `hortifruti-gengibre.svg` |
-| Hortifruti | Cogumelo | `hortifruti-cogumelo.svg` |
 | Hortifruti | Couve | `hortifruti-couve.svg` |
 | Hortifruti | Rúcula | `hortifruti-rucula.svg` |
 | Hortifruti | Agrião | `hortifruti-agriao.svg` |
