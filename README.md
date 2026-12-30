@@ -41,10 +41,11 @@ Configurado e testado no Manjaro Linux.
    No celular, ative *Opções do desenvolvedor → Depuração USB*. Ao plugar, aceite a chave RSA.
    `adb devices` deve listar o aparelho como `device`. Se aparecer `unauthorized`, desbloqueie a tela e aceite o aviso no celular.
 
-4. Ative o hook de pre-push (roda os testes e2e no celular a cada `git push`):
+4. Ative o hook de pre-push (roda os testes e2e no celular a cada `git push` que envia commits novos):
    ```sh
    make setup
    ```
+   Com mais de um aparelho conectado, escolha um: `ANDROID_SERIAL=<serial> git push`.
 
 5. Confira tudo com `flutter doctor`. A linha *Android toolchain* deve aparecer com ✓.
 
@@ -71,7 +72,7 @@ Sempre rode com flavor. Um `flutter run` sem `--flavor` falha no Gradle.
 | `make run-prod` | Roda o flavor prod                                           |
 | `make setup`    | Ativa o hook de pre-push (uma vez, após clonar)              |
 | `make test`     | Testes unitários e de widget                                 |
-| `make e2e`      | Testes e2e no celular conectado (rodam também no pre-push)   |
+| `make e2e`      | Testes e2e no celular conectado (rodam também no pre-push). Mantém o app dev instalado; com vários aparelhos: `make e2e DISPOSITIVO=<serial>` |
 | `make analyze`  | Análise estática (`very_good_analysis`)                      |
 | `make format`   | Formata o código                                             |
 | `make apk-dev` / `make apk-prod` | Gera o APK em `build/app/outputs/flutter-apk/` |
@@ -91,4 +92,4 @@ MVVM com regras de negócio nas entidades. Camadas, padrão de log (5Ws), checag
 
 ## CI
 
-O GitHub Actions (`.github/workflows/ci.yml`) roda geração de código, formatação, análise, testes e build do APK dev a cada push ou PR. O APK fica disponível como artefato da execução.
+O GitHub Actions (`.github/workflows/ci.yml`) roda geração de código, formatação, análise, testes e build do APK dev a cada PR e a cada push na `main`. O APK fica disponível como artefato da execução.
