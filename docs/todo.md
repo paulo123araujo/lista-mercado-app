@@ -13,7 +13,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ### Testes e hook
 - [ ] **O e2e desinstala o app dev do celular** ao terminar (comportamento do `flutter test`), o que apaga os dados do flavor dev a cada push. Investigar como manter o app instalado.
 - [ ] **O hook de pre-push roda o e2e em todo push**, inclusive na exclusão de branch ou quando não há nada novo, porque ignora o stdin do hook.
-- [ ] **A mensagem do hook engana quando o `adb` não está instalado**: diz "nenhum celular conectado".
 - [ ] **Vários aparelhos conectados**: `make e2e` não escolhe um aparelho (`-d`), e o `flutter test` pode recusar a execução.
 
 ### CI e build

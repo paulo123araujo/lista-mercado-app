@@ -6,6 +6,12 @@ set -euo pipefail
 adb_bin="${ANDROID_HOME:-$HOME/Android/Sdk}/platform-tools/adb"
 command -v adb >/dev/null 2>&1 && adb_bin="$(command -v adb)"
 
+if [ ! -x "$adb_bin" ]; then
+  echo "pre-push: adb não encontrado — instale o Android platform-tools ou ponha o adb no PATH." >&2
+  echo "Os testes e2e precisam dele para achar o celular; emergência: 'git push --no-verify'." >&2
+  exit 1
+fi
+
 if ! "$adb_bin" devices 2>/dev/null | awk 'NR>1 && $2=="device"' | grep -q .; then
   echo "pre-push: nenhum celular conectado — os testes e2e precisam de um aparelho." >&2
   echo "Conecte o celular (confira com 'adb devices') ou use 'git push --no-verify'." >&2
