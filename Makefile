@@ -1,4 +1,4 @@
-.PHONY: setup e2e gen catalogo icone migracoes run-dev run-prod test analyze format apk-dev apk-prod
+.PHONY: setup e2e gen catalogo previa icone migracoes run-dev run-prod test analyze format apk-dev apk-prod
 
 setup:
 	git config core.hooksPath .githooks
@@ -12,6 +12,10 @@ migracoes:
 catalogo:
 	node tool/catalogo/gerar.mjs
 	dart format lib/features/lista/domain/catalogo_gerado.dart lib/features/lista/view/aparencia_catalogo_gerado.dart
+
+# Prévia de um lote de desenhos: make previa LOTE=<lote> → build/previa/<lote>.png
+previa:
+	node tool/catalogo/previa.mjs $(LOTE)
 
 icone:
 	tool/icone/gerar.sh

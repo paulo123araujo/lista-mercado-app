@@ -2,8 +2,8 @@
 # Ilustrações pendentes
 
 Produtos do catálogo sem desenho próprio: por enquanto mostram o desenho da
-categoria. Para criar um, desenhe em `tool/catalogo/prototipo.mjs` (troque
-`['Nome']` por `['Nome', desenho]`) e rode `make catalogo`.
+categoria. Para criar um, siga `docs/ilustracoes.md` (lotes em
+`tool/catalogo/desenhos/`) e rode `make catalogo`.
 
 Total: 99
 
