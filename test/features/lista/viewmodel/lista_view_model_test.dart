@@ -110,6 +110,20 @@ void main() {
       expect(evento.oQue, 'conclusao_recusada');
     });
 
+    test('desmarcar e concluir antes do banco responder é recusado', () async {
+      await marcarTudo();
+      repo.bloqueioAtualizacao = Completer<void>();
+      final itemMarcado = repo.listas.single.itens.first;
+
+      final desmarcacao = vm().alternarComprado(itemMarcado);
+      final concluiu = await vm().concluir();
+      repo.bloqueioAtualizacao!.complete();
+      await desmarcacao;
+
+      expect(concluiu, isFalse);
+      expect(repo.listas.single.concluida, isFalse);
+    });
+
     test('falha do repositório retorna false e loga erro', () async {
       await marcarTudo();
       repo.falha = StateError('banco indisponível');

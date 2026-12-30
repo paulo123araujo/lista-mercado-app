@@ -5,16 +5,21 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 ## Dívidas técnicas
 
 ### Código
+- [ ] **Detalhes, no mercado e concluída — ajustes pequenos da revisão:**
+  - `ListaViewModel.concluir` libera a trava mesmo após sucesso (uma 2ª chamada antes do banco reemitir gravaria de novo, sem efeito visível);
+  - `Lista.hashCode` não inclui `concluida` (correto, mas diferente do `==`);
+  - voltar o app para uma versão anterior (downgrade) não é tratado: deixar explícito no `onUpgrade` (recriar ou falhar);
+  - "Lista concluída!" some em 1,9 s, o que pode cortar o leitor de tela (alongar com `accessibleNavigation`);
+  - `NoMercadoPage` mostra corpo vazio em carregando/erro/lista apagada (mostrar como `DetalhesPage`).
 - [ ] **Montagem pelo catálogo — ajustes pequenos da revisão:**
   - `ProdutosPage` limpa a busca de produto num `microtask`: no primeiro quadro, a grade ainda usa a busca da categoria anterior (limpar antes do `push`);
   - o construtor público de `Rascunho` aceita quantidade 0 ou negativa (hoje só `aumentar`/`diminuir`/`daLista` criam rascunhos);
-  - `ListaPage` mostraria "null · qtd" para produto fora do catálogo (o repositório já filtra);
   - `categoriasVisiveisProvider`/`produtosVisiveisProvider` recalculam a cada toque de quantidade (usar `select` na busca);
   - o teste "12 categorias e ids únicos" está no arquivo de testes da view, mas testa o domínio.
 - [ ] **Ids dos produtos vêm do nome** (`tool/catalogo/gerar.mjs`): renomear um produto no `prototipo.mjs` muda o id, e itens já gravados com o id antigo deixam de aparecer nas listas. Antes de renomear, fixar os ids (ex.: tabela de ids no gerador).
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
-  - `ListaPage` pode agendar mais de um `maybePop` quando a lista não existe (inofensivo hoje; usar um `ref.listen` que volte uma vez só);
+  - `DetalhesPage` pode agendar mais de um `maybePop` quando a lista não existe (inofensivo hoje; usar um `ref.listen` que volte uma vez só);
   - o teste de nome longo do `CartaoLista` não confere que o total fica dentro do cartão;
   - o SQLite não liga `PRAGMA foreign_keys` (resolver junto com "apagar lista");
   - no cabeçalho de "Dê um nome para a lista", o "voltar" fica ao lado do título grande (no design, fica numa linha acima);
@@ -29,7 +34,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
   - o teste do `TituloSecao` confere dois `Expanded` em vez da marcação de cabeçalho.
 - [ ] **Corrida rara no swipe-to-delete** (`lib/features/lista/viewmodel/lista_view_model.dart`, `remover`). Se o drift emitir uma lista antiga logo após o swipe (ex.: marcar e arrastar em poucos ms), o item volta com a mesma chave e o debug acusa "dismissed Dismissible still in tree". Em release, a linha aparece por um instante com altura zero.
 - [ ] **Quebra de linha em valor de log** (`lib/core/log/log_5ws.dart`, `_valor`). `\n`/`\r` são postos entre aspas, mas não escapados, e a linha se divide em duas. Hoje todos os valores são constantes do código.
-- [ ] **`ItemMarcavel` usa o título como chave do `Dismissible`** quando `key` é nula (`lib/ui/components/item_marcavel.dart`). Dois itens com o mesmo título e sem chave dariam erro de chave duplicada. Exigir `key` quando houver `aoRemover`.
 - [ ] **Alternar "comprado" não é atômico no banco.** Grava o valor calculado a partir do item exibido, e dois toques muito rápidos gravam o mesmo valor. Antes era `comprado.not()` em SQL.
 - [ ] **Tela sem retorno ao usuário em caso de falha.** O ViewModel registra o erro no log e desfaz a remoção, mas a View não mostra nenhuma mensagem. O estado de erro do carregamento usa um texto genérico.
 

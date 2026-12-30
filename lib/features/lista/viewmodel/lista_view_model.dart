@@ -20,6 +20,10 @@ class ListaViewModel extends StreamNotifier<Lista?> {
   late Logger5Ws _logger;
   var _concluindo = false;
 
+  /// Marcações ainda sendo gravadas: enquanto houver alguma, o estado
+  /// pode estar atrasado e concluir é recusado.
+  var _alternacoesPendentes = 0;
+
   @override
   Stream<Lista?> build() {
     _logger = ref.read(logger5WsProvider);
@@ -27,6 +31,7 @@ class ListaViewModel extends StreamNotifier<Lista?> {
   }
 
   Future<void> alternarComprado(Item item) async {
+    _alternacoesPendentes++;
     try {
       await ref
           .read(listaRepositoryProvider)
@@ -34,6 +39,8 @@ class ListaViewModel extends StreamNotifier<Lista?> {
     } on Object catch (erro, stack) {
       _logErro('falha_ao_alternar_item', 'alternarComprado', erro, stack);
       return;
+    } finally {
+      _alternacoesPendentes--;
     }
     _log(NivelLog.info, 'item_alternado', 'alternarComprado', 'acao_usuario');
   }
@@ -42,20 +49,21 @@ class ListaViewModel extends StreamNotifier<Lista?> {
   /// ser concluída (algum item desmarcado, já concluída), se o repositório
   /// falha ou se outra conclusão está em andamento (toque duplo).
   Future<bool> concluir() async {
-    final lista = state.value;
-    if (_concluindo || lista == null || !lista.podeConcluir) {
-      _log(
-        NivelLog.debug,
-        'conclusao_recusada',
-        'concluir',
-        _concluindo ? 'em_andamento' : 'nao_pode',
-      );
+    if (_concluindo || _alternacoesPendentes > 0) {
+      _log(NivelLog.debug, 'conclusao_recusada', 'concluir', 'em_andamento');
       return false;
     }
     _concluindo = true;
+    final repositorio = ref.read(listaRepositoryProvider);
     try {
-      final concluida = lista.concluir();
-      await ref.read(listaRepositoryProvider).concluir(concluida.id);
+      // decide com a lista como está no banco agora, não com a última
+      // emissão (que pode estar atrasada)
+      final lista = await repositorio.observarLista(listaId).first;
+      if (lista == null || !lista.podeConcluir || _alternacoesPendentes > 0) {
+        _log(NivelLog.debug, 'conclusao_recusada', 'concluir', 'nao_pode');
+        return false;
+      }
+      await repositorio.concluir(lista.concluir().id);
     } on Object catch (erro, stack) {
       _logErro('falha_ao_concluir_lista', 'concluir', erro, stack);
       return false;
