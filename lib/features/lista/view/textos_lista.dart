@@ -17,3 +17,20 @@ String textoSituacao(SituacaoLista situacao) => switch (situacao) {
   SemData() => 'Sem data',
   Concluida() => 'Concluída',
 };
+
+/// Subtítulo dos detalhes: `Previsão: <data> · n itens`, `Sem data · n itens`
+/// ou `Concluída · n itens`.
+String textoSubtitulo(Lista lista) {
+  final data = lista.dataPrevista;
+  final primeiro = lista.concluida
+      ? 'Concluída'
+      : data == null
+      ? 'Sem data'
+      : 'Previsão: ${dataCurta(data)}';
+  return '$primeiro · ${textoTotal(lista.totalItens)}';
+}
+
+/// Andamento no mercado: `m de n produtos no carrinho` ou `Tudo no carrinho`.
+String textoProgresso(Lista lista) => lista.tudoNoCarrinho
+    ? 'Tudo no carrinho'
+    : '${lista.marcados} de ${lista.itens.length} produtos no carrinho';

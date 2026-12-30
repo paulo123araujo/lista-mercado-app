@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_mercado/features/lista/view/aparencia_catalogo_gerado.dart';
 import 'package:lista_mercado/features/lista/view/categorias_page.dart';
-import 'package:lista_mercado/features/lista/view/lista_page.dart';
+import 'package:lista_mercado/features/lista/view/detalhes_page.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
@@ -77,18 +77,29 @@ class InicioPage extends ConsumerWidget {
                       titulo: lista.nome.valor,
                       total: textoTotal(lista.totalItens),
                       situacao: textoSituacao(lista.situacao),
-                      miniaturas: [
-                        for (final categoriaId
-                            in lista.categoriasDosItens(catalogo).take(3))
-                          MiniaturaCategoria(
-                            fundo: corDaCategoria(categoriaId),
-                            ilustracao: ilustracaoDaCategoria(categoriaId),
-                          ),
-                      ],
+                      esmaecido: lista.concluida,
+                      miniaturas: lista.concluida
+                          ? const [
+                              Icon(
+                                IconesApp.concluir,
+                                size: IconesApp.tamanho,
+                                color: CoresApp.sucesso,
+                              ),
+                            ]
+                          : [
+                              for (final categoriaId
+                                  in lista.categoriasDosItens(catalogo).take(3))
+                                MiniaturaCategoria(
+                                  fundo: corDaCategoria(categoriaId),
+                                  ilustracao: ilustracaoDaCategoria(
+                                    categoriaId,
+                                  ),
+                                ),
+                            ],
                       aoTocar: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           settings: const RouteSettings(name: Rotas.lista),
-                          builder: (_) => ListaPage(listaId: lista.id),
+                          builder: (_) => DetalhesPage(listaId: lista.id),
                         ),
                       ),
                     );

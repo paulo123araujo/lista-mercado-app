@@ -191,4 +191,26 @@ void main() {
       expect(_lista(), isNot(_lista(concluida: true)));
     });
   });
+
+  test('grupos: itens por categoria, na ordem do catálogo', () {
+    final agua = _item(1, produtoId: 'b-agua');
+    final banana = _item(2, produtoId: 'h-banana', comprado: true);
+    final maca = _item(3, produtoId: 'h-maca');
+    final lista = _lista(
+      itens: [
+        agua,
+        banana,
+        maca,
+        _item(4, produtoId: 'sumiu'),
+      ],
+    );
+
+    final grupos = lista.grupos(_catalogo);
+
+    expect(grupos.map((g) => g.categoria.id), ['h', 'b']);
+    expect(grupos.first.itens.map((i) => (i.produto.id, i.item)), [
+      ('h-maca', maca),
+      ('h-banana', banana),
+    ]);
+  });
 }

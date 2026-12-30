@@ -1,0 +1,13 @@
+<!-- Copiado do quadro "Lista concluída" do protótipo de design. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<path d="M22 26c-4-9-10-10-13-8 0 6 6 10 13 10z" fill="#4c9a3f"></path>
+<path d="M20 28L16 9l7-3 5 22z" fill="#e2a24a"></path>
+<path d="M18 15l6-3M19 21l6-3" stroke="#b87324" stroke-width="2"></path>
+<path d="M44 21a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" fill="#d63a26"></path>
+<path d="M35 13c1-4 3-5 6-5" fill="none" stroke="#4c7a2c" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M42 12h8v6l3 5v8H40v-8l2-5z" fill="#ffffff"></path>
+<path d="M41 8h10v5H41z" fill="#2f6fb5"></path>
+<path d="M10 26h44l-4 38H14z" fill="#c92a17"></path>
+<path d="M40 26h14l-4 38h-9z" fill="#a51f0f"></path>
+<path d="M23 34c0 12 18 12 18 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"></path>
+</svg>

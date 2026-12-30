@@ -13,7 +13,6 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
   - o teste "12 categorias e ids únicos" está no arquivo de testes da view, mas testa o domínio.
 - [ ] **Ids dos produtos vêm do nome** (`tool/catalogo/gerar.mjs`): renomear um produto no `prototipo.mjs` muda o id, e itens já gravados com o id antigo deixam de aparecer nas listas. Antes de renomear, fixar os ids (ex.: tabela de ids no gerador).
 - [ ] **Rascunho da montagem só em memória:** fechar o app descarta a "Nova lista" em andamento.
-- [ ] **`CampoComAcao` sem uso** desde que o item passou a vir do catálogo: remover se nenhuma tela voltar a usá-lo.
 - [ ] **Tela inicial — ajustes pequenos da revisão:**
   - `ListaPage` pode agendar mais de um `maybePop` quando a lista não existe (inofensivo hoje; usar um `ref.listen` que volte uma vez só);
   - o teste de nome longo do `CartaoLista` não confere que o total fica dentro do cartão;
@@ -52,13 +51,11 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 
 ## Melhorias futuras
 
-- [ ] **Próximos projetos até o protótipo completo:** detalhes da lista (agrupada por categoria, "Editar" e "Ir às compras"), no mercado/concluída (progresso, "Concluir lista", cartão cinza com ✓) e comprar novamente.
+- [ ] **Último projeto até o protótipo completo: comprar novamente** — a partir de uma lista concluída, confirmar nome e data e criar outra com os mesmos itens (botão "Comprar novamente" nos detalhes da lista concluída).
 - [ ] **Próximas etapas da tela inicial** (design em `docs/superpowers/specs/2026-12-29-tela-inicial-listas-design.md`):
-  - estado "Concluída" (cartão cinza com ✓), junto com a tela "No mercado";
   - carregar mais ao rolar, se o número de listas crescer;
   - apagar lista; limpar a data depois de escolhida;
   - mensagem ao usuário quando salvar a lista falha.
-- [ ] **Linha do carrinho** (tela "No mercado"): criar junto com essa tela.
 - [ ] **Sincronização e lista compartilhada** (ex.: com a família): nova implementação de `ListaRepository` trocada em `listaRepositoryProvider`. Pela LGPD, exige consentimento explícito, exportação e exclusão dos dados do usuário (ver `docs/arquitetura.md`).
 - [ ] **Identificador anônimo de instalação no campo `quem` do log**, quando vierem sync e contas.
 - [ ] **Publicação na Play Store**: assinatura própria, ícone, nome e política de privacidade.

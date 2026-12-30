@@ -3,6 +3,12 @@ import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:meta/meta.dart';
 
+/// Um item da lista com o produto do catálogo.
+typedef ItemDoGrupo = ({Produto produto, Item item});
+
+/// Itens da lista de uma categoria.
+typedef GrupoDaLista = ({Categoria categoria, List<ItemDoGrupo> itens});
+
 /// Uma lista de compras com seus itens. Decide o próprio resumo
 /// ([totalItens], [situacao]).
 @immutable
@@ -63,6 +69,24 @@ class Lista {
     final data = dataPrevista;
     if (data != null) return ComData(data);
     return const SemData();
+  }
+
+  /// Itens agrupados por categoria, categorias e produtos na ordem do
+  /// catálogo. Itens fora do catálogo ficam de fora.
+  List<GrupoDaLista> grupos(Catalogo catalogo) {
+    final porProduto = {for (final item in itens) item.produtoId: item};
+    return [
+      for (final categoria in catalogo.categorias)
+        if (categoria.produtos.any((p) => porProduto.containsKey(p.id)))
+          (
+            categoria: categoria,
+            itens: [
+              for (final produto in categoria.produtos)
+                if (porProduto[produto.id] case final item?)
+                  (produto: produto, item: item),
+            ],
+          ),
+    ];
   }
 
   /// Categorias dos itens, sem repetir, na ordem do catálogo.
