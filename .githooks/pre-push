@@ -3,6 +3,21 @@
 # Emergência: git push --no-verify
 set -euo pipefail
 
+# O git manda uma linha por ref: <ref local> <sha local> <ref remota> <sha remoto>.
+# Só há o que testar se alguma ref envia commits (não é exclusão nem
+# a mesma versão que o remoto já tem).
+tem_novidade=false
+while read -r _ref_local sha_local _ref_remota sha_remoto; do
+  # sha local só de zeros: a ref está sendo apagada
+  if [[ ! $sha_local =~ ^0+$ ]] && [ "$sha_local" != "$sha_remoto" ]; then
+    tem_novidade=true
+  fi
+done
+if [ "$tem_novidade" = false ]; then
+  echo "pre-push: nada novo para enviar — e2e dispensado."
+  exit 0
+fi
+
 adb_bin="${ANDROID_HOME:-$HOME/Android/Sdk}/platform-tools/adb"
 command -v adb >/dev/null 2>&1 && adb_bin="$(command -v adb)"
 
