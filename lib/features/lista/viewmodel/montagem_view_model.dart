@@ -178,9 +178,10 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
     state = EstadoMontagem(rascunho: Rascunho());
   }
 
-  /// Cria a lista (nova ou recompra) ou salva a edição. Retorna `false` quando [nome]
-  /// não forma um [NomeLista] válido, quando o repositório falha ou
-  /// quando outro salvamento ainda está em andamento (toque duplo).
+  /// Cria a lista (nova ou recompra) ou salva a edição. Retorna `false`
+  /// quando [nome] não forma um [NomeLista] válido, quando o repositório
+  /// falha ou quando outro salvamento ainda está em andamento (toque
+  /// duplo).
   Future<bool> salvar(String nome, DateTime? data) async {
     if (_salvando) {
       _log(NivelLog.debug, 'salvamento_ignorado', 'em_andamento');
