@@ -7,7 +7,9 @@ import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/ui/components/cartao_lista.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _lista = 'Lista E2E';
+// nome único por execução: o app fica instalado (make e2e usa
+// --no-uninstall) e guarda as listas das execuções anteriores
+final _lista = 'Lista E2E ${DateTime.now().millisecondsSinceEpoch}';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

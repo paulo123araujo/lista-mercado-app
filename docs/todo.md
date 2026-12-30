@@ -11,7 +11,7 @@ Ao deixar algo para depois, anote aqui. Ao resolver, remova o item (o histórico
 - [ ] **Tela sem retorno ao usuário em caso de falha.** O ViewModel registra o erro no log e desfaz a remoção, mas a View não mostra nenhuma mensagem. O estado de erro do carregamento usa um texto genérico.
 
 ### Testes e hook
-- [ ] **O e2e desinstala o app dev do celular** ao terminar (comportamento do `flutter test`), o que apaga os dados do flavor dev a cada push. Investigar como manter o app instalado.
+- [ ] **O e2e deixa listas de teste no app dev**: `make e2e` mantém o app instalado (`--no-uninstall`) e cada execução cria duas listas "Lista E2E <instante>". Apagar ao final quando existir "apagar lista".
 
 ### CI e build
 - [ ] **O CI roda duas vezes em cada PR** (`push` e `pull_request` em `.github/workflows/ci.yml`). Limitar o `push` à `main`.

@@ -23,8 +23,9 @@ test:
 	flutter test
 
 # Com mais de um aparelho conectado: make e2e DISPOSITIVO=<serial>
+# --no-uninstall: o app dev continua instalado, com seus dados
 e2e:
-	flutter test integration_test --flavor dev $(if $(DISPOSITIVO),-d $(DISPOSITIVO))
+	flutter test integration_test --flavor dev --no-uninstall $(if $(DISPOSITIVO),-d $(DISPOSITIVO))
 
 analyze:
 	flutter analyze
