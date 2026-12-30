@@ -12,6 +12,7 @@ class Lista {
     required this.nome,
     DateTime? dataPrevista,
     List<Item> itens = const [],
+    this.concluida = false,
   }) : dataPrevista = dataPrevista == null
            ? null
            : DateTime(dataPrevista.year, dataPrevista.month, dataPrevista.day),
@@ -24,13 +25,40 @@ class Lista {
   final DateTime? dataPrevista;
   final List<Item> itens;
 
+  /// Compra encerrada: só se vê o detalhe.
+  final bool concluida;
+
   /// Soma das quantidades.
   int get totalItens => itens.fold(0, (soma, i) => soma + i.quantidade.valor);
 
-  /// Algum item comprado vence a data; sem nenhum dos dois, "sem data".
-  /// "No carrinho" conta produtos, não quantidades.
+  /// Produtos comprados (não quantidades).
+  int get marcados => itens.where((i) => i.comprado).length;
+
+  /// Fração de produtos comprados; 0 numa lista sem itens.
+  double get progresso => itens.isEmpty ? 0 : marcados / itens.length;
+
+  /// Tem itens e todos estão comprados.
+  bool get tudoNoCarrinho => itens.isNotEmpty && marcados == itens.length;
+
+  /// Só se conclui com tudo no carrinho, e uma vez.
+  bool get podeConcluir => !concluida && tudoNoCarrinho;
+
+  /// Cópia concluída. Lança [ListaNaoPodeSerConcluida] se não [podeConcluir].
+  Lista concluir() {
+    if (!podeConcluir) throw const ListaNaoPodeSerConcluida();
+    return Lista(
+      id: id,
+      nome: nome,
+      dataPrevista: dataPrevista,
+      itens: itens,
+      concluida: true,
+    );
+  }
+
+  /// Concluída vence tudo; depois, algum item comprado vence a data; sem
+  /// nenhum dos dois, "sem data". "No carrinho" conta produtos.
   SituacaoLista get situacao {
-    final marcados = itens.where((i) => i.comprado).length;
+    if (concluida) return const Concluida();
     if (marcados > 0) return NoCarrinho(marcados, itens.length);
     final data = dataPrevista;
     if (data != null) return ComData(data);
@@ -54,6 +82,7 @@ class Lista {
       other.id == id &&
       other.nome == nome &&
       other.dataPrevista == dataPrevista &&
+      other.concluida == concluida &&
       _mesmosItens(other.itens, itens);
 
   @override
@@ -68,6 +97,21 @@ class Lista {
     return true;
   }
 }
+
+class ListaNaoPodeSerConcluida implements Exception {
+  const new();
+
+  @override
+  String toString() =>
+      'ListaNaoPodeSerConcluida: só se conclui com todos os itens comprados';
+}
+
+/// Ordem da tela inicial: abertas primeiro, depois concluídas; dentro de
+/// cada grupo, a ordem recebida (a mais recente primeiro).
+List<Lista> ordenarParaInicio(List<Lista> listas) => [
+  ...listas.where((l) => !l.concluida),
+  ...listas.where((l) => l.concluida),
+];
 
 /// Resumo do andamento de uma [Lista], para a tela inicial.
 @immutable
@@ -101,6 +145,17 @@ final class ComData extends SituacaoLista {
 
   @override
   int get hashCode => data.hashCode;
+}
+
+/// Compra encerrada.
+final class Concluida extends SituacaoLista {
+  const new();
+
+  @override
+  bool operator ==(Object other) => other is Concluida;
+
+  @override
+  int get hashCode => 1;
 }
 
 /// Nada comprado e sem data prevista.

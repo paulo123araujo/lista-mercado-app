@@ -16,6 +16,7 @@ void main() {
       'qua., 30 de dezembro',
     );
     expect(textoSituacao(const SemData()), 'Sem data');
+    expect(textoSituacao(const Concluida()), 'Concluída');
   });
 
   test('rótulo do total na lista, no singular e no plural', () {

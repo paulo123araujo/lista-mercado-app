@@ -15,4 +15,5 @@ String textoSituacao(SituacaoLista situacao) => switch (situacao) {
     '$marcados de $total no carrinho',
   ComData(:final data) => dataCurta(data),
   SemData() => 'Sem data',
+  Concluida() => 'Concluída',
 };

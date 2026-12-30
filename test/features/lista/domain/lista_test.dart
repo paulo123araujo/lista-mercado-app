@@ -38,8 +38,23 @@ const _catalogo = Catalogo([
   ),
 ]);
 
-Lista _lista({DateTime? data, List<Item> itens = const []}) =>
-    Lista(id: 1, nome: NomeLista('Feira'), dataPrevista: data, itens: itens);
+Lista _lista({
+  DateTime? data,
+  List<Item> itens = const [],
+  bool concluida = false,
+  int id = 1,
+}) => Lista(
+  id: id,
+  nome: NomeLista('Feira'),
+  dataPrevista: data,
+  itens: itens,
+  concluida: concluida,
+);
+
+List<Item> _todosComprados() => [
+  _item(1, comprado: true),
+  _item(2, comprado: true),
+];
 
 void main() {
   test('totalItens soma as quantidades', () {
@@ -101,5 +116,79 @@ void main() {
   test('igualdade por valor, incluindo os itens', () {
     expect(_lista(itens: [_item(1)]), _lista(itens: [_item(1)]));
     expect(_lista(itens: [_item(1)]), isNot(_lista(itens: [_item(2)])));
+  });
+
+  group('conclusão', () {
+    test('marcados e progresso', () {
+      final lista = _lista(
+        itens: [_item(1, comprado: true), _item(2), _item(3), _item(4)],
+      );
+
+      expect(lista.marcados, 1);
+      expect(lista.progresso, 0.25);
+    });
+
+    test('lista sem itens: progresso 0 e não pode concluir', () {
+      final lista = _lista();
+
+      expect(lista.marcados, 0);
+      expect(lista.progresso, 0.0);
+      expect(lista.tudoNoCarrinho, isFalse);
+      expect(lista.podeConcluir, isFalse);
+    });
+
+    test('tudoNoCarrinho só com todos comprados', () {
+      expect(
+        _lista(itens: [_item(1, comprado: true), _item(2)]).tudoNoCarrinho,
+        isFalse,
+      );
+      expect(_lista(itens: _todosComprados()).tudoNoCarrinho, isTrue);
+    });
+
+    test('já concluída não pode concluir de novo', () {
+      expect(
+        _lista(itens: _todosComprados(), concluida: true).podeConcluir,
+        isFalse,
+      );
+    });
+
+    test('concluir com item desmarcado é recusado', () {
+      final lista = _lista(itens: [_item(1, comprado: true), _item(2)]);
+
+      expect(lista.concluir, throwsA(isA<ListaNaoPodeSerConcluida>()));
+    });
+
+    test('concluir com tudo marcado devolve cópia concluída', () {
+      final original = _lista(itens: _todosComprados());
+
+      final concluida = original.concluir();
+
+      expect(concluida.concluida, isTrue);
+      expect(concluida.itens, original.itens);
+      expect(original.concluida, isFalse);
+    });
+
+    test('situação de lista concluída vence data e carrinho', () {
+      final lista = _lista(
+        data: DateTime(2026, 12, 30),
+        itens: _todosComprados(),
+        concluida: true,
+      );
+
+      expect(lista.situacao, const Concluida());
+    });
+
+    test('ordenarParaInicio: abertas primeiro, mantendo a ordem', () {
+      final c1 = _lista(id: 10, concluida: true);
+      final a1 = _lista(id: 2);
+      final c2 = _lista(id: 3, concluida: true);
+      final a2 = _lista(id: 4);
+
+      expect(ordenarParaInicio([c1, a1, c2, a2]), [a1, a2, c1, c2]);
+    });
+
+    test('igualdade considera concluída', () {
+      expect(_lista(), isNot(_lista(concluida: true)));
+    });
   });
 }
