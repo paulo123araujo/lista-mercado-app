@@ -49,8 +49,10 @@ class CampoData extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 56),
                 child: Padding(
+                  // 20 alinha com o texto do CampoRotulado: a borda do
+                  // TextField soma 4 aos 16 de margem interna
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
+                    horizontal: 20,
                     vertical: 14,
                   ),
                   child: Align(

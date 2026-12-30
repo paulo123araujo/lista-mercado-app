@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/ui/components/campo_data.dart';
+import 'package:lista_mercado/ui/components/campo_rotulado.dart';
 import 'package:lista_mercado/ui/tema/tema_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,5 +49,28 @@ void main() {
       isSemantics(isButton: true, hasTapAction: true),
     );
     handle.dispose();
+  });
+
+  testWidgets('texto alinha com o do CampoRotulado (mesma tela)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _montar(
+        Column(
+          children: [
+            CampoRotulado(
+              rotulo: 'Nome',
+              dica: 'Dica do nome',
+              aoMudar: (_) {},
+            ),
+            _campo(),
+          ],
+        ),
+      ),
+    );
+
+    final noCampoDeTexto = tester.getTopLeft(find.text('Dica do nome')).dx;
+    final noCampoDeData = tester.getTopLeft(find.text('Sem data')).dx;
+    expect(noCampoDeData, moreOrLessEquals(noCampoDeTexto, epsilon: 0.5));
   });
 }
