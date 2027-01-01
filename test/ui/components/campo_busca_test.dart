@@ -21,6 +21,16 @@ void main() {
     expect(recebido, 'arroz');
   });
 
+  testWidgets('nasce com o texto inicial', (tester) async {
+    await tester.pumpWidget(
+      _montar(
+        CampoBusca(dica: 'Buscar produto', aoMudar: (_) {}, inicial: 'leite'),
+      ),
+    );
+
+    expect(find.text('leite'), findsOneWidget);
+  });
+
   testWidgets('mostra a dica e o ícone de busca', (tester) async {
     await tester.pumpWidget(
       _montar(CampoBusca(dica: 'Buscar produto', aoMudar: (_) {})),

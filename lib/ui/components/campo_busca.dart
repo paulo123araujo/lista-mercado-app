@@ -4,12 +4,18 @@ import 'package:lista_mercado/ui/tema/textos_app.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Campo de busca claro, com ícone de lupa; a [dica] também é o rótulo
-/// acessível.
+/// acessível. Nasce com o texto [inicial].
 class CampoBusca extends StatelessWidget {
-  const new({required this.dica, required this.aoMudar, super.key});
+  const new({
+    required this.dica,
+    required this.aoMudar,
+    this.inicial = '',
+    super.key,
+  });
 
   final String dica;
   final ValueChanged<String> aoMudar;
+  final String inicial;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +26,8 @@ class CampoBusca extends StatelessWidget {
 
     return Semantics(
       label: dica,
-      child: TextField(
+      child: TextFormField(
+        initialValue: inicial,
         onChanged: aoMudar,
         textInputAction: TextInputAction.search,
         style: TextosApp.corpo.copyWith(color: CoresApp.texto),

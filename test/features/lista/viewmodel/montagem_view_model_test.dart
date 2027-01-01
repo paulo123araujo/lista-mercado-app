@@ -52,7 +52,7 @@ void main() {
   });
 
   test('categorias visíveis seguem a busca de categoria', () {
-    vm().buscarCategoria('pad');
+    vm().buscarCategoria('padaria');
 
     expect(container.read(categoriasVisiveisProvider).map((c) => c.id), [
       'padaria',
@@ -66,6 +66,15 @@ void main() {
       container.read(produtosVisiveisProvider('hortifruti')).map((p) => p.id),
       [_maca],
     );
+  });
+
+  test('abrir categoria leva a busca de categoria para a de produto', () {
+    vm()
+      ..buscarProduto('pao')
+      ..buscarCategoria('maçã')
+      ..abrirCategoria('hortifruti');
+
+    expect(estado().buscaProduto, 'maçã');
   });
 
   test('mudar quantidade não recalcula categorias nem produtos visíveis', () {

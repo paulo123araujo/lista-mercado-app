@@ -61,15 +61,27 @@ class Catalogo {
     return null;
   }
 
-  /// Categorias cujo nome contém [texto], sem acento e sem maiúscula;
-  /// texto vazio devolve todas.
+  /// Categorias cujo nome, ou o de algum produto, contém [texto], sem
+  /// acento e sem maiúscula; texto vazio devolve todas.
   List<Categoria> categoriasQueCombinam(String texto) {
     final busca = normalizarBusca(texto);
     return [
       for (final c in categorias)
-        if (normalizarBusca(c.nome).contains(busca)) c,
+        if (normalizarBusca(c.nome).contains(busca) ||
+            c.produtos.any((p) => normalizarBusca(p.nome).contains(busca)))
+          c,
     ];
   }
+
+  /// Busca com que a tela de produtos de [categoriaId] abre, vinda da
+  /// busca de categorias [texto]: o próprio texto, se algum produto dela
+  /// combina; vazio, se só o nome da categoria combinou (filtrar ali
+  /// esconderia todos os produtos).
+  String buscaDeProdutoAoAbrir(String categoriaId, String texto) =>
+      normalizarBusca(texto).isNotEmpty &&
+          produtosQueCombinam(categoriaId, texto).isNotEmpty
+      ? texto
+      : '';
 
   /// Produtos da categoria cujo nome contém [texto], como em
   /// [categoriasQueCombinam].

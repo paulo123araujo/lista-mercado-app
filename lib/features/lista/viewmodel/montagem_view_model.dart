@@ -67,7 +67,8 @@ class EstadoMontagem {
   /// Texto da busca na tela de categorias.
   final String buscaCategoria;
 
-  /// Texto da busca na tela de produtos (limpo ao entrar nela).
+  /// Texto da busca na tela de produtos (definido ao entrar nela, por
+  /// [MontagemViewModel.abrirCategoria]).
   final String buscaProduto;
 
   /// De onde veio a montagem (nova, edição ou recompra): decide o que
@@ -161,6 +162,14 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
       state = state.copiar(buscaCategoria: texto);
 
   void buscarProduto(String texto) => state = state.copiar(buscaProduto: texto);
+
+  /// Antes de abrir a tela de produtos de [categoriaId]: ela nasce
+  /// filtrada pela busca de categorias, quando esta achou produtos ali.
+  void abrirCategoria(String categoriaId) => state = state.copiar(
+    buscaProduto: ref
+        .read(catalogoProvider)
+        .buscaDeProdutoAoAbrir(categoriaId, state.buscaCategoria),
+  );
 
   void mudarNome(String nome) => state = state.copiar(nome: nome);
 

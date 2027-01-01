@@ -12,7 +12,7 @@ import 'package:lista_mercado/ui/components/cartao_produto.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Produtos de uma categoria, com "Adicionar" e quantidade. Quem abre
-/// limpa antes a busca de produto (`buscarProduto('')`): o campo nasce vazio.
+/// chama antes `abrirCategoria`: o campo nasce com a busca que ela definiu.
 class ProdutosPage extends ConsumerWidget {
   const new({required this.categoriaId, super.key});
 
@@ -20,7 +20,8 @@ class ProdutosPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final rascunho = ref.watch(montagemViewModelProvider).rascunho;
+    final estado = ref.watch(montagemViewModelProvider);
+    final rascunho = estado.rascunho;
     final vm = ref.read(montagemViewModelProvider.notifier);
     final categoria = ref
         .watch(catalogoViewModelProvider)
@@ -38,6 +39,7 @@ class ProdutosPage extends ConsumerWidget {
             rodape: CampoBusca(
               dica: 'Buscar produto',
               aoMudar: vm.buscarProduto,
+              inicial: estado.buscaProduto,
             ),
           ),
           Expanded(

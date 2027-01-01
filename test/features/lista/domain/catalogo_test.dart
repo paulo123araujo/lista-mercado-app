@@ -50,9 +50,30 @@ void main() {
     });
   });
 
-  test('categoriasQueCombinam filtra e mantém a ordem', () {
-    expect(_catalogo.categoriasQueCombinam('pad'), [_padaria]);
-    expect(_catalogo.categoriasQueCombinam(''), [_hortifruti, _padaria]);
+  group('categoriasQueCombinam', () {
+    test('filtra pelo nome da categoria e mantém a ordem', () {
+      expect(_catalogo.categoriasQueCombinam('pad'), [_padaria]);
+      expect(_catalogo.categoriasQueCombinam(''), [_hortifruti, _padaria]);
+    });
+
+    test('também traz a categoria de um produto que combina', () {
+      expect(_catalogo.categoriasQueCombinam('BANANA'), [_hortifruti]);
+      expect(_catalogo.categoriasQueCombinam('a'), [_hortifruti, _padaria]);
+    });
+  });
+
+  group('buscaDeProdutoAoAbrir', () {
+    test('leva o texto quando algum produto da categoria combina', () {
+      expect(_catalogo.buscaDeProdutoAoAbrir('hortifruti', 'Maçã'), 'Maçã');
+    });
+
+    test('abre sem filtro quando só o nome da categoria combina', () {
+      expect(_catalogo.buscaDeProdutoAoAbrir('hortifruti', 'horti'), '');
+    });
+
+    test('abre sem filtro quando a busca está vazia', () {
+      expect(_catalogo.buscaDeProdutoAoAbrir('hortifruti', '  '), '');
+    });
   });
 
   test('produto e categoria por id', () {

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/features/lista/view/categorias_page.dart';
 import 'package:lista_mercado/features/lista/view/produtos_page.dart';
+import 'package:lista_mercado/ui/components/cartao_produto.dart';
 import 'package:lista_mercado/ui/tema/tema_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -77,5 +78,24 @@ void main() {
     }
 
     expect(find.text('Pão francês'), findsOneWidget);
+  });
+
+  testWidgets('busca por produto acha a categoria e abre já filtrada', (
+    tester,
+  ) async {
+    await _montar(tester, const CategoriasPage());
+    await tester.enterText(find.byType(TextField), 'bombom');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Açougue'), findsOneWidget);
+    expect(find.text('Doces e salgadinhos'), findsOneWidget);
+    expect(find.text('Hortifruti'), findsNothing);
+
+    await tester.tap(find.text('Açougue'));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(TextField, 'bombom'), findsOneWidget);
+    expect(find.text('Bombom de alcatra'), findsOneWidget);
+    expect(find.byType(CartaoProduto), findsOneWidget);
   });
 }

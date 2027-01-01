@@ -44,7 +44,7 @@ class CategoriasPage extends ConsumerWidget {
                   : 'Editar lista',
               voltar: (rotulo: textoVoltar, aoTocar: sair),
               rodape: CampoBusca(
-                dica: 'Buscar categoria',
+                dica: 'Buscar categoria ou produto',
                 aoMudar: vm.buscarCategoria,
               ),
             ),
@@ -65,9 +65,9 @@ class CategoriasPage extends ConsumerWidget {
                           ilustracao: ilustracaoDaCategoria(categoria.id),
                           contador: total > 0 ? '$total' : null,
                           aoTocar: () {
-                            // cada visita à categoria começa sem busca, já
-                            // no primeiro quadro
-                            vm.buscarProduto('');
+                            // a tela de produtos nasce filtrada pela busca
+                            // daqui, quando ela achou produtos na categoria
+                            vm.abrirCategoria(categoria.id);
                             navegador.push(
                               MaterialPageRoute<void>(
                                 settings: const RouteSettings(
