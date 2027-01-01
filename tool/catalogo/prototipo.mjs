@@ -155,7 +155,8 @@ const DADOS = [
  ['Salame'],
  ['Apresuntado'],
  ['Salsicha', saco('#c93a34', '#ffd23f')],
- ['Massa de pastel', caixa('#f8dda6', '#c92a17')]]],
+ ['Massa de pastel', caixa('#f8dda6', '#c92a17')],
+ ['Queijo ralado']]],
 ['Mercearia', '#f7d3a8', saco('#ffffff', '#c92a17'), [
  ['Arroz', saco('#ffffff', '#2f6fb5')], ['Feijão', saco('#8a3f22', '#ffd23f')], ['Macarrão', saco('#f6c945', '#c92a17')],
  ['Óleo', garrafa('#f5c330', '#c92a17', '#ffffff')], ['Café', saco('#4b2a1a', '#e2a24a')], ['Açúcar', saco('#ffffff', '#e8618c')],
@@ -165,7 +166,8 @@ const DADOS = [
  ['Grão-de-bico', saco('#ffffff', '#e2a24a')], ['Milho de pipoca', saco('#ffffff', '#ffd23f')], ['Macarrão instantâneo', saco('#c92a17', '#ffd23f')],
  ['Extrato de tomate', lata('#c92a17', '#4c9a3f')], ['Leite em pó', lata('#2f6fb5', '#ffffff')], ['Leite condensado', lata('#4aa3df', '#ffffff')],
  ['Creme de leite', caixinha('#ffffff', '#4aa3df')], ['Gelatina', caixa('#e8618c', '#ffffff')], ['Fermento', lata('#ffffff', '#c92a17')],
- ['Adoçante', garrafa('#ffffff', '#4c9a3f', '#4c9a3f')]]],
+ ['Adoçante', garrafa('#ffffff', '#4c9a3f', '#4c9a3f')],
+ ['Fermento de pão'], ['Massa de lasanha']]],
 ['Matinais', '#fff0a8', caixa('#f6c945', '#c92a17'), [
  ['Cereal matinal', caixa('#f6c945', '#c92a17')], ['Aveia', caixa('#e9d9bb', '#4c9a3f')], ['Granola', saco('#e2a24a', '#ffffff')],
  ['Achocolatado', pote('#8a4f2c', '#ffd23f', '#ffd23f')], ['Mel', pote('#f6b92c', '#8a4f2c', '#ffffff')], ['Geleia', pote('#c93a34', '#ffffff', '#ffffff')],
@@ -198,7 +200,8 @@ const DADOS = [
  ['Paçoca', pote('#d3a262', '#c92a17', '#ffffff')], ['Pirulito'],
  ['Granulado', [...saco('#ffffff', '#5b3420'), S('M26 32l3-2M33 30l3 1M37 36l2 3M27 39l3 1M32 42l-2 2M34 35l1 3', '#e2a24a', 2)]],
  ['Chocolate em pó', lata('#5b3420', '#e2a24a')], ['Coco ralado', saco('#ffffff', '#8a4f2c')],
- ['Confeito colorido', [...pote('#ffffff', '#e8618c', '#ffffff'), C(24, 37, 2.5, '#e8618c'), C(31, 34, 2.5, '#4aa3df'), C(38, 38, 2.5, '#ffd23f'), C(28, 42, 2.5, '#6fcf5b'), C(35, 43, 2.5, '#8450ac')]]]],
+ ['Confeito colorido', [...pote('#ffffff', '#e8618c', '#ffffff'), C(24, 37, 2.5, '#e8618c'), C(31, 34, 2.5, '#4aa3df'), C(38, 38, 2.5, '#ffd23f'), C(28, 42, 2.5, '#6fcf5b'), C(35, 43, 2.5, '#8450ac')]],
+ ['Essência de baunilha'], ['Batata palha']]],
 ['Bebidas', '#ffcf7a', garrafa('#7a2d1c', '#c92a17', '#ffffff'), [
  ['Água', garrafa('#a9dbf5', '#2f6fb5', '#ffffff')], ['Refrigerante', garrafa('#6b2a1a', '#c92a17', '#c92a17')], ['Suco', caixinha('#f78f1e', '#ffffff')],
  ['Cerveja', lata('#e8a91c', '#ffffff')], ['Vinho', garrafa('#4d1730', '#2a0d1a', '#f7ecd9')], ['Chá gelado', lata('#4c9a3f', '#ffd23f')],
@@ -221,7 +224,8 @@ const DADOS = [
  ['Amaciante', garrafa('#8fc7f0', '#ffffff', '#ffffff')], ['Sabão líquido', garrafa('#2f6fb5', '#ffd23f', '#ffffff')], ['Sabão em barra'],
  ['Limpa-vidros', borrifador('#a9dbf5', '#2f6fb5', '#ffffff')], ['Lustra-móveis', lata('#8a4f2c', '#ffd23f')], ['Álcool', garrafa('#ffffff', '#4aa3df', '#4aa3df')],
  ['Tira-manchas', pote('#e8618c', '#ffffff', '#ffffff')], ['Inseticida', lata('#4c9a3f', '#ffd23f')], ['Palha de aço', saco('#e8618c', '#c0c8d0')],
- ['Pedra sanitária', caixa('#4aa3df', '#ffffff')], ['Pano de chão'], ['Flanela'], ['Vassoura'], ['Rodo'], ['Luva de limpeza']]],
+ ['Pedra sanitária', caixa('#4aa3df', '#ffffff')], ['Pano de chão'], ['Flanela'], ['Vassoura'], ['Rodo'], ['Luva de limpeza'],
+ ['Veneno']]],
 ['Higiene', '#bfeed8', [R(10, 20, 30, 38, 3, '#ffffff'), E(25, 20, 15, 7, '#eef1f3'), E(25, 20, 5, 2.5, '#b98a5c'), P('M38 22c12 0 14 6 14 14v18H40z', '#dfe5e9'), S('M14 34h22M14 44h22', '#d5dde2', 2)], [
  ['Papel higiênico', [R(10, 20, 30, 38, 3, '#ffffff'), E(25, 20, 15, 7, '#eef1f3'), E(25, 20, 5, 2.5, '#b98a5c'), P('M38 22c12 0 14 6 14 14v18H40z', '#dfe5e9'), S('M14 34h22M14 44h22', '#d5dde2', 2)]],
  ['Creme dental', [P('M12 14h36l-5 36H17z', '#ffffff'), P('M14 26h32l-2 12H16z', '#c92a17'), R(20, 50, 20, 9, 2, '#2f6fb5'), R(10, 8, 40, 7, 2, '#dfe5e9')]],
@@ -232,7 +236,8 @@ const DADOS = [
  ['Hidratante', pote('#ffffff', '#4aa3df', '#4aa3df')], ['Creme para pentear', pote('#2a9d8f', '#ffffff', '#ffffff')], ['Aparelho de barbear'],
  ['Espuma de barbear', lata('#30353b', '#4aa3df')], ['Algodão', saco('#ffffff', '#4aa3df')], ['Cotonete', pote('#ffffff', '#4aa3df', '#ffffff')],
  ['Lenço de papel', caixa('#ffffff', '#8fc7f0')], ['Curativo', caixa('#f3d3b0', '#c92a17')], ['Álcool em gel', garrafa('#ffffff', '#2f6fb5', '#2f6fb5')],
- ['Repelente', borrifador('#4c9a3f', '#ffffff', '#ffffff')]]],
+ ['Repelente', borrifador('#4c9a3f', '#ffffff', '#ffffff')],
+ ['Bucha de banho']]],
 ['Pet shop', '#ecd3ba', osso, [
  ['Ração para cães', saco('#c92a17', '#ffffff')], ['Ração para gatos', saco('#8450ac', '#ffffff')], ['Petisco', osso], ['Sachê', saco('#f78f1e', '#ffffff')], ['Areia para gatos', saco('#4aa3df', '#ffffff')], ['Xampu pet', garrafa('#6fcf5b', '#8a4f2c', '#ffffff')],
  ['Tapete higiênico', saco('#ffffff', '#6fcf5b')], ['Antipulgas', caixa('#2f6fb5', '#6fcf5b')], ['Brinquedo pet'], ['Comedouro']]],

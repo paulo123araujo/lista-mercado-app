@@ -513,6 +513,11 @@ const catalogoPadrao = Catalogo([
         nome: 'Massa de pastel',
         categoriaId: 'frios-e-laticinios',
       ),
+      Produto(
+        id: 'frios-e-laticinios-queijo-ralado',
+        nome: 'Queijo ralado',
+        categoriaId: 'frios-e-laticinios',
+      ),
     ],
   ),
   Categoria(
@@ -610,6 +615,16 @@ const catalogoPadrao = Catalogo([
       Produto(
         id: 'mercearia-adocante',
         nome: 'Adoçante',
+        categoriaId: 'mercearia',
+      ),
+      Produto(
+        id: 'mercearia-fermento-de-pao',
+        nome: 'Fermento de pão',
+        categoriaId: 'mercearia',
+      ),
+      Produto(
+        id: 'mercearia-massa-de-lasanha',
+        nome: 'Massa de lasanha',
         categoriaId: 'mercearia',
       ),
     ],
@@ -1006,6 +1021,16 @@ const catalogoPadrao = Catalogo([
         nome: 'Confeito colorido',
         categoriaId: 'doces-e-salgadinhos',
       ),
+      Produto(
+        id: 'doces-e-salgadinhos-essencia-de-baunilha',
+        nome: 'Essência de baunilha',
+        categoriaId: 'doces-e-salgadinhos',
+      ),
+      Produto(
+        id: 'doces-e-salgadinhos-batata-palha',
+        nome: 'Batata palha',
+        categoriaId: 'doces-e-salgadinhos',
+      ),
     ],
   ),
   Categoria(
@@ -1215,6 +1240,7 @@ const catalogoPadrao = Catalogo([
         nome: 'Luva de limpeza',
         categoriaId: 'limpeza',
       ),
+      Produto(id: 'limpeza-veneno', nome: 'Veneno', categoriaId: 'limpeza'),
     ],
   ),
   Categoria(
@@ -1309,6 +1335,11 @@ const catalogoPadrao = Catalogo([
       Produto(
         id: 'higiene-repelente',
         nome: 'Repelente',
+        categoriaId: 'higiene',
+      ),
+      Produto(
+        id: 'higiene-bucha-de-banho',
+        nome: 'Bucha de banho',
         categoriaId: 'higiene',
       ),
     ],
