@@ -8,6 +8,7 @@ import 'generated/schema.dart';
 
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -93,6 +94,58 @@ void main() {
       validateItems: (newDb) async {
         expect(expectedNewListasData, await newDb.select(newDb.listas).get());
         expect(expectedNewItensData, await newDb.select(newDb.itens).get());
+      },
+    );
+  });
+
+  test('migração da v4 para a v5 preserva listas e itens', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 4,
+      newVersion: 5,
+      createOld: v4.DatabaseAtV4.new,
+      createNew: v5.DatabaseAtV5.new,
+      openTestedDatabase: AppDatabase.forTesting,
+      createItems: (batch, oldDb) {
+        batch
+          ..insert(
+            oldDb.listas,
+            const v4.ListasData(
+              id: 1,
+              nome: 'Feira',
+              dataPrevista: '2026-12-30',
+              concluida: 1,
+            ),
+          )
+          ..insert(
+            oldDb.itens,
+            const v4.ItensData(
+              id: 1,
+              listaId: 1,
+              produtoId: 'hortifruti-maca',
+              quantidade: 6,
+              comprado: 1,
+            ),
+          );
+      },
+      validateItems: (newDb) async {
+        expect(await newDb.select(newDb.listas).get(), [
+          const v5.ListasData(
+            id: 1,
+            nome: 'Feira',
+            dataPrevista: '2026-12-30',
+            concluida: 1,
+          ),
+        ]);
+        expect(await newDb.select(newDb.itens).get(), [
+          const v5.ItensData(
+            id: 1,
+            listaId: 1,
+            produtoId: 'hortifruti-maca',
+            quantidade: 6,
+            comprado: 1,
+          ),
+        ]);
+        expect(await newDb.select(newDb.itensDoRascunho).get(), isEmpty);
       },
     );
   });

@@ -7,6 +7,7 @@ import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 import 'package:lista_mercado/features/lista/view/no_mercado_page.dart';
+import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/ui/tema/tema_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -94,6 +95,34 @@ void main() {
     expect(logo.top, greaterThan(final_.top));
   });
 
+  testWidgets('falha ao marcar e ao concluir avisa na tela', (tester) async {
+    final repo = await _montar(tester);
+    repo.falha = StateError('banco');
+    await tester.tap(find.text('Pão francês'));
+    await tester.pumpAndSettle();
+    expect(find.text(textoErroAoMarcar), findsOneWidget);
+    expect(find.text('1 de 2 produtos no carrinho'), findsOneWidget);
+
+    repo.falha = null;
+    await tester.tap(find.text('Pão francês'));
+    await tester.pumpAndSettle();
+    repo.falha = StateError('banco');
+    await tester.tap(find.text('Concluir lista'));
+    // concluir lê a lista por um stream, que só termina fora do relógio falso
+    await tester.runAsync(pumpEventQueue);
+    await tester.pumpAndSettle();
+    expect(find.text(textoErroAoConcluir), findsOneWidget);
+
+    // o aviso não cobre o botão: dá para tentar de novo na hora
+    repo.falha = null;
+    await tester.tap(find.text('Concluir lista'));
+    await tester.runAsync(pumpEventQueue);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Lista concluída!'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+  });
+
   group('sem lista para mostrar', () {
     /// Abre a tela da lista 1 por cima de um início, com [lista] no lugar
     /// do que o repositório emitiria.
@@ -136,6 +165,26 @@ void main() {
       await abrir(tester, Stream.error(StateError('banco')));
 
       expect(find.text('Não foi possível carregar a lista'), findsOneWidget);
+    });
+
+    testWidgets('tentar de novo carrega a lista', (tester) async {
+      var leituras = 0;
+      await abrir(
+        tester,
+        Stream.multi((saida) {
+          if (++leituras == 1) {
+            saida.addError(StateError('banco'));
+          } else {
+            saida.add(Lista(id: 1, nome: NomeLista('Feira')));
+          }
+        }),
+      );
+
+      await tester.tap(find.text('Tentar de novo'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Feira'), findsOneWidget);
+      expect(find.text('Não foi possível carregar a lista'), findsNothing);
     });
 
     testWidgets('lista apagada volta para a tela anterior', (tester) async {

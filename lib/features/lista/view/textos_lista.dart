@@ -38,5 +38,16 @@ String textoProgresso(Lista lista) => lista.tudoNoCarrinho
 /// Erro ao carregar uma lista (Detalhes e No mercado).
 const textoErroAoCarregarLista = 'Não foi possível carregar a lista';
 
+/// Erro ao carregar as listas (tela inicial).
+const textoErroAoCarregarListas = 'Não foi possível carregar as listas';
+
+/// Botão dos erros de carregamento.
+const textoTentarDeNovo = 'Tentar de novo';
+
+/// Avisos de ação que falhou; nada se perde, dá para repetir.
+const textoErroAoSalvar = 'Não foi possível salvar a lista. Tente de novo.';
+const textoErroAoMarcar = 'Não foi possível marcar o item. Tente de novo.';
+const textoErroAoConcluir = 'Não foi possível concluir a lista. Tente de novo.';
+
 /// Rótulo do botão de voltar dos cabeçalhos.
 const textoVoltar = 'Voltar';

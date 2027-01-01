@@ -24,6 +24,9 @@ class FakeListaRepository implements ListaRepository {
   /// Quando definido, as operações de escrita lançam este erro.
   Error? falha;
 
+  /// Rascunho guardado da lista nova.
+  Rascunho rascunho = Rascunho();
+
   /// Chamadas a `editar`, na ordem.
   final edicoes = <int>[];
 
@@ -135,6 +138,18 @@ class FakeListaRepository implements ListaRepository {
       concluida: true,
     );
     _mudancas.add(null);
+  }
+
+  @override
+  Future<Rascunho> carregarRascunho() async {
+    if (falha case final f?) throw f;
+    return rascunho;
+  }
+
+  @override
+  Future<void> guardarRascunho(Rascunho rascunho) async {
+    if (falha case final f?) throw f;
+    this.rascunho = rascunho;
   }
 
   Future<void> fechar() => _mudancas.close();

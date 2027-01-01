@@ -1,7 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Chave própria do flavor prod (`make chave`; fora do git). Sem ela, o
+// prod sai com a chave de debug: serve para testar, não para publicar.
+val dadosDaChave = Properties().apply {
+    val arquivo = rootProject.file("key.properties")
+    if (arquivo.exists()) arquivo.reader().use { load(it) }
 }
 
 android {
@@ -28,6 +37,17 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (!dadosDaChave.isEmpty) {
+            create("prod") {
+                storeFile = file(dadosDaChave.getProperty("storeFile"))
+                storePassword = dadosDaChave.getProperty("storePassword")
+                keyAlias = dadosDaChave.getProperty("keyAlias")
+                keyPassword = dadosDaChave.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildFeatures {
         resValues = true
     }
@@ -37,19 +57,21 @@ android {
         create("dev") {
             dimension = "env"
             applicationIdSuffix = ".dev"
+            signingConfig = signingConfigs.getByName("debug")
             resValue("string", "app_name", "Lista (dev)")
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "Lista de Mercado")
+            signingConfig = signingConfigs.findByName("prod")
+                ?: signingConfigs.getByName("debug")
         }
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // a do buildType venceria a do flavor: fica nula de propósito
+            signingConfig = null
         }
     }
 }

@@ -127,8 +127,61 @@ i1.GeneratedColumn<int> _column_7(String aliasedName) =>
       $customConstraints: 'NOT NULL DEFAULT 0 CHECK (comprado IN (0, 1))',
       defaultValue: const i1.CustomExpression('0'),
     );
+
+final class Schema5 extends i0.VersionedSchema {
+  Schema5({required super.database}) : super(version: 5);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    listas,
+    itens,
+    itensDoRascunho,
+  ];
+  late final Shape0 listas = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'listas',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_0, _column_1, _column_2, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 itens = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'itens',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE (lista_id, produto_id)'],
+      columns: [_column_0, _column_4, _column_5, _column_6, _column_7],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 itensDoRascunho = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'itens_do_rascunho',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (produto_id)'],
+      columns: [_column_5, _column_6],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape2 extends i0.VersionedTable {
+  Shape2({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get produtoId =>
+      columnsByName['produto_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get quantidade =>
+      columnsByName['quantidade']! as i1.GeneratedColumn<int>;
+}
+
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
+  required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -137,6 +190,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from3To4(migrator, schema);
         return 4;
+      case 4:
+        final schema = Schema5(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from4To5(migrator, schema);
+        return 5;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -145,6 +203,7 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
+  required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from3To4: from3To4),
+  step: migrationSteps(from3To4: from3To4, from4To5: from4To5),
 );

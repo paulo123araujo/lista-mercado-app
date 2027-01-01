@@ -100,6 +100,31 @@ class DriftListaRepository implements ListaRepository {
     );
   }
 
+  @override
+  Future<Rascunho> carregarRascunho() async {
+    final linhas = await _db.select(_db.itensDoRascunho).get();
+    return Rascunho({
+      for (final linha in linhas)
+        if (_catalogo.produto(linha.produtoId) != null)
+          linha.produtoId: linha.quantidade,
+    });
+  }
+
+  @override
+  Future<void> guardarRascunho(Rascunho rascunho) => _db.transaction(() async {
+    await _db.delete(_db.itensDoRascunho).go();
+    await _db.batch(
+      (lote) => lote.insertAll(_db.itensDoRascunho, [
+        for (final MapEntry(key: produtoId, value: quantidade)
+            in rascunho.itens.entries)
+          ItensDoRascunhoCompanion.insert(
+            produtoId: produtoId,
+            quantidade: quantidade,
+          ),
+      ]),
+    );
+  });
+
   Future<void> _inserirItens(int listaId, Map<String, int> itens) async {
     for (final MapEntry(key: produtoId, value: quantidade) in itens.entries) {
       await _db

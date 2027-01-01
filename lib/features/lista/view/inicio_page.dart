@@ -10,6 +10,7 @@ import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart'
 import 'package:lista_mercado/ui/components/botao_flutuante.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
 import 'package:lista_mercado/ui/components/cartao_lista.dart';
+import 'package:lista_mercado/ui/components/erro_ao_carregar.dart';
 import 'package:lista_mercado/ui/components/miniatura_categoria.dart';
 import 'package:lista_mercado/ui/tema/cores_app.dart';
 import 'package:lista_mercado/ui/tema/icones_app.dart';
@@ -30,9 +31,12 @@ class InicioPage extends ConsumerWidget {
       floatingActionButton: BotaoFlutuante(
         icone: IconesApp.adicionar,
         rotulo: 'Nova lista',
-        aoTocar: () {
-          ref.read(montagemViewModelProvider.notifier).iniciarNova();
-          Navigator.of(context).push(
+        aoTocar: () async {
+          final iniciou = await ref
+              .read(montagemViewModelProvider.notifier)
+              .iniciarNova();
+          if (!iniciou || !context.mounted) return;
+          await Navigator.of(context).push(
             MaterialPageRoute<void>(
               settings: const RouteSettings(name: Rotas.categorias),
               builder: (_) => const CategoriasPage(),
@@ -47,8 +51,12 @@ class InicioPage extends ConsumerWidget {
           Expanded(
             child: estado.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) => const Center(
-                child: Text('Não foi possível carregar as listas'),
+              error: (_, _) => ErroAoCarregar(
+                texto: textoErroAoCarregarListas,
+                rotuloAcao: textoTentarDeNovo,
+                aoTentar: ref
+                    .read(minhasListasViewModelProvider.notifier)
+                    .recarregar,
               ),
               data: (listas) {
                 if (listas.isEmpty) {

@@ -4,12 +4,20 @@ import 'package:integration_test/integration_test.dart';
 import 'package:lista_mercado/app/app.dart';
 import 'package:lista_mercado/app/flavor.dart';
 import 'package:lista_mercado/app/providers.dart';
+import 'package:lista_mercado/features/lista/data/app_database.dart';
+import 'package:lista_mercado/features/lista/data/drift_lista_repository.dart';
+import 'package:lista_mercado/features/lista/domain/catalogo_gerado.dart';
 import 'package:lista_mercado/ui/components/cartao_lista.dart';
 import 'package:material_ui/material_ui.dart';
 
-// nome único por execução: o app fica instalado (make e2e usa
-// --no-uninstall) e guarda as listas das execuções anteriores
-final _lista = 'Lista E2E ${DateTime.now().millisecondsSinceEpoch}';
+const _lista = 'Lista E2E';
+
+/// Apaga tudo do banco do teste.
+Future<void> _limpar(AppDatabase db) => db.transaction(() async {
+  await db.delete(db.itens).go();
+  await db.delete(db.listas).go();
+  await db.delete(db.itensDoRascunho).go();
+});
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +29,6 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    // o aparelho pode ter listas de antes: confere só no cartão desta lista
     Finder noCartao(String texto) => find.descendant(
       of: find.ancestor(
         of: find.text(_lista),
@@ -36,9 +43,24 @@ void main() {
       await tocar(find.text('Confirmar'));
     }
 
+    // banco à parte: o app dev continua instalado (make e2e usa
+    // --no-uninstall) e suas listas e rascunho não entram no teste. Limpa
+    // também antes, por uma execução anterior interrompida
+    final db = AppDatabase(nome: 'lista_mercado_e2e');
+    addTearDown(() async {
+      await _limpar(db);
+      await db.close();
+    });
+    await _limpar(db);
+
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [flavorProvider.overrideWithValue(Flavor.dev)],
+        overrides: [
+          flavorProvider.overrideWithValue(Flavor.dev),
+          listaRepositoryProvider.overrideWithValue(
+            DriftListaRepository(db, catalogoPadrao),
+          ),
+        ],
         child: const ListaMercadoApp(),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:lista_mercado/app/providers.dart';
 import 'package:lista_mercado/core/log/log_5ws.dart';
 import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/domain/lista.dart';
+import 'package:lista_mercado/features/lista/viewmodel/resultado_acao.dart';
 
 /// Uma lista e seus itens, por `listaId`. Estado `null`: a lista não existe.
 final StreamNotifierProviderFamily<ListaViewModel, Lista?, int>
@@ -38,7 +39,12 @@ class ListaViewModel extends StreamNotifier<Lista?> {
     return ref.watch(listaRepositoryProvider).observarLista(listaId);
   }
 
-  Future<void> alternarComprado(Item item) async {
+  /// Tenta carregar de novo depois de um erro, reabrindo o repositório.
+  void recarregar() => ref
+    ..invalidate(listaRepositoryProvider)
+    ..invalidateSelf();
+
+  Future<ResultadoAcao> alternarComprado(Item item) async {
     final pedido = (_pedidos[item.id] ?? item).alternarComprado();
     _pedidos[item.id] = pedido;
     _alternacoesPendentes++;
@@ -46,21 +52,22 @@ class ListaViewModel extends StreamNotifier<Lista?> {
       await ref.read(listaRepositoryProvider).atualizarItem(pedido);
     } on Object catch (erro, stack) {
       _logErro('falha_ao_alternar_item', 'alternarComprado', erro, stack);
-      return;
+      return ResultadoAcao.falhou;
     } finally {
       _alternacoesPendentes--;
       if (identical(_pedidos[item.id], pedido)) _pedidos.remove(item.id);
     }
     _log(NivelLog.info, 'item_alternado', 'alternarComprado', 'acao_usuario');
+    return ResultadoAcao.feita;
   }
 
-  /// Conclui a lista como ela está agora. Retorna `false` se ela não pode
-  /// ser concluída (algum item desmarcado, já concluída), se o repositório
-  /// falha ou se outra conclusão está em andamento (toque duplo).
-  Future<bool> concluir() async {
+  /// Conclui a lista como ela está agora. É ignorada se ela não pode
+  /// ser concluída (algum item desmarcado, já concluída) ou se outra
+  /// conclusão está em andamento (toque duplo).
+  Future<ResultadoAcao> concluir() async {
     if (_concluindo || _alternacoesPendentes > 0) {
       _log(NivelLog.debug, 'conclusao_recusada', 'concluir', 'em_andamento');
-      return false;
+      return ResultadoAcao.ignorada;
     }
     _concluindo = true;
     final repositorio = ref.read(listaRepositoryProvider);
@@ -71,16 +78,16 @@ class ListaViewModel extends StreamNotifier<Lista?> {
       if (lista == null || !lista.podeConcluir || _alternacoesPendentes > 0) {
         _concluindo = false;
         _log(NivelLog.debug, 'conclusao_recusada', 'concluir', 'nao_pode');
-        return false;
+        return ResultadoAcao.ignorada;
       }
       await repositorio.concluir(lista.concluir().id);
     } on Object catch (erro, stack) {
       _concluindo = false;
       _logErro('falha_ao_concluir_lista', 'concluir', erro, stack);
-      return false;
+      return ResultadoAcao.falhou;
     }
     _log(NivelLog.info, 'lista_concluida', 'concluir', 'acao_usuario');
-    return true;
+    return ResultadoAcao.feita;
   }
 
   void _log(

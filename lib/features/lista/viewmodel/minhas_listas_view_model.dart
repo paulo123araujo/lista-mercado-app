@@ -15,4 +15,9 @@ class MinhasListasViewModel extends StreamNotifier<List<Lista>> {
       .watch(listaRepositoryProvider)
       .observarListas()
       .map(ordenarParaInicio);
+
+  /// Tenta carregar de novo depois de um erro, reabrindo o repositório.
+  void recarregar() => ref
+    ..invalidate(listaRepositoryProvider)
+    ..invalidateSelf();
 }

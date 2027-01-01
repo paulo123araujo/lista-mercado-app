@@ -1,11 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lista_mercado/features/lista/domain/item.dart';
 import 'package:lista_mercado/features/lista/view/concluida_page.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/catalogo_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
+import 'package:lista_mercado/features/lista/viewmodel/resultado_acao.dart';
+import 'package:lista_mercado/ui/components/aviso.dart';
 import 'package:lista_mercado/ui/components/barra_progresso.dart';
 import 'package:lista_mercado/ui/components/botao_flutuante.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
+import 'package:lista_mercado/ui/components/erro_ao_carregar.dart';
 import 'package:lista_mercado/ui/components/linha_carrinho.dart';
 import 'package:lista_mercado/ui/components/titulo_secao.dart';
 import 'package:lista_mercado/ui/tema/cores_app.dart';
@@ -34,11 +38,23 @@ class NoMercadoPage extends ConsumerWidget {
 
     Future<void> concluir() async {
       final nome = lista?.nome.valor ?? '';
-      if (!await vm.concluir() || !context.mounted) return;
+      final resultado = await vm.concluir();
+      if (!context.mounted) return;
+      if (resultado == ResultadoAcao.falhou) {
+        mostrarAviso(context, textoErroAoConcluir);
+      }
+      if (resultado != ResultadoAcao.feita) return;
       await navegador.pushAndRemoveUntil(
         MaterialPageRoute<void>(builder: (_) => ConcluidaPage(nome: nome)),
         (rota) => rota.isFirst,
       );
+    }
+
+    Future<void> alternar(Item item) async {
+      final resultado = await vm.alternarComprado(item);
+      if (resultado == ResultadoAcao.falhou && context.mounted) {
+        mostrarAviso(context, textoErroAoMarcar);
+      }
     }
 
     return Scaffold(
@@ -75,8 +91,11 @@ class NoMercadoPage extends ConsumerWidget {
                 child: estado.when(
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (_, _) =>
-                      const Center(child: Text(textoErroAoCarregarLista)),
+                  error: (_, _) => ErroAoCarregar(
+                    texto: textoErroAoCarregarLista,
+                    rotuloAcao: textoTentarDeNovo,
+                    aoTentar: vm.recarregar,
+                  ),
                   data: (lista) => lista == null
                       ? const SizedBox.shrink()
                       : ListView(
@@ -96,7 +115,7 @@ class NoMercadoPage extends ConsumerWidget {
                                   nome: produto.nome,
                                   quantidade: 'qtd: ${item.quantidade}',
                                   marcado: item.comprado,
-                                  aoAlternar: () => vm.alternarComprado(item),
+                                  aoAlternar: () => alternar(item),
                                 ),
                             ],
                           ],

@@ -1,4 +1,4 @@
-.PHONY: setup e2e gen catalogo previa icone migracoes run-dev run-prod test analyze format apk-dev apk-prod
+.PHONY: setup e2e gen catalogo previa icone chave migracoes run-dev run-prod test analyze format apk-dev apk-prod
 
 setup:
 	git config core.hooksPath .githooks
@@ -19,6 +19,10 @@ previa:
 
 icone:
 	tool/icone/gerar.sh
+
+# Chave de assinatura do flavor prod (uma vez só; pede a senha)
+chave:
+	tool/android/criar_chave.sh
 
 run-dev:
 	flutter run --flavor dev -t lib/main_dev.dart

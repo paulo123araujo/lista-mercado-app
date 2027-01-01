@@ -28,4 +28,11 @@ abstract interface class ListaRepository {
 
   /// Grava a lista como concluída. Quem decide se pode é [Lista.concluir].
   Future<void> concluir(int id);
+
+  /// O rascunho guardado da lista nova; vazio se não houver. Produtos que
+  /// não estão mais no catálogo ficam de fora.
+  Future<Rascunho> carregarRascunho();
+
+  /// Guarda [rascunho] no lugar do anterior; vazio apaga o guardado.
+  Future<void> guardarRascunho(Rascunho rascunho);
 }

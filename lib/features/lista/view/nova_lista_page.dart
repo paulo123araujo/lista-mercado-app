@@ -3,6 +3,8 @@ import 'package:lista_mercado/core/formato/data_curta.dart';
 import 'package:lista_mercado/features/lista/view/rotas.dart';
 import 'package:lista_mercado/features/lista/view/textos_lista.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
+import 'package:lista_mercado/features/lista/viewmodel/resultado_acao.dart';
+import 'package:lista_mercado/ui/components/aviso.dart';
 import 'package:lista_mercado/ui/components/botao_principal.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
 import 'package:lista_mercado/ui/components/campo_data.dart';
@@ -55,8 +57,12 @@ class _NovaListaPageState extends ConsumerState<NovaListaPage> {
   Future<void> _salvar() async {
     final estado = ref.read(montagemViewModelProvider);
     final editando = estado.modo is ModoEditar;
-    final salva = await _vm.salvar(estado.nome, estado.data);
-    if (!salva || !mounted) return;
+    final resultado = await _vm.salvar(estado.nome, estado.data);
+    if (!mounted) return;
+    if (resultado == ResultadoAcao.falhou) {
+      mostrarAviso(context, textoErroAoSalvar);
+    }
+    if (resultado != ResultadoAcao.feita) return;
     // nova e recompra: volta ao início; edição: volta à lista
     Navigator.of(context).popUntil(
       editando ? ModalRoute.withName(Rotas.lista) : (rota) => rota.isFirst,

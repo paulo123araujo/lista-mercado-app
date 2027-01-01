@@ -8,6 +8,7 @@ import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
+import 'package:lista_mercado/features/lista/viewmodel/resultado_acao.dart';
 
 import '../../../support/fake_lista_repository.dart';
 import '../../../support/logger_em_memoria.dart';
@@ -39,17 +40,20 @@ void main() {
     await repo.fechar();
   });
 
-  test('iniciarNova começa vazio; aumentar e diminuir mudam o rascunho', () {
-    vm()
-      ..iniciarNova()
-      ..aumentar(_maca)
-      ..aumentar(_maca)
-      ..aumentar(_pao)
-      ..diminuir(_pao);
+  test(
+    'iniciarNova começa vazio; aumentar e diminuir mudam o rascunho',
+    () async {
+      await vm().iniciarNova();
+      vm()
+        ..aumentar(_maca)
+        ..aumentar(_maca)
+        ..aumentar(_pao)
+        ..diminuir(_pao);
 
-    expect(estado().rascunho, Rascunho(const {_maca: 2}));
-    expect(estado().modo, const ModoNova());
-  });
+      expect(estado().rascunho, Rascunho(const {_maca: 2}));
+      expect(estado().modo, const ModoNova());
+    },
+  );
 
   test('categorias visíveis seguem a busca de categoria', () {
     vm().buscarCategoria('padaria');
@@ -93,38 +97,37 @@ void main() {
     expect(avisos, 0);
   });
 
-  test('nome e data digitados ficam guardados ao voltar e avançar', () {
+  test('nome e data digitados ficam guardados ao voltar e avançar', () async {
+    await vm().iniciarNova();
     vm()
-      ..iniciarNova()
       ..mudarNome('Feira')
       ..mudarData(DateTime(2026, 12, 30));
 
     expect(estado().nome, 'Feira');
     expect(estado().data, DateTime(2026, 12, 30));
 
-    vm()
-      ..aumentar(_maca)
-      ..iniciarNova();
+    vm().aumentar(_maca);
+    await vm().iniciarNova();
     expect(estado().nome, isEmpty);
     expect(estado().data, isNull);
   });
 
-  test('iniciarNova limpa as buscas', () {
+  test('iniciarNova limpa as buscas', () async {
     vm()
       ..buscarCategoria('pad')
-      ..buscarProduto('maca')
-      ..iniciarNova();
+      ..buscarProduto('maca');
+    await vm().iniciarNova();
 
     expect(estado().buscaCategoria, isEmpty);
     expect(estado().buscaProduto, isEmpty);
   });
 
-  test('sair sem salvar de uma lista nova guarda o rascunho', () {
+  test('sair sem salvar de uma lista nova guarda o rascunho', () async {
+    await vm().iniciarNova();
     vm()
-      ..iniciarNova()
       ..aumentar(_maca)
-      ..sairSemSalvar()
-      ..iniciarNova();
+      ..sairSemSalvar();
+    await vm().iniciarNova();
 
     expect(estado().rascunho, Rascunho(const {_maca: 1}));
   });
@@ -135,8 +138,8 @@ void main() {
       DateTime(2026, 12, 30),
       Rascunho(const {_pao: 12}),
     );
+    await vm().iniciarNova();
     vm()
-      ..iniciarNova()
       ..aumentar(_maca)
       ..sairSemSalvar()
       ..iniciarEdicao(lista);
@@ -148,8 +151,8 @@ void main() {
 
     vm()
       ..aumentar(_pao)
-      ..sairSemSalvar()
-      ..iniciarNova();
+      ..sairSemSalvar();
+    await vm().iniciarNova();
 
     expect(estado().rascunho, Rascunho(const {_maca: 1}));
     expect(repo.listas.single.itens.single.quantidade.valor, 12);
@@ -158,16 +161,18 @@ void main() {
   test(
     'salvar lista nova cria, limpa o rascunho e o guardado e loga',
     () async {
-      vm()
-        ..iniciarNova()
-        ..aumentar(_maca);
+      await vm().iniciarNova();
+      vm().aumentar(_maca);
 
-      expect(await vm().salvar('Feira', DateTime(2026, 12, 30)), isTrue);
+      expect(
+        await vm().salvar('Feira', DateTime(2026, 12, 30)),
+        ResultadoAcao.feita,
+      );
 
       final lista = repo.listas.single;
       expect(lista.nome, NomeLista('Feira'));
       expect(lista.itens.single.produtoId, _maca);
-      vm().iniciarNova();
+      await vm().iniciarNova();
       expect(estado().rascunho.vazio, isTrue);
       final (nivel, evento) = logger.registros.single;
       expect(nivel, NivelLog.info);
@@ -182,19 +187,18 @@ void main() {
       ..iniciarEdicao(lista)
       ..aumentar(_maca);
 
-    expect(await vm().salvar('Feira 2', null), isTrue);
+    expect(await vm().salvar('Feira 2', null), ResultadoAcao.feita);
 
     expect(repo.edicoes, [lista.id]);
     expect(repo.listas.single.nome, NomeLista('Feira 2'));
     expect(logger.registros.single.$2.oQue, 'lista_editada');
   });
 
-  test('nome vazio retorna false, não salva e não loga o texto', () async {
-    vm()
-      ..iniciarNova()
-      ..aumentar(_maca);
+  test('nome vazio é ignorado, não salva e não loga o texto', () async {
+    await vm().iniciarNova();
+    vm().aumentar(_maca);
 
-    expect(await vm().salvar('   ', null), isFalse);
+    expect(await vm().salvar('   ', null), ResultadoAcao.ignorada);
 
     expect(repo.listas, isEmpty);
     final (nivel, evento) = logger.registros.single;
@@ -202,11 +206,11 @@ void main() {
     expect(evento.oQue, 'nome_lista_recusado');
   });
 
-  test('falha do repositório retorna false e loga erro', () async {
-    vm().iniciarNova();
+  test('falha do repositório retorna falhou e loga erro', () async {
+    await vm().iniciarNova();
     repo.falha = StateError('banco indisponível');
 
-    expect(await vm().salvar('Feira', null), isFalse);
+    expect(await vm().salvar('Feira', null), ResultadoAcao.falhou);
 
     final (nivel, evento) = logger.registros.single;
     expect(nivel, NivelLog.erro);
@@ -214,16 +218,67 @@ void main() {
   });
 
   test('toque duplo cria uma lista só', () async {
-    vm().iniciarNova();
+    await vm().iniciarNova();
     repo.bloqueioGravacao = Completer<void>();
 
     final primeira = vm().salvar('Feira', null);
     final segunda = vm().salvar('Feira', null);
     repo.bloqueioGravacao!.complete();
 
+    expect(await primeira, ResultadoAcao.feita);
+    expect(await segunda, ResultadoAcao.ignorada);
+    expect(repo.listas, hasLength(1));
+  });
+
+  test('fechar o app no meio da montagem não perde o rascunho', () async {
+    await vm().iniciarNova();
+    vm()
+      ..aumentar(_maca)
+      ..aumentar(_maca);
+    await pumpEventQueue();
+
+    // app reaberto: outro container, mesmo repositório
+    final reaberto = ProviderContainer(
+      overrides: [
+        listaRepositoryProvider.overrideWithValue(repo),
+        logger5WsProvider.overrideWithValue(logger),
+      ],
+    );
+    addTearDown(reaberto.dispose);
+    await reaberto.read(montagemViewModelProvider.notifier).iniciarNova();
+
+    expect(
+      reaberto.read(montagemViewModelProvider).rascunho,
+      Rascunho(const {_maca: 2}),
+    );
+  });
+
+  test('falha ao guardar o rascunho loga e a montagem segue', () async {
+    await vm().iniciarNova();
+    repo.falha = StateError('banco indisponível');
+
+    vm().aumentar(_maca);
+    await pumpEventQueue();
+
+    expect(estado().rascunho, Rascunho(const {_maca: 1}));
+    expect(logger.registros.single.$2.oQue, 'falha_ao_guardar_rascunho');
+  });
+
+  test('falha ao ler o rascunho começa uma lista vazia e loga', () async {
+    repo.falha = StateError('banco indisponível');
+
+    expect(await vm().iniciarNova(), isTrue);
+
+    expect(estado().rascunho.vazio, isTrue);
+    expect(logger.registros.single.$2.oQue, 'falha_ao_carregar_rascunho');
+  });
+
+  test('toque duplo em nova lista inicia uma vez só', () async {
+    final primeira = vm().iniciarNova();
+    final segunda = vm().iniciarNova();
+
     expect(await primeira, isTrue);
     expect(await segunda, isFalse);
-    expect(repo.listas, hasLength(1));
   });
 
   group('repetir (comprar novamente)', () {
@@ -254,14 +309,14 @@ void main() {
     test('salvar cria lista nova desmarcada, sem mexer na concluída nem no '
         'rascunho guardado', () async {
       final concluida = await concluidaTodaMarcada();
+      await vm().iniciarNova();
       vm()
-        ..iniciarNova()
         ..aumentar(_maca)
         ..sairSemSalvar()
         ..iniciarRepeticao(concluida);
       logger.registros.clear();
 
-      expect(await vm().salvar('Feira', null), isTrue);
+      expect(await vm().salvar('Feira', null), ResultadoAcao.feita);
 
       expect(repo.listas, hasLength(2));
       final nova = repo.listas.first;
@@ -276,19 +331,19 @@ void main() {
       expect(antiga.concluida, isTrue);
       expect(antiga.itens.every((i) => i.comprado), isTrue);
       expect(logger.registros.single.$2.oQue, 'lista_recomprada');
-      vm().iniciarNova();
+      await vm().iniciarNova();
       expect(estado().rascunho, Rascunho(const {_maca: 1}));
     });
 
     test('sair sem salvar não cria nada e mantém o guardado', () async {
       final concluida = await concluidaTodaMarcada();
+      await vm().iniciarNova();
       vm()
-        ..iniciarNova()
         ..aumentar(_pao)
         ..sairSemSalvar()
         ..iniciarRepeticao(concluida)
-        ..sairSemSalvar()
-        ..iniciarNova();
+        ..sairSemSalvar();
+      await vm().iniciarNova();
 
       expect(repo.listas, hasLength(1));
       expect(estado().rascunho, Rascunho(const {_pao: 1}));
@@ -303,8 +358,8 @@ void main() {
       final segunda = vm().salvar('Feira', null);
       repo.bloqueioGravacao!.complete();
 
-      expect(await primeira, isTrue);
-      expect(await segunda, isFalse);
+      expect(await primeira, ResultadoAcao.feita);
+      expect(await segunda, ResultadoAcao.ignorada);
       expect(repo.listas, hasLength(2));
     });
   });

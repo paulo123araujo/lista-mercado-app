@@ -186,4 +186,32 @@ void main() {
     );
     expect((await repo.observarLista(a.id).first)!.itens, hasLength(1));
   });
+
+  test('guardarRascunho troca o anterior; vazio apaga', () async {
+    expect(await repo.carregarRascunho(), Rascunho());
+
+    await repo.guardarRascunho(Rascunho(const {_maca: 6, _pao: 2}));
+    await repo.guardarRascunho(Rascunho(const {_maca: 1, _agua: 3}));
+    expect(await repo.carregarRascunho(), Rascunho(const {_maca: 1, _agua: 3}));
+
+    await repo.guardarRascunho(Rascunho());
+    expect(await repo.carregarRascunho(), Rascunho());
+  });
+
+  test('rascunho lido não traz produto fora do catálogo', () async {
+    await repo.guardarRascunho(
+      Rascunho(const {_maca: 1, 'hortifruti-sumiu': 2}),
+    );
+
+    expect(await repo.carregarRascunho(), Rascunho(const {_maca: 1}));
+  });
+
+  test('editar lista que não existe falha e não deixa itens soltos', () async {
+    await expectLater(
+      repo.editar(99, NomeLista('X'), null, Rascunho(const {_maca: 1})),
+      throwsA(isA<SqliteException>()),
+    );
+
+    expect(await db.select(db.itens).get(), isEmpty);
+  });
 }

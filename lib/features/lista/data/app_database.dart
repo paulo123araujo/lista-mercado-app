@@ -31,14 +31,28 @@ class Itens extends Table {
   ];
 }
 
-@DriftDatabase(tables: [Listas, Itens])
+/// Produtos da "Nova lista" em andamento: no máximo um rascunho, que
+/// sobrevive ao fechamento do app.
+@DataClassName('ItemDoRascunhoRow')
+class ItensDoRascunho extends Table {
+  /// Id do produto no catálogo.
+  TextColumn get produtoId => text()();
+  IntColumn get quantidade => integer()();
+
+  @override
+  Set<Column> get primaryKey => {produtoId};
+}
+
+@DriftDatabase(tables: [Listas, Itens, ItensDoRascunho])
 class AppDatabase extends _$AppDatabase {
-  new() : super(driftDatabase(name: 'lista_mercado'));
+  /// [nome] é o do arquivo no aparelho; o e2e usa outro para não mexer nas
+  /// listas do app.
+  new({String nome = 'lista_mercado'}) : super(driftDatabase(name: nome));
 
   new forTesting(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   /// Da versão 3 em diante, migra passo a passo preservando os dados
   /// (passos e fotos do esquema gerados por `make migracoes`; ver
@@ -59,11 +73,17 @@ class AppDatabase extends _$AppDatabase {
       }
       await _passoAPasso(m, de, para);
     },
+    // o SQLite só confere as chaves estrangeiras se pedido, a cada conexão;
+    // depois das migrações, que podem recriar tabelas
+    beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
 
   static final OnUpgrade _passoAPasso = stepByStep(
     from3To4: (m, schema) async {
       await m.addColumn(schema.listas, schema.listas.concluida);
+    },
+    from4To5: (m, schema) async {
+      await m.createTable(schema.itensDoRascunho);
     },
   );
 }

@@ -8,6 +8,7 @@ import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
 import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
+import 'package:lista_mercado/features/lista/viewmodel/resultado_acao.dart';
 
 import '../../../support/fake_lista_repository.dart';
 import '../../../support/logger_em_memoria.dart';
@@ -72,7 +73,10 @@ void main() {
   test('falha do repositório registra erro', () async {
     repo.falha = StateError('banco indisponível');
 
-    await vm().alternarComprado(lista.itens.first);
+    expect(
+      await vm().alternarComprado(lista.itens.first),
+      ResultadoAcao.falhou,
+    );
 
     final (nivel, evento) = logger.registros.last;
     expect(nivel, NivelLog.erro);
@@ -104,7 +108,7 @@ void main() {
     test('com tudo marcado conclui, grava e loga', () async {
       await marcarTudo();
 
-      expect(await vm().concluir(), isTrue);
+      expect(await vm().concluir(), ResultadoAcao.feita);
 
       expect(repo.listas.single.concluida, isTrue);
       final (nivel, evento) = logger.registros.single;
@@ -117,7 +121,7 @@ void main() {
       await pumpEventQueue();
       logger.registros.clear();
 
-      expect(await vm().concluir(), isFalse);
+      expect(await vm().concluir(), ResultadoAcao.ignorada);
 
       expect(repo.listas.single.concluida, isFalse);
       final (nivel, evento) = logger.registros.single;
@@ -135,15 +139,15 @@ void main() {
       repo.bloqueioAtualizacao!.complete();
       await desmarcacao;
 
-      expect(concluiu, isFalse);
+      expect(concluiu, ResultadoAcao.ignorada);
       expect(repo.listas.single.concluida, isFalse);
     });
 
-    test('falha do repositório retorna false e loga erro', () async {
+    test('falha do repositório retorna falhou e loga erro', () async {
       await marcarTudo();
       repo.falha = StateError('banco indisponível');
 
-      expect(await vm().concluir(), isFalse);
+      expect(await vm().concluir(), ResultadoAcao.falhou);
 
       expect(logger.registros.single.$2.oQue, 'falha_ao_concluir_lista');
     });
@@ -152,10 +156,10 @@ void main() {
       'depois de concluir, nova chamada é recusada sem ler o banco',
       () async {
         await marcarTudo();
-        expect(await vm().concluir(), isTrue);
+        expect(await vm().concluir(), ResultadoAcao.feita);
         logger.registros.clear();
 
-        expect(await vm().concluir(), isFalse);
+        expect(await vm().concluir(), ResultadoAcao.ignorada);
 
         final (nivel, evento) = logger.registros.single;
         expect(nivel, NivelLog.debug);
@@ -171,8 +175,8 @@ void main() {
       final segunda = vm().concluir();
       repo.bloqueioConclusao!.complete();
 
-      expect(await primeira, isTrue);
-      expect(await segunda, isFalse);
+      expect(await primeira, ResultadoAcao.feita);
+      expect(await segunda, ResultadoAcao.ignorada);
       expect(
         logger.registros.where((r) => r.$2.oQue == 'lista_concluida'),
         hasLength(1),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:lista_mercado/app/providers.dart';
@@ -6,6 +8,7 @@ import 'package:lista_mercado/features/lista/domain/catalogo.dart';
 import 'package:lista_mercado/features/lista/domain/lista.dart';
 import 'package:lista_mercado/features/lista/domain/nome_lista.dart';
 import 'package:lista_mercado/features/lista/domain/rascunho.dart';
+import 'package:lista_mercado/features/lista/viewmodel/resultado_acao.dart';
 import 'package:meta/meta.dart';
 
 /// De onde vem a montagem e o que "Salvar" faz.
@@ -127,16 +130,33 @@ final ProviderFamily<List<Produto>, String> produtosVisiveisProvider =
           ),
     );
 
-/// Montagem de uma lista pelo catálogo. Mantido vivo: o rascunho de uma
-/// lista nova abandonada fica guardado (só na memória) para a próxima.
+/// Montagem de uma lista pelo catálogo. O rascunho de uma lista nova é
+/// guardado no repositório a cada mudança: abandonar a montagem ou fechar o
+/// app não o perde.
 class MontagemViewModel extends Notifier<EstadoMontagem> {
-  var _guardado = Rascunho();
+  var _iniciando = false;
   var _salvando = false;
 
   @override
   EstadoMontagem build() => EstadoMontagem(rascunho: Rascunho());
 
-  void iniciarNova() => state = EstadoMontagem(rascunho: _guardado);
+  /// Começa uma lista nova com o rascunho guardado (vazia, se não der para
+  /// lê-lo). Retorna `false` se outro início está em andamento (toque
+  /// duplo).
+  Future<bool> iniciarNova() async {
+    if (_iniciando) return false;
+    _iniciando = true;
+    var guardado = Rascunho();
+    try {
+      guardado = await ref.read(listaRepositoryProvider).carregarRascunho();
+    } on Object catch (erro, stack) {
+      _logErro('falha_ao_carregar_rascunho', 'iniciarNova', erro, stack);
+    } finally {
+      _iniciando = false;
+    }
+    state = EstadoMontagem(rascunho: guardado);
+    return true;
+  }
 
   void iniciarEdicao(Lista lista) => state = EstadoMontagem(
     rascunho: Rascunho.daLista(lista),
@@ -153,10 +173,24 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
   );
 
   void aumentar(String produtoId) =>
-      state = state.copiar(rascunho: state.rascunho.aumentar(produtoId));
+      _mudarRascunho(state.rascunho.aumentar(produtoId));
 
   void diminuir(String produtoId) =>
-      state = state.copiar(rascunho: state.rascunho.diminuir(produtoId));
+      _mudarRascunho(state.rascunho.diminuir(produtoId));
+
+  void _mudarRascunho(Rascunho rascunho) {
+    state = state.copiar(rascunho: rascunho);
+    if (state.modo is ModoNova) unawaited(_guardarRascunho(rascunho));
+  }
+
+  /// Falhar aqui não atrapalha a montagem, que segue na memória: só loga.
+  Future<void> _guardarRascunho(Rascunho rascunho) async {
+    try {
+      await ref.read(listaRepositoryProvider).guardarRascunho(rascunho);
+    } on Object catch (erro, stack) {
+      _logErro('falha_ao_guardar_rascunho', 'guardarRascunho', erro, stack);
+    }
+  }
 
   void buscarCategoria(String texto) =>
       state = state.copiar(buscaCategoria: texto);
@@ -175,33 +209,29 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
 
   void mudarData(DateTime? data) => state = state.comData(data);
 
-  /// Numa lista nova, guarda o rascunho para a próxima; numa edição ou
-  /// recompra, descarta.
+  /// Esvazia a montagem. O rascunho de uma lista nova já está guardado para
+  /// a próxima; o de uma edição ou recompra é descartado.
   ///
   /// A recompra começa na tela de nome, e voltar dela não chama este
   /// método, de propósito: chamar durante a saída redesenharia a tela com
   /// o título de lista nova, e toda entrada já reinicia o estado
   /// (`iniciarNova`, `iniciarEdicao`, `iniciarRepeticao`).
-  void sairSemSalvar() {
-    if (state.modo is ModoNova) _guardado = state.rascunho;
-    state = EstadoMontagem(rascunho: Rascunho());
-  }
+  void sairSemSalvar() => state = EstadoMontagem(rascunho: Rascunho());
 
-  /// Cria a lista (nova ou recompra) ou salva a edição. Retorna `false`
-  /// quando [nome] não forma um [NomeLista] válido, quando o repositório
-  /// falha ou quando outro salvamento ainda está em andamento (toque
-  /// duplo).
-  Future<bool> salvar(String nome, DateTime? data) async {
+  /// Cria a lista (nova ou recompra) ou salva a edição. É ignorada
+  /// quando [nome] não forma um [NomeLista] válido ou quando outro
+  /// salvamento ainda está em andamento (toque duplo).
+  Future<ResultadoAcao> salvar(String nome, DateTime? data) async {
     if (_salvando) {
       _log(NivelLog.debug, 'salvamento_ignorado', 'em_andamento');
-      return false;
+      return ResultadoAcao.ignorada;
     }
     final NomeLista valido;
     try {
       valido = NomeLista(nome);
     } on NomeListaInvalido {
       _log(NivelLog.debug, 'nome_lista_recusado', 'nome_vazio');
-      return false;
+      return ResultadoAcao.ignorada;
     }
     final repositorio = ref.read(listaRepositoryProvider);
     final modo = state.modo;
@@ -214,32 +244,37 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
         case ModoNova() || ModoRepetir():
           await repositorio.criar(valido, data, rascunho);
       }
+      if (modo is ModoNova) await _guardarRascunho(Rascunho());
     } on Object catch (erro, stack) {
-      _log(
-        NivelLog.erro,
-        'falha_ao_salvar_lista',
-        'erro_repositorio',
-        erro: erro,
-        stack: stack,
-      );
-      return false;
+      _logErro('falha_ao_salvar_lista', 'salvar', erro, stack);
+      return ResultadoAcao.falhou;
     } finally {
       _salvando = false;
     }
-    if (modo is ModoNova) _guardado = Rascunho();
     state = EstadoMontagem(rascunho: Rascunho());
     _log(NivelLog.info, switch (modo) {
       ModoNova() => 'lista_criada',
       ModoEditar() => 'lista_editada',
       ModoRepetir() => 'lista_recomprada',
     }, 'acao_usuario');
-    return true;
+    return ResultadoAcao.feita;
   }
+
+  void _logErro(String oQue, String metodo, Object erro, StackTrace stack) =>
+      _log(
+        NivelLog.erro,
+        oQue,
+        'erro_repositorio',
+        metodo: metodo,
+        erro: erro,
+        stack: stack,
+      );
 
   void _log(
     NivelLog nivel,
     String oQue,
     String porQue, {
+    String metodo = 'salvar',
     Object? erro,
     StackTrace? stack,
   }) {
@@ -250,7 +285,7 @@ class MontagemViewModel extends Notifier<EstadoMontagem> {
           Evento5Ws(
             quem: 'usuario',
             oQue: oQue,
-            onde: 'MontagemViewModel.salvar',
+            onde: 'MontagemViewModel.$metodo',
             porQue: porQue,
             como: 'ui',
           ),

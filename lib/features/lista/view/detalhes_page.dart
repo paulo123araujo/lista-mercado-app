@@ -10,6 +10,7 @@ import 'package:lista_mercado/features/lista/viewmodel/lista_view_model.dart';
 import 'package:lista_mercado/features/lista/viewmodel/montagem_view_model.dart';
 import 'package:lista_mercado/ui/components/botao_flutuante.dart';
 import 'package:lista_mercado/ui/components/cabecalho.dart';
+import 'package:lista_mercado/ui/components/erro_ao_carregar.dart';
 import 'package:lista_mercado/ui/components/linha_item.dart';
 import 'package:lista_mercado/ui/components/titulo_secao.dart';
 import 'package:lista_mercado/ui/tema/cores_app.dart';
@@ -116,8 +117,13 @@ class DetalhesPage extends ConsumerWidget {
           Expanded(
             child: estado.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) =>
-                  const Center(child: Text(textoErroAoCarregarLista)),
+              error: (_, _) => ErroAoCarregar(
+                texto: textoErroAoCarregarLista,
+                rotuloAcao: textoTentarDeNovo,
+                aoTentar: ref
+                    .read(listaViewModelProvider(listaId).notifier)
+                    .recarregar,
+              ),
               data: (lista) {
                 if (lista == null) return const SizedBox.shrink();
                 return ListView(

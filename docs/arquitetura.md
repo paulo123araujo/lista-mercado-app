@@ -49,7 +49,8 @@ final item = item.alternarComprado(); // retorna cópia; entidade é imutável
 ### View e ViewModel
 
 - A View lê o estado do ViewModel (`ref.watch(...)`) e chama seus métodos; nada mais.
-- O ViewModel não conhece widgets. Retorna valores simples (`bool`, estado) para a View reagir.
+- O ViewModel não conhece widgets. Retorna valores simples (`bool`, `ResultadoAcao`, estado) para a View reagir.
+- Ação que pode falhar retorna `ResultadoAcao`: em `falhou`, a View avisa o usuário (`mostrarAviso`); `ignorada` (toque duplo, regra) fica em silêncio. Erro de carregamento usa `ErroAoCarregar`, com "Tentar de novo".
 - Atualizações que o usuário vê na hora (ex.: remover) são otimistas no estado do ViewModel.
 
 ## Banco e migrações
@@ -63,6 +64,8 @@ O banco (drift) muda só por **migração que preserva os dados**, com a ferrame
 5. Preencha o teste de integridade de dados gerado (dados da versão antiga → como devem ficar).
 
 Fotos, `.steps.dart` e testes gerados vão para o git. Versões anteriores à 3 (só dados de teste, sem foto) recriam o banco do zero.
+
+As chaves estrangeiras são conferidas (`PRAGMA foreign_keys`, ligado ao abrir o banco, depois das migrações).
 
 ## Catálogo e ilustrações
 
@@ -87,7 +90,13 @@ O catálogo de produtos (categorias, nomes, cores) e as ilustrações em SVG sã
 - **Data** testado com banco em memória (`NativeDatabase.memory()`), cobrindo persistência — não regras.
 - **Componentes** testados isoladamente.
 - **Sem duplicação:** cada regra é testada no nível onde mora. Se a regra está no `NomeItem`, só o teste do `NomeItem` a cobre.
-- **E2E** em `integration_test/`, executados no pre-push (`make e2e`) com o celular conectado. Ative o hook com `make setup`. Emergência: `git push --no-verify`.
+- **E2E** em `integration_test/`, executados no pre-push (`make e2e`) com o celular conectado. Ative o hook com `make setup`. Emergência: `git push --no-verify`. Usam um banco à parte (`lista_mercado_e2e`), limpo antes e depois: as listas do app dev ficam intactas.
+
+## Assinatura do Android
+
+- O flavor `dev` usa sempre a chave de debug. O `prod` usa a chave descrita em `android/key.properties`; sem esse arquivo, cai na de debug (serve para testar, não para publicar).
+- `make chave` cria a chave (`~/.android/lista-mercado.jks`) e o `key.properties`, ambos fora do git. Guarde cópia da chave e da senha: sem elas não há como atualizar o app publicado.
+- O Android só atualiza um app assinado com a mesma chave. Um prod instalado com a chave de debug precisa ser desinstalado antes de receber o novo, e **isso apaga as listas dele**.
 
 ## Logs (5Ws)
 
@@ -141,4 +150,5 @@ Registre o resultado da verificação na mensagem do commit que adiciona o pacot
 | Dado | Onde | Finalidade |
 |------|------|------------|
 | Itens da lista (produto do catálogo, quantidade, comprado) | SQLite local no aparelho | funcionamento da lista |
+| Rascunho da lista nova (produto do catálogo, quantidade) | SQLite local no aparelho, até a lista ser salva | não perder a montagem ao fechar o app |
 | Listas (nome, data prevista, concluída) | SQLite local no aparelho | organizar as compras em várias listas |
